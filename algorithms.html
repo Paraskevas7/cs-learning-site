@@ -4,50 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithms | CS Learning</title>
-<meta name="description" content="Learn computer science with animated visuals, exercises, projects and free certificates.">
+<meta name="description" content="Learn computer science with animated visuals, exercises, videos and free certificates.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='24' fill='%231d2a4a'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='17' fill='%23f4f1ff'/%3E%3Cpolygon points='32,30 27,35 37,35' fill='%23ffd23f'/%3E%3C/svg%3E">
 <style>
+
 :root{--bg:#0f0b1f;--bg2:#241046;--card:#1a1636;--line:#3b3370;--text:#f4f1ff;--muted:#b8b2e0;--yellow:#ffd23f;--coral:#ff6b6b;--teal:#2ee6c5;--violet:#9d7bff;--pink:#ff5fb2;--blue:#4dabff}
 *{box-sizing:border-box}
-html,body{margin:0;background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%}
+html,body{margin:0;background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
 a{color:var(--teal)}
-header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;position:sticky;top:0;z-index:10;background:rgba(15,11,31,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(15,11,31,.9)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;font-size:20px}
 .brand svg{width:40px;height:40px}
-nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600;font-size:15px;padding:6px 10px;border-radius:99px}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;align-items:center}
+nav a{color:var(--muted);text-decoration:none;margin-left:0;white-space:nowrap;font-weight:600;font-size:15px;padding:6px 10px;border-radius:99px}
 nav a:hover{color:var(--text);background:#2a2350}
 nav a.active{background:var(--yellow);color:#2a1d00}
+.mute{background:#2a2350;color:var(--text);border:2px solid var(--line);border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 main{max-width:1040px;margin:0 auto;padding:30px 20px 60px}
-.hero{position:relative;text-align:center;padding:50px 20px;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,var(--pink),var(--violet),var(--blue),var(--teal));background-size:300% 300%;animation:shift 10s ease infinite;color:#fff;box-shadow:0 20px 60px rgba(157,123,255,.35)}
+.hero{text-align:center;padding:50px 20px;border-radius:28px;background:linear-gradient(120deg,var(--pink),var(--violet),var(--blue),var(--teal));background-size:300% 300%;animation:shift 10s ease infinite;color:#fff;box-shadow:0 20px 60px rgba(157,123,255,.35)}
 @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px;line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.25)}
-.hero p{font-size:18px;max-width:640px;margin:0 auto 20px;opacity:.95}
-.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font-size:16px;box-shadow:0 6px 0 #b8900e;transition:transform .12s}
-.btn:hover{transform:translateY(-2px)}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:10px 0;line-height:1.1}
+.hero p{font-size:18px;max-width:640px;margin:0 auto 20px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
+.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;box-shadow:0 6px 0 #b8900e}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8900e}
 .btn.alt{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
 .btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
+.btn.sm{padding:8px 14px;font-size:14px}
 h1.page{font-size:clamp(28px,5vw,40px);margin:10px 0 6px}
 .lead{color:var(--muted);font-size:18px;margin:0 0 20px}
 h2{font-size:26px;margin:44px 0 16px;display:flex;align-items:center;gap:10px}
-h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow));box-shadow:0 0 14px var(--c,var(--yellow))}
+h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow));box-shadow:0 0 14px var(--c,var(--yellow));flex:0 0 14px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 0 #0c0a1c}
-.card:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--c,var(--yellow));box-shadow:0 16px 0 #0c0a1c,0 0 26px -6px var(--c,var(--yellow))}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 0 #0c0a1c;cursor:pointer}
+.card:hover{transform:translateY(-6px);border-color:var(--c,var(--yellow))}
 .card .ico{font-size:34px;margin-bottom:6px}
 .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
 .pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
-.meta{font-size:13px;color:var(--muted);margin-left:6px}
 .done-badge{position:absolute;top:14px;right:14px;font-size:20px;display:none}
 .card.done .done-badge{display:block}
-.path{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
-.path li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
-.path li::before{content:counter(s);flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--yellow),var(--coral));color:#2a1200}
+details.how{background:#14112e;border:2px solid #2d2860;border-radius:14px;padding:10px 12px;margin:8px 0}
+details.how summary{cursor:pointer;font-weight:800;color:var(--teal);list-style:none}
+details.how summary::-webkit-details-marker{display:none}
+details.how summary::before{content:'▸ ';color:var(--yellow)}
+details[open].how summary::before{content:'▾ '}
+details.how p{margin:8px 0 0;font-size:15px;color:#dcd7ff}
+.vlink{display:inline-block;margin-top:6px;font-weight:800;color:var(--yellow);text-decoration:none;font-size:14px}
 .viz{background:#120d28;border:2px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
-.viz-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-.bars{display:flex;align-items:flex-end;gap:8px;height:220px;padding:6px 0}
-.bar{flex:1;border-radius:10px 10px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:900;color:#1a1030;transition:height .35s ease,background .2s;min-width:0}
+.vctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+select.pick{background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:8px;height:240px;padding:6px 0}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.lbl{font-weight:900;font-size:16px;margin-bottom:4px;color:var(--text)}
+.bar{width:100%;border-radius:10px 10px 4px 4px;transition:height .3s ease,background .2s}
 .bar.hi{background:var(--yellow)!important}
 .bar.ok{background:var(--teal)!important}
 .status{margin-top:10px;font-weight:700;color:var(--muted);min-height:24px}
@@ -59,293 +69,325 @@ h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow
 .cell.path{background:var(--yellow);color:#2a1d00}
 .cell.start{background:var(--teal);color:#042b24}
 .cell.goal{background:var(--coral)}
-.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;min-height:120px}
-.box{width:86px;height:70px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#1a1030;transition:all .3s}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;min-height:110px}
+.box{width:84px;height:66px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#1a1030}
 .note{background:linear-gradient(120deg,#1e2b52,#2c1f57);border-left:6px solid var(--teal);padding:16px 18px;border-radius:16px;margin:18px 0}
-.exercise{background:var(--card);border:2px dashed var(--pink);border-radius:22px;padding:20px;margin:16px 0}
-.exercise h3{margin:0 0 6px;color:var(--pink)}
-.choices{display:grid;gap:10px;margin:12px 0}
-.choice{text-align:left;background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.quiz{background:var(--card);border:2px dashed var(--pink);border-radius:22px;padding:20px;margin:18px 0}
+.quiz h3{margin:0 0 4px;color:var(--pink)}
+.qprog{font-size:13px;color:var(--muted);margin-bottom:8px}
+.quiz p.q{font-size:17px;font-weight:700;margin:8px 0 12px}
+.choices{display:grid;gap:10px;margin:8px 0}
+.choice{text-align:left;background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer}
 .choice:hover{border-color:var(--yellow)}
 .choice.right{background:rgba(46,230,197,.18);border-color:var(--teal)}
 .choice.wrong{background:rgba(255,107,107,.18);border-color:var(--coral)}
-.feedback{font-weight:800;min-height:26px}
-.feedback.ok{color:var(--teal)}
-.feedback.no{color:var(--coral)}
-.mascot{animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.hidden{display:none!important}
-footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
-@media (max-width:640px){nav a{margin-left:6px;font-size:13px;padding:5px 7px}.bars{height:170px}}
-
-header.site{position:static}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-nav a{margin-left:0;white-space:nowrap;flex:0 0 auto}
-.brand{flex:0 0 auto}
-.hero .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
-.hero .btns .btn{margin:0}
+.choice:disabled{cursor:default}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
+.score{font-size:22px;font-weight:900;color:var(--yellow)}
 .popup-overlay{position:fixed;inset:0;background:rgba(8,5,20,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
-.popup-overlay.show{display:flex;animation:fadein .2s ease}
-.popup{background:var(--card);border:3px solid var(--yellow);border-radius:26px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,210,63,.35);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.popup-overlay.show{display:flex}
+.popup{background:var(--card);border:3px solid var(--yellow);border-radius:26px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,210,63,.35)}
 .popup-icon{font-size:56px;margin-bottom:6px}
 .popup-title{font-size:28px;margin:0 0 8px}
 .popup-text{font-size:17px;color:#e4dfff;margin:0 0 18px}
-@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-@keyframes fadein{from{opacity:0}to{opacity:1}}
-.card{overflow:visible}
+.vgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;scroll-margin-top:100px}
+.vcard h3{font-size:15px;margin:8px 0 0}
+.vcard video{width:100%;border-radius:12px;background:#000;display:block}
+.vcard.hit{border-color:var(--yellow)}
+footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
+@media (max-width:640px){header.site{position:static}.bars{height:190px}}
+
 </style>
 </head>
-<body>
-<header class="site">
-  <a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" class="mascot"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a>
-  <nav><a href="index.html" class="">Home</a><a href="algorithms.html" class="active">Algorithms</a><a href="data-structures.html" class="">Data Structures</a><a href="projects.html" class="">Projects</a><a href="certificates.html" class="">Certificates</a></nav>
-</header>
+<body oncontextmenu="return true">
+<header class="site"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a><nav><a href="index.html">Home</a><a href="algorithms.html" class="active">Algorithms</a><a href="data-structures.html">Data Structures</a><a href="projects.html">Projects</a><a href="videos.html">Videos</a><a href="certificates.html">Certificates</a></nav></header>
 <main>
-
-<h1 class="page">Algorithms</h1>
-<p class="lead">Watch each one run, then try the exercise. Click a card to mark the topic done.</p>
-
-<h2><span class="dot" style="--c:var(--yellow)"></span>Sorting</h2>
-<div class="viz" data-sort>
-  <div class="viz-controls">
-    <button class="btn" data-go>▶ Play bubble sort</button>
-    <button class="btn ghost" data-reset>Reset</button>
-  </div>
-  <div class="bars"></div>
-  <div class="status"></div>
-</div>
-<div class="grid">
-<div class="card" data-topic="bubble" style="--c:var(--yellow)"><div class="ico">🫧</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Bubble sort</h3><p>Swap neighbours that are out of order, one pass at a time.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="merge" style="--c:var(--yellow)"><div class="ico">🔀</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Merge sort</h3><p>Split the list, sort each half, then merge them back together.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="quick" style="--c:var(--yellow)"><div class="ico">⚡</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Quick sort</h3><p>Pick a pivot and split the list around it.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="heap" style="--c:var(--yellow)"><div class="ico">⛰️</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Heap sort</h3><p>Use a max heap to repeatedly take the biggest value.</p><span class="done-badge">✅</span></div>
-</div>
-<div class="exercise" data-answer="a" data-explain="Each neighbour pair is compared, and the largest value (8) reaches the end.">
-  <h3>Exercise</h3>
-  <p>Bubble sort on [6, 3, 8, 1]. What is the list after one full pass?</p>
-  <div class="choices"><button class="choice" data-value="a">[3, 6, 1, 8]</button><button class="choice" data-value="b">[1, 3, 6, 8]</button><button class="choice" data-value="c">[6, 3, 1, 8]</button></div>
-  <div class="feedback"></div>
-</div>
-
-<h2><span class="dot" style="--c:var(--blue)"></span>Graphs</h2>
-<div class="viz" data-bfs>
-  <div class="viz-controls">
-    <button class="btn" data-go>▶ Play breadth-first search</button>
-  </div>
-  <div class="grid-viz"></div>
-  <div class="status"></div>
-</div>
-<div class="grid">
-<div class="card" data-topic="bfs" style="--c:var(--blue)"><div class="ico">🌊</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Breadth-first search</h3><p>Explore a graph level by level. The first time you reach the goal, you have the shortest path.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="dfs" style="--c:var(--blue)"><div class="ico">🕳️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Depth-first search</h3><p>Go as deep as possible, then backtrack.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="dijkstra" style="--c:var(--blue)"><div class="ico">🗺️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Dijkstra</h3><p>Shortest paths when every road has a positive weight.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="kruskal" style="--c:var(--blue)"><div class="ico">🌳</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kruskal and Prim</h3><p>Build a minimum spanning tree with the cheapest connections.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="topo" style="--c:var(--blue)"><div class="ico">📋</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Topological sort</h3><p>Order tasks so each comes after its prerequisites.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="pagerank" style="--c:var(--blue)"><div class="ico">⭐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">PageRank</h3><p>Rank pages by how rank flows along links.</p><span class="done-badge">✅</span></div>
-</div>
-<div class="exercise" data-answer="b" data-explain="Breadth-first search explores each distance before the next, so the first arrival is the shortest.">
-  <h3>Exercise</h3>
-  <p>On an unweighted grid, which search always finds the shortest path first?</p>
-  <div class="choices"><button class="choice" data-value="a">Depth-first search</button><button class="choice" data-value="b">Breadth-first search</button><button class="choice" data-value="c">Random search</button></div>
-  <div class="feedback"></div>
-</div>
-
-<h2><span class="dot" style="--c:var(--pink)"></span>Dynamic programming and greedy</h2>
-<div class="grid">
-<div class="card" data-topic="fib" style="--c:var(--pink)"><div class="ico">🐇</div><span class="pill">DP</span><h3 style="margin-top:8px">Fibonacci with memory</h3><p>Store each answer once, instead of recalculating it.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="knap" style="--c:var(--pink)"><div class="ico">🎒</div><span class="pill">DP</span><h3 style="margin-top:8px">Knapsack</h3><p>Choose items to maximise value within a weight limit.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="coin" style="--c:var(--pink)"><div class="ico">🪙</div><span class="pill">DP</span><h3 style="margin-top:8px">Coin change</h3><p>Find the fewest coins that make an amount.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="lcs" style="--c:var(--pink)"><div class="ico">🔤</div><span class="pill">DP</span><h3 style="margin-top:8px">Longest common subsequence</h3><p>Find the longest sequence of letters two words share, in order.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="kadane" style="--c:var(--pink)"><div class="ico">📈</div><span class="pill">DP</span><h3 style="margin-top:8px">Kadane's algorithm</h3><p>Find the largest sum of a contiguous part of a list.</p><span class="done-badge">✅</span></div>
-<div class="card" data-topic="activity" style="--c:var(--pink)"><div class="ico">📅</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Activity selection</h3><p>Always take the activity that finishes earliest.</p><span class="done-badge">✅</span></div>
-</div>
-<div class="exercise" data-answer="b" data-explain="3 + 3 uses two coins.">
-  <h3>Exercise</h3>
-  <p>Coins are 1, 3 and 4. What is the fewest coins needed to make 6?</p>
-  <div class="choices"><button class="choice" data-value="a">3</button><button class="choice" data-value="b">2</button><button class="choice" data-value="c">6</button></div>
-  <div class="feedback"></div>
-</div>
-<div class="exercise" data-answer="b" data-explain="4, -1, 2, 1 adds to 6.">
-  <h3>Exercise</h3>
-  <p>Kadane's algorithm on [-2, 1, -3, 4, -1, 2, 1]. What is the maximum subarray sum?</p>
-  <div class="choices"><button class="choice" data-value="a">4</button><button class="choice" data-value="b">6</button><button class="choice" data-value="c">7</button></div>
-  <div class="feedback"></div>
-</div>
-
-<h2><span class="dot" style="--c:var(--violet)"></span>Theory</h2>
-<div class="grid">
-<div class="card" data-topic="bigo" style="--c:var(--violet)"><div class="ico">📏</div><span class="pill">THEORY</span><h3 style="margin-top:8px">Big-O notation</h3><p>Describe how running time grows as the input grows.</p><span class="done-badge">✅</span></div>
-</div>
-<div class="exercise" data-answer="b" data-explain="One pass over n items is O(n).">
-  <h3>Exercise</h3>
-  <p>An algorithm checks every item once. What is its Big-O time?</p>
-  <div class="choices"><button class="choice" data-value="a">O(1)</button><button class="choice" data-value="b">O(n)</button><button class="choice" data-value="c">O(n²)</button></div>
-  <div class="feedback"></div>
-</div>
-
+<h1 class="page">Algorithms</h1><p class="lead">Read how each one works, then watch it run. Use play, or step through one change at a time. Sound is on by default, and you can mute it in the top bar.</p>
+<h2><span class="dot" style="--c:var(--yellow)"></span>Sorting, live</h2>
+<div class="viz" data-sort><div class="vctl"><select class="pick" aria-label="Sorting algorithm"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option></select>
+<button class="btn sm" data-play>▶ Play</button><button class="btn ghost sm" data-step>Step →</button><button class="btn ghost sm" data-reset>Reset</button></div>
+<div class="bars"></div><div class="status"></div></div>
+<h2><span class="dot" style="--c:var(--yellow)"></span>Sorting</h2><div class="grid"><div class="card" data-topic="bubble" style="--c:var(--yellow)"><div class="ico">🫧</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Bubble sort</h3><details class="how"><summary>How it works</summary><p>Compare each pair of neighbours and swap them if they're out of order. Each pass pushes the largest unsorted value to the end, so the list gets sorted from the back.</p></details><a class="vlink" href="videos.html#alg-bubble">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="insertion" style="--c:var(--yellow)"><div class="ico">🃏</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Insertion sort</h3><details class="how"><summary>How it works</summary><p>Think of sorting playing cards in your hand. Take one value at a time and slide it left until it's in the right place among the values you've already sorted.</p></details><a class="vlink" href="videos.html#alg-insertion">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="selection" style="--c:var(--yellow)"><div class="ico">🎯</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Selection sort</h3><details class="how"><summary>How it works</summary><p>Find the smallest value in the unsorted part, then swap it into the next position. Repeat until everything is in order.</p></details><a class="vlink" href="videos.html#alg-selection">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="merge" style="--c:var(--yellow)"><div class="ico">🔀</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Merge sort</h3><details class="how"><summary>How it works</summary><p>Split the list in half, sort each half, then merge the two sorted halves by always picking the smaller front value. Splitting takes about log n levels, so the total work is O(n log n).</p></details><a class="vlink" href="videos.html#mergesort-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="quick" style="--c:var(--yellow)"><div class="ico">⚡</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Quick sort</h3><details class="how"><summary>How it works</summary><p>Pick a pivot, move smaller values to its left and bigger values to its right, then sort each side the same way.</p></details><a class="vlink" href="videos.html#quicksort-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="heap" style="--c:var(--yellow)"><div class="ico">⛰️</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Heap sort</h3><details class="how"><summary>How it works</summary><p>Build a max heap, which keeps the biggest value at the top. Repeatedly move the top value to the end and fix the heap for what remains.</p></details><a class="vlink" href="videos.html#heapsort-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="radix" style="--c:var(--yellow)"><div class="ico">🔢</div><span class="pill">SORTING</span><h3 style="margin-top:8px">Radix sort</h3><details class="how"><summary>How it works</summary><p>Sort numbers one digit at a time, using buckets for each digit. It never compares two numbers directly.</p></details><a class="vlink" href="videos.html#radixsort-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div></div>
+<div class="quiz" data-quiz="sorting"></div>
+<h2><span class="dot" style="--c:var(--teal)"></span>Searching and primes</h2><div class="viz" data-bin><div class="vctl"><span class="meta">Searching for 13 in [1, 3, 5, … 17]</span><button class="btn sm" data-play>▶ Play</button><button class="btn ghost sm" data-step>Step →</button><button class="btn ghost sm" data-reset>Reset</button></div><div class="row"></div><div class="status"></div></div><div class="grid"><div class="card" data-topic="binary" style="--c:var(--teal)"><div class="ico">🔍</div><span class="pill">SEARCH</span><h3 style="margin-top:8px">Binary search</h3><details class="how"><summary>How it works</summary><p>On a sorted list, check the middle value. If the target is smaller, search the left half; if it's bigger, search the right half. Each step halves the range.</p></details><a class="vlink" href="videos.html#binarysearch-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="sieve" style="--c:var(--teal)"><div class="ico">🧮</div><span class="pill">PRIMES</span><h3 style="margin-top:8px">Sieve of Eratosthenes</h3><details class="how"><summary>How it works</summary><p>Start with all numbers from 2. Take the next uncrossed number, call it prime, and cross out all of its multiples. What's left is prime.</p></details><a class="vlink" href="videos.html#alg-sieve">▶ Watch the short</a><span class="done-badge">✅</span></div></div>
+<div class="quiz" data-quiz="searching"></div>
+<h2><span class="dot" style="--c:var(--blue)"></span>Graphs</h2><div class="viz" data-bfs><div class="vctl"><select class="pick" aria-label="Search type"><option value="bfs">Breadth-first search</option><option value="dfs">Depth-first search</option></select><button class="btn sm" data-play>▶ Play</button><button class="btn ghost sm" data-step>Step →</button><button class="btn ghost sm" data-reset>Reset</button></div><div class="grid-viz"></div><div class="status"></div></div><div class="grid"><div class="card" data-topic="bfs" style="--c:var(--blue)"><div class="ico">🌊</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Breadth-first search</h3><details class="how"><summary>How it works</summary><p>Explore a graph level by level, using a queue. Because it checks every node at distance 1 before distance 2, the first time it reaches the goal, the path is the shortest.</p></details><a class="vlink" href="videos.html#bfs-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="dfs" style="--c:var(--blue)"><div class="ico">🕳️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Depth-first search</h3><details class="how"><summary>How it works</summary><p>Go as deep as possible along one path, then backtrack and try the next branch. It uses a stack, or recursion, and doesn't guarantee the shortest path.</p></details><a class="vlink" href="videos.html#dfs-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="dijkstra" style="--c:var(--blue)"><div class="ico">🗺️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Dijkstra</h3><details class="how"><summary>How it works</summary><p>Always visit the closest unvisited node next, and update the distances to its neighbours. It works when all edge weights are zero or positive.</p></details><a class="vlink" href="videos.html#dijkstra-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="bellman" style="--c:var(--blue)"><div class="ico">📉</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Bellman-Ford</h3><details class="how"><summary>How it works</summary><p>Relax every edge again and again, V−1 times. This still works when some edges are negative, and it can detect negative cycles.</p></details><a class="vlink" href="videos.html#bellman-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="floyd" style="--c:var(--blue)"><div class="ico">🌐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Floyd-Warshall</h3><details class="how"><summary>How it works</summary><p>Try every node as a stepping stone between every pair of nodes. It gives shortest paths for all pairs at once.</p></details><a class="vlink" href="videos.html#floyd-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="kruskal" style="--c:var(--blue)"><div class="ico">🌳</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kruskal</h3><details class="how"><summary>How it works</summary><p>Sort all edges by weight, then take the cheapest edge that doesn't create a cycle. Repeat until everything is connected.</p></details><a class="vlink" href="videos.html#kruskal-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="prim" style="--c:var(--blue)"><div class="ico">🌲</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Prim</h3><details class="how"><summary>How it works</summary><p>Start from one node and always add the cheapest edge that connects the tree to a new node.</p></details><a class="vlink" href="videos.html#prim-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="topo" style="--c:var(--blue)"><div class="ico">📋</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Topological sort</h3><details class="how"><summary>How it works</summary><p>Order tasks so each one comes after all its prerequisites. It only works on directed graphs with no cycles.</p></details><a class="vlink" href="videos.html#topo-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="kosaraju" style="--c:var(--blue)"><div class="ico">🔗</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kosaraju</h3><details class="how"><summary>How it works</summary><p>Find the strongly connected components of a directed graph. Run a depth-first search, then run again on the reversed graph in order of finish time.</p></details><a class="vlink" href="videos.html#kosaraju-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="pagerank" style="--c:var(--blue)"><div class="ico">⭐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">PageRank</h3><details class="how"><summary>How it works</summary><p>Each page shares its rank with the pages it links to. Repeating this many times makes the ranks settle, and the highest ranks go to the most-linked pages.</p></details><a class="vlink" href="videos.html#pagerank-3d">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="astar" style="--c:var(--blue)"><div class="ico">🧭</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">A* pathfinding</h3><details class="how"><summary>How it works</summary><p>Like Dijkstra, but it adds a distance estimate to the goal, so it looks at fewer nodes. The estimate must never be too big.</p></details><a class="vlink" href="videos.html#weekend-ui-e">▶ Watch the short</a><span class="done-badge">✅</span></div></div>
+<div class="quiz" data-quiz="graphs"></div>
+<h2><span class="dot" style="--c:var(--pink)"></span>Dynamic programming and greedy</h2><div class="grid"><div class="card" data-topic="fib" style="--c:var(--pink)"><div class="ico">🐇</div><span class="pill">DP</span><h3 style="margin-top:8px">Fibonacci with memory</h3><details class="how"><summary>How it works</summary><p>Store each answer the first time you calculate it. Later you look it up instead of recalculating, which turns exponential time into linear time.</p></details><a class="vlink" href="videos.html#fibonacci-3d">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="knap" style="--c:var(--pink)"><div class="ico">🎒</div><span class="pill">DP</span><h3 style="margin-top:8px">Knapsack</h3><details class="how"><summary>How it works</summary><p>For each item, decide to take it or leave it, using the best value you already found for the smaller capacity left.</p></details><a class="vlink" href="videos.html#knapsack-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="coin" style="--c:var(--pink)"><div class="ico">🪙</div><span class="pill">DP</span><h3 style="margin-top:8px">Coin change</h3><details class="how"><summary>How it works</summary><p>For each amount, find the fewest coins by checking each coin and using the answer for the amount that's left.</p></details><a class="vlink" href="videos.html#alg-coin">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="lcs" style="--c:var(--pink)"><div class="ico">🔤</div><span class="pill">DP</span><h3 style="margin-top:8px">Longest common subsequence</h3><details class="how"><summary>How it works</summary><p>Build a table comparing prefixes of two words. When letters match, add one to the diagonal value; otherwise keep the best neighbour.</p></details><a class="vlink" href="videos.html#alg-lcs">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="edit" style="--c:var(--pink)"><div class="ico">✏️</div><span class="pill">DP</span><h3 style="margin-top:8px">Edit distance</h3><details class="how"><summary>How it works</summary><p>Build a table of the cheapest edits between prefixes. Each cell is the cheapest of insert, delete, or replace, or zero if the letters match.</p></details><a class="vlink" href="videos.html#alg-edit">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="kadane" style="--c:var(--pink)"><div class="ico">📈</div><span class="pill">DP</span><h3 style="margin-top:8px">Kadane's algorithm</h3><details class="how"><summary>How it works</summary><p>Track the best sum of a subarray ending at each position. If the running sum drops below the current value, start again from here.</p></details><a class="vlink" href="videos.html#alg-kadane">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="activity" style="--c:var(--pink)"><div class="ico">📅</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Activity selection</h3><details class="how"><summary>How it works</summary><p>Sort activities by finish time, then always take the next one that starts after the last one you took ended.</p></details><a class="vlink" href="videos.html#alg-activity">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="huffman" style="--c:var(--pink)"><div class="ico">🗜️</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Huffman coding</h3><details class="how"><summary>How it works</summary><p>Repeatedly merge the two least frequent symbols into a tree. Frequent symbols end up near the top, with shorter codes.</p></details><a class="vlink" href="videos.html#huffman-exercise">▶ Watch the short</a><span class="done-badge">✅</span></div></div>
+<div class="quiz" data-quiz="dp"></div>
+<h2><span class="dot" style="--c:var(--violet)"></span>Theory and real life</h2><div class="grid"><div class="card" data-topic="bigo" style="--c:var(--violet)"><div class="ico">📏</div><span class="pill">THEORY</span><h3 style="margin-top:8px">Big-O notation</h3><details class="how"><summary>How it works</summary><p>Big-O describes how the work grows as the input grows, ignoring constants. O(1) is constant, O(n) grows in a straight line, and O(n²) grows with the square of n.</p></details><a class="vlink" href="videos.html#bigo-3d">▶ Watch the short</a><span class="done-badge">✅</span></div><div class="card" data-topic="gps" style="--c:var(--violet)"><div class="ico">🛰️</div><span class="pill">REAL LIFE</span><h3 style="margin-top:8px">How GPS finds routes</h3><details class="how"><summary>How it works</summary><p>Map apps treat roads as a graph, where each road has a travel time. They run a shortest-path algorithm, like Dijkstra or A*, to find the fastest route.</p></details><a class="vlink" href="videos.html#gps-city-v2">▶ Watch the short</a><span class="done-badge">✅</span></div></div>
+<div class="quiz" data-quiz="theory"></div>
 </main>
-<footer class="site">CS Learning. Free learning for students. Course details change, so check the official page before you enrol.</footer>
+<footer class="site">CS Learning. Free learning for students.</footer>
 <script>
+var QZ={};
+(function(){var a=[{"q": "Bubble sort on [6, 3, 8, 1]. What is the list after one full pass?", "c": ["[3, 6, 1, 8]", "[1, 3, 6, 8]", "[6, 3, 1, 8]"], "a": 0, "e": "Each neighbour pair is compared, and the largest value (8) reaches the end."}, {"q": "Which sort always takes O(n log n) time, even in the worst case?", "c": ["Bubble sort", "Insertion sort", "Merge sort"], "a": 2, "e": "Merge sort splits the list about log n times, and each level does n work."}, {"q": "Insertion sort is fastest when the list is:", "c": ["Reverse sorted", "Random", "Almost sorted already"], "a": 2, "e": "Insertion sort moves each value only a short distance when most of the list is already in order."}];a.title="Quiz: sorting";QZ["sorting"]=a;})();
+(function(){var a=[{"q": "Binary search on a sorted list of 16 items needs at most how many comparisons?", "c": ["16", "8", "4"], "a": 2, "e": "Each comparison halves the range. 16 → 8 → 4 → 2 → 1, which is 4 steps (log₂ 16)."}, {"q": "Which primes are up to 11?", "c": ["2, 3, 5, 7, 11", "2, 4, 6, 8, 10", "1, 3, 5, 7, 9, 11"], "a": 0, "e": "The sieve crosses out multiples of 2, 3, 5, and 7, which leaves 2, 3, 5, 7, and 11."}, {"q": "What is the usual way to find the middle of a sorted list in binary search?", "c": ["Check the first item", "Check the middle item", "Check every item"], "a": 1, "e": "Checking the middle halves the search, which is what makes binary search fast."}];a.title="Quiz: searching and primes";QZ["searching"]=a;})();
+(function(){var a=[{"q": "On an unweighted grid, which search always finds the shortest path first?", "c": ["Depth-first search", "Breadth-first search", "Random search"], "a": 1, "e": "Breadth-first search explores each distance before the next, so the first arrival is the shortest."}, {"q": "Dijkstra's algorithm needs edge weights that are:", "c": ["Negative", "Zero or positive", "Equal to each other"], "a": 1, "e": "With negative edges, Dijkstra can give wrong answers. Bellman-Ford handles negative edges."}, {"q": "Topological sort works on:", "c": ["Undirected graphs", "Directed graphs with no cycles", "Any graph with cycles"], "a": 1, "e": "Topological order needs every edge to point forward, with no cycles."}];a.title="Quiz: graphs";QZ["graphs"]=a;})();
+(function(){var a=[{"q": "Coins are 1, 3 and 4. What is the fewest coins needed to make 6?", "c": ["3", "2", "6"], "a": 1, "e": "3 + 3 uses two coins."}, {"q": "Kadane's algorithm on [-2, 1, -3, 4, -1, 2, 1]. What is the maximum subarray sum?", "c": ["4", "6", "7"], "a": 1, "e": "4, -1, 2, 1 adds to 6."}, {"q": "Activity selection is a greedy algorithm. What does it always pick next?", "c": ["The activity that starts earliest", "The shortest activity", "The activity that finishes earliest"], "a": 2, "e": "Choosing the earliest finish leaves the most room for the rest."}];a.title="Quiz: dynamic programming and greedy";QZ["dp"]=a;})();
+(function(){var a=[{"q": "An algorithm checks every item once. What is its Big-O time?", "c": ["O(1)", "O(n)", "O(n²)"], "a": 1, "e": "One pass over n items is O(n)."}, {"q": "Which description fits O(1)?", "c": ["Time grows with the square of n", "Time stays the same whatever the input size", "Time doubles each time n increases by one"], "a": 1, "e": "O(1) means constant time, no matter how big the input is."}, {"q": "A map app finds the fastest route by treating roads as a:", "c": ["Stack", "Graph with travel times", "Hash table"], "a": 1, "e": "Roads become edges with weights, so a shortest-path algorithm can find the fastest route."}];a.title="Quiz: theory";QZ["theory"]=a;})();
+window.QUIZZES=QZ;
+</script>
+<script>
+
 (function () {
-  var KEY = 'cslearn-progress-v1';
-  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
-  function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
-  var progress = load();
+  // Block copy, cut, drag and text selection (a deterrent, not real protection).
+  ['copy','cut','dragstart'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
+  document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+
+  // Sound: short tones made with the Web Audio API, no files needed.
+  var MKEY = 'cslearn-mute';
+  var muted = false; try { muted = localStorage.getItem(MKEY) === '1'; } catch (e) {}
+  var ctx = null;
+  function tone(freq, dur, type) {
+    if (muted) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur + 0.02);
+    } catch (e) {}
+  }
+  var sfx = { tick: function () { tone(520, 0.08, 'triangle'); }, swap: function () { tone(330, 0.12, 'square'); }, done: function () { tone(660, 0.1); setTimeout(function () { tone(880, 0.15); }, 110); }, pop: function () { tone(440, 0.09, 'triangle'); } };
+
+  // Mute button in the header
+  var header = document.querySelector('header.site');
+  var mb = document.createElement('button');
+  mb.className = 'mute'; mb.setAttribute('aria-label', 'Sound on or off');
+  function paintMute() { mb.textContent = muted ? '🔇 Sound off' : '🔊 Sound on'; }
+  mb.addEventListener('click', function () { muted = !muted; try { localStorage.setItem(MKEY, muted ? '1' : '0'); } catch (e) {} paintMute(); if (!muted) sfx.pop(); });
+  paintMute();
+  if (header) header.appendChild(mb);
+
+  // Topic cards: click to mark done (ignore clicks on links and the explanation toggle)
+  var PKEY = 'cslearn-progress-v1';
+  var progress = {}; try { progress = JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (e) {}
   document.querySelectorAll('[data-topic]').forEach(function (card) {
     var id = card.getAttribute('data-topic');
     if (progress[id]) card.classList.add('done');
     card.addEventListener('click', function (e) {
-      if (e.target.closest('a,button')) return;
-      progress[id] = !progress[id]; save(progress); card.classList.toggle('done', !!progress[id]);
+      if (e.target.closest('a,summary,details')) return;
+      progress[id] = !progress[id]; try { localStorage.setItem(PKEY, JSON.stringify(progress)); } catch (err) {}
+      card.classList.toggle('done', !!progress[id]);
     });
   });
-  var counter = document.getElementById('progress-count');
-  if (counter) {
-    var total = document.querySelectorAll('[data-topic]').length;
-    var n = Object.keys(progress).filter(function (k) { return progress[k]; }).length;
-    counter.textContent = n + ' of ' + total + ' topics marked done';
-  }
 
-  // Popup used by exercises: appears only after an answer is picked.
+  // Popup used by quizzes
   var overlay = document.createElement('div');
   overlay.className = 'popup-overlay';
   overlay.innerHTML = '<div class="popup" role="dialog" aria-modal="true"><div class="popup-icon"></div><h3 class="popup-title"></h3><p class="popup-text"></p><button class="btn popup-close">Continue</button></div>';
   document.body.appendChild(overlay);
   function showPopup(ok, text) {
     overlay.querySelector('.popup-icon').textContent = ok ? '🎉' : '🤔';
-    overlay.querySelector('.popup-title').textContent = ok ? 'Correct!' : 'Not quite';
-    overlay.querySelector('.popup-title').style.color = ok ? 'var(--teal)' : 'var(--coral)';
+    var t = overlay.querySelector('.popup-title'); t.textContent = ok ? 'Correct!' : 'Not quite'; t.style.color = ok ? 'var(--teal)' : 'var(--coral)';
     overlay.querySelector('.popup-text').textContent = text;
     overlay.classList.add('show');
+    (ok ? sfx.done : sfx.swap)();
   }
   function hidePopup() { overlay.classList.remove('show'); }
   overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.closest('.popup-close')) hidePopup(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePopup(); });
 
-  document.querySelectorAll('.exercise').forEach(function (ex) {
-    var right = ex.getAttribute('data-answer');
-    ex.querySelectorAll('.choice').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (ex.dataset.locked) return;
-        ex.dataset.locked = '1';
-        var ok = btn.getAttribute('data-value') === right;
-        btn.classList.add(ok ? 'right' : 'wrong');
-        if (!ok) ex.querySelector('[data-value="' + right + '"]').classList.add('right');
-        showPopup(ok, ex.getAttribute('data-explain'));
+  // Quizzes: 3 questions each, previous/next, score as a percentage, reset
+  var QUIZZES = window.QUIZZES || {};
+  document.querySelectorAll('[data-quiz]').forEach(function (box) {
+    var set = QUIZZES[box.getAttribute('data-quiz')];
+    if (!set) return;
+    var i = 0, answers = set.map(function () { return null; });
+    function render() {
+      var q = set[i], ans = answers[i];
+      var html = '<h3>' + set.title + '</h3><div class="qprog">Question ' + (i + 1) + ' of ' + set.length + '</div>';
+      html += '<p class="q">' + q.q + '</p><div class="choices">';
+      q.c.forEach(function (c, k) {
+        var cls = 'choice';
+        if (ans !== null) { if (k === q.a) cls += ' right'; else if (k === ans && ans !== q.a) cls += ' wrong'; }
+        html += '<button class="' + cls + '" data-k="' + k + '"' + (ans !== null ? ' disabled' : '') + '>' + c + '</button>';
       });
-    });
-  });
-
-  document.querySelectorAll('[data-sort]').forEach(function (root) {
-    var bars = root.querySelector('.bars'), status = root.querySelector('.status');
-    var start = [6, 3, 8, 1, 5, 2, 7], arr = start.slice(), timer = null;
-    function draw(hi, ok) {
-      bars.innerHTML = '';
-      var max = Math.max.apply(null, arr);
-      arr.forEach(function (v, i) {
-        var b = document.createElement('div');
-        b.className = 'bar' + (hi && hi.indexOf(i) > -1 ? ' hi' : '') + (ok ? ' ok' : '');
-        b.style.height = (v / max * 100) + '%';
-        b.style.background = 'hsl(' + (250 - v * 26) + ',90%,65%)';
-        b.textContent = v;
-        bars.appendChild(b);
-      });
-    }
-    function steps() {
-      var list = [], a = start.slice();
-      for (var i = 0; i < a.length; i++) for (var j = 0; j < a.length - i - 1; j++) {
-        list.push({ a: a.slice(), hi: [j, j + 1], text: 'Compare ' + a[j] + ' and ' + a[j + 1] });
-        if (a[j] > a[j + 1]) { var t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; list.push({ a: a.slice(), hi: [j, j + 1], text: 'Swap them' }); }
+      html += '</div><div class="qnav">';
+      html += '<button class="btn ghost sm" data-prev' + (i === 0 ? ' disabled' : '') + '>← Back</button>';
+      var answered = answers.filter(function (a) { return a !== null; }).length;
+      var correct = answers.filter(function (a, idx) { return a !== null && a === set[idx].a; }).length;
+      html += '<span class="score">Score: ' + (answered ? (Math.round(correct / answered * 1000) / 10).toFixed(1).replace('.', ',') : '0') + '%</span>';
+      html += '<button class="btn sm" data-next' + (i === set.length - 1 ? ' disabled' : '') + '>Next →</button></div>';
+      if (answers.every(function (a) { return a !== null; })) {
+        var pct = (Math.round(correct / set.length * 1000) / 10).toFixed(1).replace('.', ',');
+        html += '<p class="note" style="margin-top:14px">Finished: ' + correct + ' out of ' + set.length + ' right, <b>' + pct + '%</b>.</p>';
       }
-      list.push({ a: a.slice(), ok: true, text: 'Sorted: ' + a.join(', ') });
-      return list;
-    }
-    root.querySelector('[data-go]').addEventListener('click', function () {
-      if (timer) clearInterval(timer);
-      arr = start.slice();
-      var list = steps(), k = 0;
-      timer = setInterval(function () {
-        var s = list[k++];
-        arr = s.a; draw(s.hi, s.ok); status.textContent = s.text;
-        if (k >= list.length) { clearInterval(timer); timer = null; }
-      }, 650);
-    });
-    root.querySelector('[data-reset]').addEventListener('click', function () {
-      if (timer) clearInterval(timer); timer = null;
-      arr = start.slice(); draw(); status.textContent = 'Reset. Press play to watch bubble sort.';
-    });
-    draw(); status.textContent = 'Press play to watch bubble sort.';
-  });
-
-  document.querySelectorAll('[data-bfs]').forEach(function (root) {
-    var grid = ['S.#....', '.##.##.', '...#...', '##...#.', '...#.#.', '.#.....', '...#..E'];
-    var R = grid.length, C = grid[0].length, host = root.querySelector('.grid-viz'), status = root.querySelector('.status'), timer = null;
-    host.style.gridTemplateColumns = 'repeat(' + C + ', 1fr)';
-    var cells = [];
-    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
-      var d = document.createElement('div'); d.className = 'cell'; host.appendChild(d); cells.push(d);
-      if (grid[r][c] === '#') d.classList.add('wall');
-      if (grid[r][c] === 'S') { d.classList.add('start'); d.textContent = 'S'; }
-      if (grid[r][c] === 'E') { d.classList.add('goal'); d.textContent = 'E'; }
-    }
-    function idx(r, c) { return r * C + c; }
-    function run() {
-      if (timer) clearInterval(timer);
-      cells.forEach(function (d) { d.classList.remove('seen', 'front', 'path'); });
-      var parent = {}, queue = [[0, 0]], visited = {'0,0': true}, frames = [], found = null;
-      while (queue.length) {
-        var cur = queue.shift();
-        frames.push({ type: 'front', r: cur[0], c: cur[1] });
-        if (grid[cur[0]][cur[1]] === 'E') { found = cur; break; }
-        [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (dd) {
-          var nr = cur[0] + dd[0], nc = cur[1] + dd[1], key = nr + ',' + nc;
-          if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr][nc] === '#' || visited[key]) return;
-          visited[key] = true; parent[key] = cur; queue.push([nr, nc]);
-          frames.push({ type: 'seen', r: nr, c: nc });
+      html += '<div style="margin-top:10px"><button class="btn ghost sm" data-reset>Reset quiz</button></div>';
+      box.innerHTML = html;
+      box.querySelectorAll('.choice').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = +b.getAttribute('data-k');
+          answers[i] = k;
+          var ok = k === q.a;
+          render();
+          showPopup(ok, q.e);
         });
-      }
-      if (found) {
-        var p = found;
-        while (p) { frames.push({ type: 'path', r: p[0], c: p[1] }); p = parent[p[0] + ',' + p[1]]; }
-      }
-      var k = 0;
-      timer = setInterval(function () {
-        if (k >= frames.length) {
-          clearInterval(timer); timer = null;
-          status.textContent = found ? 'Shortest path found: ' + (frames.filter(function (f) { return f.type === 'path'; }).length - 1) + ' steps.' : 'No path.';
-          return;
-        }
-        var f = frames[k++], el = cells[idx(f.r, f.c)];
-        if (f.type === 'front') { cells.forEach(function (d) { d.classList.remove('front'); }); el.classList.add('front'); }
-        if (f.type === 'seen' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('seen');
-        if (f.type === 'path' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('path');
-        status.textContent = 'Breadth-first search: exploring ' + (f.type === 'path' ? 'the path' : 'the next layer');
-      }, 180);
+      });
+      var pv = box.querySelector('[data-prev]'); if (pv) pv.addEventListener('click', function () { if (i > 0) { i--; render(); } });
+      var nx = box.querySelector('[data-next]'); if (nx) nx.addEventListener('click', function () { if (i < set.length - 1) { i++; render(); } });
+      var rs = box.querySelector('[data-reset]'); if (rs) rs.addEventListener('click', function () { answers = set.map(function () { return null; }); i = 0; render(); });
     }
-    root.querySelector('[data-go]').addEventListener('click', run);
-    status.textContent = 'Press play. BFS explores one layer at a time, so the first time it reaches E, it has the shortest path.';
+    render();
   });
 
+  // Player: play / pause / step / reset for frame-based visualizers
+  function player(root, frames, draw, emptyText) {
+    var status = root.querySelector('.status'), timer = null, k = 0;
+    function stop() { if (timer) clearInterval(timer); timer = null; var b = root.querySelector('[data-play]'); if (b) b.textContent = '▶ Play'; }
+    function show(idx) { var f = frames[idx]; draw(f); if (status) status.textContent = f.text; if (f.sound) sfx[f.sound](); }
+    root.querySelector('[data-play]').addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      if (k >= frames.length) k = 0;
+      this.textContent = '⏸ Pause';
+      timer = setInterval(function () { if (k >= frames.length) { stop(); return; } show(k); k++; if (k >= frames.length) stop(); }, 650);
+    });
+    root.querySelector('[data-step]').addEventListener('click', function () { stop(); if (k < frames.length) { show(k); k++; } else if (status) status.textContent = 'Finished. Press reset to go again.'; });
+    root.querySelector('[data-reset]').addEventListener('click', function () { stop(); k = 0; draw(frames[0] || { cells: [] }); if (status) status.textContent = emptyText; });
+    draw(frames[0]); if (status) status.textContent = emptyText;
+  }
+
+  // Sorting visualizer: bubble, insertion, selection
+  function sortFrames(kind, start) {
+    var a = start.slice(), out = [];
+    function snap(hi, text, sound, sorted) { out.push({ a: a.slice(), hi: hi || [], text: text, sound: sound, sorted: !!sorted }); }
+    snap([], 'Start: ' + a.join(', '));
+    if (kind === 'bubble') {
+      for (var i = 0; i < a.length; i++) for (var j = 0; j < a.length - i - 1; j++) {
+        snap([j, j + 1], 'Compare ' + a[j] + ' and ' + a[j + 1], 'tick');
+        if (a[j] > a[j + 1]) { var t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; snap([j, j + 1], 'Swap ' + a[j + 1] + ' and ' + a[j], 'swap'); }
+      }
+    } else if (kind === 'insertion') {
+      for (var x = 1; x < a.length; x++) {
+        var key = a[x], y = x - 1;
+        snap([x], 'Take ' + key + ' out to insert it', 'tick');
+        while (y >= 0 && a[y] > key) { a[y + 1] = a[y]; y--; snap([y + 1], 'Shift ' + a[y + 2] + ' right', 'swap'); }
+        a[y + 1] = key; snap([y + 1], 'Place ' + key + ' here', 'tick');
+      }
+    } else {
+      for (var p = 0; p < a.length; p++) {
+        var m = p;
+        for (var q = p + 1; q < a.length; q++) { snap([m, q], 'Is ' + a[q] + ' smaller than ' + a[m] + '?', 'tick'); if (a[q] < a[m]) m = q; }
+        if (m !== p) { var tt = a[p]; a[p] = a[m]; a[m] = tt; snap([p, m], 'Swap into place', 'swap'); }
+      }
+    }
+    snap([], 'Sorted: ' + a.join(', '), 'done', true);
+    return out;
+  }
+  document.querySelectorAll('[data-sort]').forEach(function (root) {
+    var start = [6, 3, 8, 1, 5, 2, 7], bars = root.querySelector('.bars'), sel = root.querySelector('select');
+    var frames = [], kind = sel ? sel.value : 'bubble';
+    function build() { frames = sortFrames(kind, start); }
+    function draw(f) {
+      bars.innerHTML = '';
+      var max = Math.max.apply(null, start);
+      f.a.forEach(function (v, idx) {
+        var col = document.createElement('div'); col.className = 'col';
+        var l = document.createElement('div'); l.className = 'lbl'; l.textContent = v;
+        var b = document.createElement('div'); b.className = 'bar' + (f.hi.indexOf(idx) > -1 ? ' hi' : '') + (f.sorted ? ' ok' : '');
+        b.style.height = (v / max * 100) + '%';
+        if (!f.sorted && f.hi.indexOf(idx) < 0) b.style.background = 'hsl(' + (250 - v * 26) + ',90%,65%)';
+        col.appendChild(l); col.appendChild(b); bars.appendChild(col);
+      });
+    }
+    build();
+    var p = player(root, frames, draw, 'Press play or step through one change at a time.');
+    if (sel) sel.addEventListener('change', function () { kind = sel.value; build(); root.querySelector('[data-reset]').click(); });
+  });
+
+  // Grid visualizer: breadth-first and depth-first search
+  var GRID = ['S.#....', '.##.##.', '...#...', '##...#.', '...#.#.', '.#.....', '...#..E'];
+  function gridFrames(kind) {
+    var R = GRID.length, C = GRID[0].length, out = [], parent = {}, seen = {'0,0': true}, found = null;
+    var open = [[0, 0]];
+    function push(r, c, type, text, sound) { out.push({ r: r, c: c, type: type, text: text, sound: sound }); }
+    push(0, 0, 'front', 'Start at S', 'tick');
+    while (open.length) {
+      var cur = kind === 'bfs' ? open.shift() : open.pop();
+      push(cur[0], cur[1], 'front', 'Visiting (' + cur[0] + ',' + cur[1] + ')', 'tick');
+      if (GRID[cur[0]][cur[1]] === 'E') { found = cur; break; }
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (d) {
+        var nr = cur[0] + d[0], nc = cur[1] + d[1], key = nr + ',' + nc;
+        if (nr < 0 || nc < 0 || nr >= R || nc >= C || GRID[nr][nc] === '#' || seen[key]) return;
+        seen[key] = true; parent[key] = cur; open.push([nr, nc]);
+        push(nr, nc, 'seen', 'Found neighbour (' + nr + ',' + nc + ')', null);
+      });
+    }
+    if (found) { var p = found, path = []; while (p) { path.push(p); p = parent[p[0] + ',' + p[1]]; } path.reverse(); path.forEach(function (q) { push(q[0], q[1], 'path', 'Shortest path cell', 'done'); }); push(-1, -1, 'none', 'Path found: ' + (path.length - 1) + ' steps', 'done'); }
+    else push(-1, -1, 'none', 'No path found', null);
+    return { frames: out, R: R, C: C };
+  }
+  document.querySelectorAll('[data-bfs]').forEach(function (root) {
+    var host = root.querySelector('.grid-viz'), sel = root.querySelector('select');
+    var data, kind = 'bfs';
+    function build() { data = gridFrames(kind); host.innerHTML = ''; host.style.gridTemplateColumns = 'repeat(' + data.C + ', 1fr)'; host.cells = []; for (var r = 0; r < data.R; r++) for (var c = 0; c < data.C; c++) { var d = document.createElement('div'); d.className = 'cell'; if (GRID[r][c] === '#') d.classList.add('wall'); if (GRID[r][c] === 'S') { d.classList.add('start'); d.textContent = 'S'; } if (GRID[r][c] === 'E') { d.classList.add('goal'); d.textContent = 'E'; } host.appendChild(d); host.cells.push(d); } }
+    function draw(f) {
+      if (!host.cells) return;
+      host.cells.forEach(function (d) { d.classList.remove('front', 'path', 'seen'); });
+      if (f.r < 0) return;
+      var el = host.cells[f.r * data.C + f.c];
+      if (f.type === 'front') el.classList.add('front');
+      if (f.type === 'seen' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('seen');
+      if (f.type === 'path' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('path');
+      if (f.type === 'front' || f.type === 'seen') { /* keep earlier marks */ }
+    }
+    build();
+    player(root, data.frames, function (f) { host.cells && host.cells.forEach(function (d) { d.classList.remove('front'); }); draw(f); }, 'Press play or step. BFS explores layer by layer; DFS goes deep first.');
+    if (sel) sel.addEventListener('change', function () { kind = sel.value; build(); root.querySelector('[data-reset]').click(); });
+  });
+
+  // Binary search visualizer
+  document.querySelectorAll('[data-bin]').forEach(function (root) {
+    var arr = [1, 3, 5, 7, 9, 11, 13, 15, 17], target = 13, host = root.querySelector('.row'), frames = [];
+    var lo = 0, hi = arr.length - 1;
+    frames.push({ lo: 0, hi: arr.length - 1, mid: -1, text: 'Searching for ' + target + ' in a sorted list', sound: null });
+    while (lo <= hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      frames.push({ lo: lo, hi: hi, mid: mid, text: 'Middle is ' + arr[mid] + (arr[mid] === target ? ' — found it!' : arr[mid] < target ? ' — too small, search right' : ' — too big, search left'), sound: arr[mid] === target ? 'done' : 'tick' });
+      if (arr[mid] === target) break;
+      if (arr[mid] < target) lo = mid + 1; else hi = mid - 1;
+    }
+    function draw(f) {
+      host.innerHTML = '';
+      arr.forEach(function (v, idx) {
+        var b = document.createElement('div'); b.className = 'box';
+        var inRange = idx >= f.lo && idx <= f.hi;
+        b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? 'hsl(' + (200 + idx * 8) + ',80%,65%)' : '#2a2350';
+        b.style.color = idx === f.mid ? '#2a1d00' : inRange ? '#1a1030' : '#7d78a8';
+        b.textContent = v; host.appendChild(b);
+      });
+    }
+    player(root, frames, draw, 'Press play or step. Each step cuts the search range in half.');
+  });
+
+  // Stack and queue visualizers
   document.querySelectorAll('[data-stack]').forEach(function (root) {
-    var host = root.querySelector('.row'), status = root.querySelector('.status');
-    var items = [], nextVal = 1;
+    var host = root.querySelector('.row'), status = root.querySelector('.status'), items = [], nextVal = 1;
     function draw() {
       host.innerHTML = '';
-      items.forEach(function (v) {
-        var b = document.createElement('div'); b.className = 'box';
-        b.style.background = 'hsl(' + (v * 47 % 360) + ',90%,65%)'; b.textContent = v; host.appendChild(b);
-      });
+      items.forEach(function (v, idx) { var b = document.createElement('div'); b.className = 'box'; b.style.background = 'hsl(' + (v * 47 % 360) + ',90%,65%)'; b.textContent = v; host.appendChild(b); });
       if (!items.length) host.innerHTML = '<span class="meta">Empty</span>';
     }
-    root.querySelector('[data-push]').addEventListener('click', function () { items.push(nextVal++); draw(); status.textContent = 'Pushed to the top.'; });
+    var mode = root.getAttribute('data-stack');
+    var addLabel = mode === 'queue' ? 'Enqueue (join back)' : 'Push (add top)';
+    var remLabel = mode === 'queue' ? 'Dequeue (leave front)' : 'Pop (remove top)';
+    root.querySelector('[data-push]').textContent = addLabel;
+    root.querySelector('[data-pop]').textContent = remLabel;
+    root.querySelector('[data-push]').addEventListener('click', function () { if (mode === 'queue') items.push(nextVal++); else items.push(nextVal++); draw(); status.textContent = mode === 'queue' ? 'Joined at the back.' : 'Pushed to the top.'; sfx.pop(); });
     root.querySelector('[data-pop]').addEventListener('click', function () {
-      if (!items.length) { status.textContent = 'Nothing to pop.'; return; }
-      var v = items.pop(); draw(); status.textContent = 'Popped ' + v + ' from the top.';
+      if (!items.length) { status.textContent = 'Nothing to remove.'; return; }
+      var v = mode === 'queue' ? items.shift() : items.pop();
+      draw(); status.textContent = (mode === 'queue' ? 'Left from the front: ' : 'Popped from the top: ') + v; sfx.swap();
     });
     root.querySelector('[data-reset]').addEventListener('click', function () { items = []; nextVal = 1; draw(); status.textContent = 'Cleared.'; });
-    draw(); status.textContent = 'Push and pop. Last in, first out.';
+    draw(); status.textContent = mode === 'queue' ? 'First in, first out.' : 'Last in, first out.';
   });
 })();
+
 </script>
 </body>
 </html>
