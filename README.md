@@ -1,23 +1,22 @@
-# CS Learning site
+# CS Learning
 
-A static site with no build step. Each page is self-contained, so you can open any HTML file directly.
+▶️ **[Play it here](https://paraskevas7.github.io/cs-learning-site/)** (works on phone, tablet and computer, nothing to install)
+
+A free website that teaches **computer science** (algorithms, data structures, projects and free certificates) with animated visuals, step-by-step controls, sound, and quizzes. Plain HTML, CSS and JavaScript, with no accounts, no log-in and no tracking.
+
+## What's inside
+- **Algorithms:** sorting, searching, graphs, dynamic programming and greedy methods, with explanations, live visuals and three-question quizzes.
+- **Data structures:** stacks, queues, linked lists, hash tables, heaps, trees and union-find.
+- **Projects:** weekend projects and home automation projects for your GitHub.
+- **Certificates:** free courses that you can add to your CV.
+- **Videos:** every topic links to its video on the [CS_LEARNING YouTube channel](https://www.youtube.com/@CS_LEARNINGFORALL).
 
 ## Files
-- `index.html`, `algorithms.html`, `data-structures.html`, `projects.html`, `videos.html`, `certificates.html`: the pages.
-- `videos/`: the short videos (87 MP4 files, about 72 MB in total). `videos.html` plays them from this folder.
+- `index.html`, `algorithms.html`, `data-structures.html`, `projects.html`, `certificates.html`: the pages.
+- `thumbs/`: a preview image for each video.
 - `README.md`: this file.
-
-## Upload to GitHub
-GitHub's web uploader takes limited batches, so upload in steps:
-1. Upload the six HTML files and README.md first, and commit.
-2. Click **Add file > Upload files** and drag in the `videos` folder contents, around 20 to 30 files at a time, committing after each batch.
 
 ## Publish on GitHub Pages (free)
 1. Go to **Settings > Pages**.
 2. Choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-3. The site will be live at `https://YOUR-USERNAME.github.io/cs-learning-site/`.
-
-## Before publishing
-- Check the certificate course names and times on each provider's site.
-- Replace the placeholder video titles if you want better names.
-- Keep personal details such as your home address and student ID out of the files.
+3. The site will be live at the link above.
