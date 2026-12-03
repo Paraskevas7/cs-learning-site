@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | CS Learning</title>
+<meta name="description" content="Learn computer science with animated visuals, exercises, projects and free certificates.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='24' fill='%231d2a4a'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='17' fill='%23f4f1ff'/%3E%3Cpolygon points='32,30 27,35 37,35' fill='%23ffd23f'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0f0b1f;--bg2:#241046;--card:#1a1636;--line:#3b3370;--text:#f4f1ff;--muted:#b8b2e0;--yellow:#ffd23f;--coral:#ff6b6b;--teal:#2ee6c5;--violet:#9d7bff;--pink:#ff5fb2;--blue:#4dabff}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%}
+a{color:var(--teal)}
+header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;position:sticky;top:0;z-index:10;background:rgba(15,11,31,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;font-size:20px}
+.brand svg{width:40px;height:40px}
+nav a{color:var(--muted);text-decoration:none;margin-left:14px;font-weight:600;font-size:15px;padding:6px 10px;border-radius:99px}
+nav a:hover{color:var(--text);background:#2a2350}
+nav a.active{background:var(--yellow);color:#2a1d00}
+main{max-width:1040px;margin:0 auto;padding:30px 20px 60px}
+.hero{position:relative;text-align:center;padding:50px 20px;border-radius:28px;overflow:hidden;background:linear-gradient(120deg,var(--pink),var(--violet),var(--blue),var(--teal));background-size:300% 300%;animation:shift 10s ease infinite;color:#fff;box-shadow:0 20px 60px rgba(157,123,255,.35)}
+@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0 0 10px;line-height:1.1;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.hero p{font-size:18px;max-width:640px;margin:0 auto 20px;opacity:.95}
+.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font-size:16px;box-shadow:0 6px 0 #b8900e;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8900e}
+.btn.alt{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
+.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
+h1.page{font-size:clamp(28px,5vw,40px);margin:10px 0 6px}
+.lead{color:var(--muted);font-size:18px;margin:0 0 20px}
+h2{font-size:26px;margin:44px 0 16px;display:flex;align-items:center;gap:10px}
+h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow));box-shadow:0 0 14px var(--c,var(--yellow))}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 0 #0c0a1c}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--c,var(--yellow));box-shadow:0 16px 0 #0c0a1c,0 0 26px -6px var(--c,var(--yellow))}
+.card .ico{font-size:34px;margin-bottom:6px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
+.pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
+.meta{font-size:13px;color:var(--muted);margin-left:6px}
+.done-badge{position:absolute;top:14px;right:14px;font-size:20px;display:none}
+.card.done .done-badge{display:block}
+.path{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.path li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.path li::before{content:counter(s);flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--yellow),var(--coral));color:#2a1200}
+.viz{background:#120d28;border:2px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
+.viz-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:220px;padding:6px 0}
+.bar{flex:1;border-radius:10px 10px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px;font-weight:900;color:#1a1030;transition:height .35s ease,background .2s;min-width:0}
+.bar.hi{background:var(--yellow)!important}
+.bar.ok{background:var(--teal)!important}
+.status{margin-top:10px;font-weight:700;color:var(--muted);min-height:24px}
+.grid-viz{display:grid;gap:6px;margin:10px auto;max-width:360px}
+.cell{aspect-ratio:1;border-radius:10px;background:#2a2350;display:grid;place-items:center;font-weight:900;font-size:15px;transition:background .25s,transform .25s}
+.cell.wall{background:#07050f;border:2px solid #1d1740}
+.cell.seen{background:#3d6dff}
+.cell.front{background:var(--pink);transform:scale(1.08)}
+.cell.path{background:var(--yellow);color:#2a1d00}
+.cell.start{background:var(--teal);color:#042b24}
+.cell.goal{background:var(--coral)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;min-height:120px}
+.box{width:86px;height:70px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#1a1030;transition:all .3s}
+.note{background:linear-gradient(120deg,#1e2b52,#2c1f57);border-left:6px solid var(--teal);padding:16px 18px;border-radius:16px;margin:18px 0}
+.exercise{background:var(--card);border:2px dashed var(--pink);border-radius:22px;padding:20px;margin:16px 0}
+.exercise h3{margin:0 0 6px;color:var(--pink)}
+.choices{display:grid;gap:10px;margin:12px 0}
+.choice{text-align:left;background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--yellow)}
+.choice.right{background:rgba(46,230,197,.18);border-color:var(--teal)}
+.choice.wrong{background:rgba(255,107,107,.18);border-color:var(--coral)}
+.feedback{font-weight:800;min-height:26px}
+.feedback.ok{color:var(--teal)}
+.feedback.no{color:var(--coral)}
+.mascot{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hidden{display:none!important}
+footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
+@media (max-width:640px){nav a{margin-left:6px;font-size:13px;padding:5px 7px}.bars{height:170px}}
+
+header.site{position:static}
+nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+nav a{margin-left:0;white-space:nowrap;flex:0 0 auto}
+.brand{flex:0 0 auto}
+.hero .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
+.hero .btns .btn{margin:0}
+.popup-overlay{position:fixed;inset:0;background:rgba(8,5,20,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
+.popup-overlay.show{display:flex;animation:fadein .2s ease}
+.popup{background:var(--card);border:3px solid var(--yellow);border-radius:26px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,210,63,.35);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+.popup-icon{font-size:56px;margin-bottom:6px}
+.popup-title{font-size:28px;margin:0 0 8px}
+.popup-text{font-size:17px;color:#e4dfff;margin:0 0 18px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.card{overflow:visible}
+</style>
+</head>
+<body>
+<header class="site">
+  <a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" class="mascot"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a>
+  <nav><a href="index.html" class="">Home</a><a href="algorithms.html" class="">Algorithms</a><a href="data-structures.html" class="">Data Structures</a><a href="projects.html" class="active">Projects</a><a href="certificates.html" class="">Certificates</a></nav>
+</header>
+<main>
+
+<h1 class="page">Weekend projects</h1>
+<p class="lead">Small builds you can finish in a weekend, and show on GitHub. Each one teaches a specific skill.</p>
+<div class="grid">
+<div class="card" data-topic="p-calc" style="--c:var(--yellow)"><div class="ico">🧮</div><span class="pill">PARSING</span><h3 style="margin-top:8px">Expression calculator</h3><p>Evaluate maths expressions, and respect order of operations.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-files" style="--c:var(--coral)"><div class="ico">🗂️</div><span class="pill">AUTOMATION</span><h3 style="margin-top:8px">File organizer</h3><p>Sort files into folders by extension.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-maze" style="--c:var(--blue)"><div class="ico">🧩</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Maze solver</h3><p>Find the shortest path through a grid with BFS.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-route" style="--c:var(--blue)"><div class="ico">🗺️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Route planner</h3><p>Find the fastest route on a map with Dijkstra.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-sudoku" style="--c:var(--violet)"><div class="ico">🔢</div><span class="pill">RECURSION</span><h3 style="margin-top:8px">Sudoku solver</h3><p>Fill a grid with backtracking, undoing wrong guesses.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-huff" style="--c:var(--pink)"><div class="ico">🗜️</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Huffman compressor</h3><p>Build a tree that compresses text.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-ttt" style="--c:var(--teal)"><div class="ico">❌</div><span class="pill">GAME TREES</span><h3 style="margin-top:8px">Tic-tac-toe AI</h3><p>A computer player that searches every move with minimax.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-life" style="--c:var(--teal)"><div class="ico">🟩</div><span class="pill">SIMULATION</span><h3 style="margin-top:8px">Game of Life</h3><p>Simple rules that create patterns on a grid.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-kv" style="--c:var(--coral)"><div class="ico">🔐</div><span class="pill">HASHING</span><h3 style="margin-top:8px">Key-value store</h3><p>A hash table built from scratch.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-search" style="--c:var(--yellow)"><div class="ico">🔎</div><span class="pill">INDEXING</span><h3 style="margin-top:8px">Mini search engine</h3><p>An inverted index that finds documents by word.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-cipher" style="--c:var(--violet)"><div class="ico">🔑</div><span class="pill">MATHS</span><h3 style="margin-top:8px">Cipher tool</h3><p>Encode and decode text with a Caesar cipher.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="p-adv" style="--c:var(--pink)"><div class="ico">🏰</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Text adventure</h3><p>Rooms connected as a graph, with the player moving between them.</p><span class="done-badge">✅</span></div>
+</div>
+<h2><span class="dot" style="--c:var(--teal)"></span>Home automation</h2>
+<div class="grid">
+<div class="card" data-topic="h-sched" style="--c:var(--teal)"><div class="ico">⏰</div><span class="pill">TIMERS</span><h3 style="margin-top:8px">Lighting scheduler</h3><p>Run actions at set times, from a schedule in a file.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="h-state" style="--c:var(--teal)"><div class="ico">💡</div><span class="pill">STATES</span><h3 style="margin-top:8px">Hallway state machine</h3><p>A light that moves between idle and lit, with a timeout.</p><span class="done-badge">✅</span></div>
+<div class="card" data-topic="h-dash" style="--c:var(--teal)"><div class="ico">📊</div><span class="pill">WEB</span><h3 style="margin-top:8px">Home dashboard</h3><p>A small REST API that reports each device's state.</p><span class="done-badge">✅</span></div>
+</div>
+<div class="note">Source code is on <a href="https://github.com/Paraskevas7" target="_blank" rel="noopener">GitHub</a>. Add your own repository links here as you publish them.</div>
+
+</main>
+<footer class="site">CS Learning. Free learning for students. Course details change, so check the official page before you enrol.</footer>
+<script>
+(function () {
+  var KEY = 'cslearn-progress-v1';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) {} }
+  var progress = load();
+  document.querySelectorAll('[data-topic]').forEach(function (card) {
+    var id = card.getAttribute('data-topic');
+    if (progress[id]) card.classList.add('done');
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a,button')) return;
+      progress[id] = !progress[id]; save(progress); card.classList.toggle('done', !!progress[id]);
+    });
+  });
+  var counter = document.getElementById('progress-count');
+  if (counter) {
+    var total = document.querySelectorAll('[data-topic]').length;
+    var n = Object.keys(progress).filter(function (k) { return progress[k]; }).length;
+    counter.textContent = n + ' of ' + total + ' topics marked done';
+  }
+
+  // Popup used by exercises: appears only after an answer is picked.
+  var overlay = document.createElement('div');
+  overlay.className = 'popup-overlay';
+  overlay.innerHTML = '<div class="popup" role="dialog" aria-modal="true"><div class="popup-icon"></div><h3 class="popup-title"></h3><p class="popup-text"></p><button class="btn popup-close">Continue</button></div>';
+  document.body.appendChild(overlay);
+  function showPopup(ok, text) {
+    overlay.querySelector('.popup-icon').textContent = ok ? '🎉' : '🤔';
+    overlay.querySelector('.popup-title').textContent = ok ? 'Correct!' : 'Not quite';
+    overlay.querySelector('.popup-title').style.color = ok ? 'var(--teal)' : 'var(--coral)';
+    overlay.querySelector('.popup-text').textContent = text;
+    overlay.classList.add('show');
+  }
+  function hidePopup() { overlay.classList.remove('show'); }
+  overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.closest('.popup-close')) hidePopup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePopup(); });
+
+  document.querySelectorAll('.exercise').forEach(function (ex) {
+    var right = ex.getAttribute('data-answer');
+    ex.querySelectorAll('.choice').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (ex.dataset.locked) return;
+        ex.dataset.locked = '1';
+        var ok = btn.getAttribute('data-value') === right;
+        btn.classList.add(ok ? 'right' : 'wrong');
+        if (!ok) ex.querySelector('[data-value="' + right + '"]').classList.add('right');
+        showPopup(ok, ex.getAttribute('data-explain'));
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-sort]').forEach(function (root) {
+    var bars = root.querySelector('.bars'), status = root.querySelector('.status');
+    var start = [6, 3, 8, 1, 5, 2, 7], arr = start.slice(), timer = null;
+    function draw(hi, ok) {
+      bars.innerHTML = '';
+      var max = Math.max.apply(null, arr);
+      arr.forEach(function (v, i) {
+        var b = document.createElement('div');
+        b.className = 'bar' + (hi && hi.indexOf(i) > -1 ? ' hi' : '') + (ok ? ' ok' : '');
+        b.style.height = (v / max * 100) + '%';
+        b.style.background = 'hsl(' + (250 - v * 26) + ',90%,65%)';
+        b.textContent = v;
+        bars.appendChild(b);
+      });
+    }
+    function steps() {
+      var list = [], a = start.slice();
+      for (var i = 0; i < a.length; i++) for (var j = 0; j < a.length - i - 1; j++) {
+        list.push({ a: a.slice(), hi: [j, j + 1], text: 'Compare ' + a[j] + ' and ' + a[j + 1] });
+        if (a[j] > a[j + 1]) { var t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; list.push({ a: a.slice(), hi: [j, j + 1], text: 'Swap them' }); }
+      }
+      list.push({ a: a.slice(), ok: true, text: 'Sorted: ' + a.join(', ') });
+      return list;
+    }
+    root.querySelector('[data-go]').addEventListener('click', function () {
+      if (timer) clearInterval(timer);
+      arr = start.slice();
+      var list = steps(), k = 0;
+      timer = setInterval(function () {
+        var s = list[k++];
+        arr = s.a; draw(s.hi, s.ok); status.textContent = s.text;
+        if (k >= list.length) { clearInterval(timer); timer = null; }
+      }, 650);
+    });
+    root.querySelector('[data-reset]').addEventListener('click', function () {
+      if (timer) clearInterval(timer); timer = null;
+      arr = start.slice(); draw(); status.textContent = 'Reset. Press play to watch bubble sort.';
+    });
+    draw(); status.textContent = 'Press play to watch bubble sort.';
+  });
+
+  document.querySelectorAll('[data-bfs]').forEach(function (root) {
+    var grid = ['S.#....', '.##.##.', '...#...', '##...#.', '...#.#.', '.#.....', '...#..E'];
+    var R = grid.length, C = grid[0].length, host = root.querySelector('.grid-viz'), status = root.querySelector('.status'), timer = null;
+    host.style.gridTemplateColumns = 'repeat(' + C + ', 1fr)';
+    var cells = [];
+    for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+      var d = document.createElement('div'); d.className = 'cell'; host.appendChild(d); cells.push(d);
+      if (grid[r][c] === '#') d.classList.add('wall');
+      if (grid[r][c] === 'S') { d.classList.add('start'); d.textContent = 'S'; }
+      if (grid[r][c] === 'E') { d.classList.add('goal'); d.textContent = 'E'; }
+    }
+    function idx(r, c) { return r * C + c; }
+    function run() {
+      if (timer) clearInterval(timer);
+      cells.forEach(function (d) { d.classList.remove('seen', 'front', 'path'); });
+      var parent = {}, queue = [[0, 0]], visited = {'0,0': true}, frames = [], found = null;
+      while (queue.length) {
+        var cur = queue.shift();
+        frames.push({ type: 'front', r: cur[0], c: cur[1] });
+        if (grid[cur[0]][cur[1]] === 'E') { found = cur; break; }
+        [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (dd) {
+          var nr = cur[0] + dd[0], nc = cur[1] + dd[1], key = nr + ',' + nc;
+          if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr][nc] === '#' || visited[key]) return;
+          visited[key] = true; parent[key] = cur; queue.push([nr, nc]);
+          frames.push({ type: 'seen', r: nr, c: nc });
+        });
+      }
+      if (found) {
+        var p = found;
+        while (p) { frames.push({ type: 'path', r: p[0], c: p[1] }); p = parent[p[0] + ',' + p[1]]; }
+      }
+      var k = 0;
+      timer = setInterval(function () {
+        if (k >= frames.length) {
+          clearInterval(timer); timer = null;
+          status.textContent = found ? 'Shortest path found: ' + (frames.filter(function (f) { return f.type === 'path'; }).length - 1) + ' steps.' : 'No path.';
+          return;
+        }
+        var f = frames[k++], el = cells[idx(f.r, f.c)];
+        if (f.type === 'front') { cells.forEach(function (d) { d.classList.remove('front'); }); el.classList.add('front'); }
+        if (f.type === 'seen' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('seen');
+        if (f.type === 'path' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('path');
+        status.textContent = 'Breadth-first search: exploring ' + (f.type === 'path' ? 'the path' : 'the next layer');
+      }, 180);
+    }
+    root.querySelector('[data-go]').addEventListener('click', run);
+    status.textContent = 'Press play. BFS explores one layer at a time, so the first time it reaches E, it has the shortest path.';
+  });
+
+  document.querySelectorAll('[data-stack]').forEach(function (root) {
+    var host = root.querySelector('.row'), status = root.querySelector('.status');
+    var items = [], nextVal = 1;
+    function draw() {
+      host.innerHTML = '';
+      items.forEach(function (v) {
+        var b = document.createElement('div'); b.className = 'box';
+        b.style.background = 'hsl(' + (v * 47 % 360) + ',90%,65%)'; b.textContent = v; host.appendChild(b);
+      });
+      if (!items.length) host.innerHTML = '<span class="meta">Empty</span>';
+    }
+    root.querySelector('[data-push]').addEventListener('click', function () { items.push(nextVal++); draw(); status.textContent = 'Pushed to the top.'; });
+    root.querySelector('[data-pop]').addEventListener('click', function () {
+      if (!items.length) { status.textContent = 'Nothing to pop.'; return; }
+      var v = items.pop(); draw(); status.textContent = 'Popped ' + v + ' from the top.';
+    });
+    root.querySelector('[data-reset]').addEventListener('click', function () { items = []; nextVal = 1; draw(); status.textContent = 'Cleared.'; });
+    draw(); status.textContent = 'Push and pop. Last in, first out.';
+  });
+})();
+</script>
+</body>
+</html>
