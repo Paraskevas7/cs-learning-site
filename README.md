@@ -13,4 +13,7 @@ A free website that teaches **computer science** with animated visuals, step-by-
 - `index.html`, `algorithms.html`, `data-structures.html`, `projects.html`: the pages.
 - `README.md`: this file.
 
-
+## Publish on GitHub Pages (free)
+1. Go to **Settings > Pages**.
+2. Choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
+3. The site will be live at the link above.
