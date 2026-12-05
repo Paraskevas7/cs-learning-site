@@ -132,6 +132,28 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 .back-link{display:inline-block;margin-bottom:12px;font-weight:800;color:var(--teal)}
 .footer-beta{max-width:680px;margin:0 auto}
 .footer-beta a{color:var(--yellow);font-weight:800}
+.grid{align-items:start}
+.vctl .btn,.vctl .btn.step,.vctl .btn.reset,.vctl .btn.alt.sm{font-size:15px;padding:9px 14px;border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.vctl .btn.step{box-shadow:0 5px 0 #6a4fd1}
+.vctl .btn.reset{box-shadow:0 5px 0 #b84545}
+.vctl .arrow{font-size:18px}
+select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;padding:8px 30px 8px 12px}
+.btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
+.guide-overlay{position:fixed;inset:0;background:rgba(8,5,20,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}
+.guide-overlay.show{display:flex}
+.guide-box{background:var(--card);border:3px solid var(--yellow);border-radius:24px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px 22px;position:relative}
+.guide-box h2{margin:0 0 6px;font-size:26px}
+.guide-box .sub{color:var(--muted);font-size:16px;margin:0 0 12px}
+.guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
+.guide-box ol,.guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
+.guide-box li{margin-bottom:6px}
+.guide-x{position:absolute;top:12px;right:14px;background:var(--coral);color:#2a0a0a;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:16px;padding:6px 14px;cursor:pointer}
+.channel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2a1d5e,#14306b);border:2px solid var(--yellow);border-radius:22px;padding:20px}
+.channel h3{margin:0 0 4px;font-size:22px}
+.channel p{margin:0;color:#e4dfff}
+.yt-embed{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid var(--line);margin-top:14px;position:relative}
+.yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;color:var(--yellow);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
 @media (max-width:640px){header.site{position:static}.bars{height:190px}}
 
 </style>
@@ -148,7 +170,7 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 <div class="quiz" data-quiz="sorting"></div>
 <h2><span class="dot" style="--c:var(--teal)"></span>Searching and primes</h2><div class="viz" data-bin><div class="vctl"><span class="meta" data-title></span><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="row"></div><div class="status"></div></div><div class="grid"><div class="card" data-topic="binary" style="--c:var(--teal)"><div class="ico">🔍</div><span class="pill">SEARCH</span><h3 style="margin-top:8px">Binary search</h3><details class="how"><summary>How it works</summary><p><p class="idea">Binary search finds a value in a sorted list by checking the middle, then throwing away the half that cannot contain it. The range halves at each step.</p><ol><li>Set the search range to the whole list.</li><li>Check the middle value.</li><li>If it equals the target, stop. If the target is smaller, search the left half. If bigger, search the right half.</li><li>Repeat until the target is found or the range is empty.</li></ol><p class="ex"><b>Example:</b> Searching 13 in [1, 3, 5, 7, 9, 11, 13, 15, 17]: the middle is 9, so search right. The next middle is 13, found in two checks.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="sieve" style="--c:var(--teal)"><div class="ico">🧮</div><span class="pill">PRIMES</span><h3 style="margin-top:8px">Sieve of Eratosthenes</h3><details class="how"><summary>How it works</summary><p><p class="idea">The sieve of Eratosthenes finds all primes up to a limit by crossing out multiples, starting from the first prime.</p><ol><li>List all numbers from 2 to the limit.</li><li>Take the first number not crossed out. It is prime.</li><li>Cross out all of its multiples.</li><li>Repeat with the next number not crossed out, until you pass the square root of the limit.</li></ol><p class="ex"><b>Example:</b> Up to 11, crossing out multiples of 2 and 3 leaves 2, 3, 5, 7 and 11.</p></p></details><span class="done-badge">✅</span></div></div>
 <div class="quiz" data-quiz="searching"></div>
-<h2><span class="dot" style="--c:var(--blue)"></span>Graphs</h2><h2><span class="dot" style="--c:var(--blue)"></span>Live examples</h2><h3 class="live-h">Bellman-Ford</h3><p class="lead" style="margin-top:0">Relaxes every edge again and again; works with negative edges.</p><div class="viz" data-graph="bellman"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Floyd-Warshall</h3><p class="lead" style="margin-top:0">Tries each node as a stepping stone for every pair.</p><div class="viz" data-graph="floyd"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Kruskal</h3><p class="lead" style="margin-top:0">Takes the cheapest edges that do not form a cycle.</p><div class="viz" data-graph="kruskal"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Prim</h3><p class="lead" style="margin-top:0">Grows one tree from a start node, always adding the cheapest edge.</p><div class="viz" data-graph="prim"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Topological sort</h3><p class="lead" style="margin-top:0">Orders tasks so each comes after its prerequisites.</p><div class="viz" data-graph="topo"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Kosaraju</h3><p class="lead" style="margin-top:0">Finds groups of nodes that all reach each other.</p><div class="viz" data-graph="kosaraju"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">PageRank</h3><p class="lead" style="margin-top:0">Shares rank along links, so linked-to pages rise.</p><div class="viz" data-graph="pagerank"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><div class="viz" data-bfs><div class="vctl"><select class="pick" aria-label="Search type"><option value="bfs">Breadth-first search</option><option value="dfs">Depth-first search</option></select><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="grid-viz"></div><div class="status"></div></div><div class="grid"><div class="card" data-topic="bfs" style="--c:var(--blue)"><div class="ico">🌊</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Breadth-first search</h3><details class="how"><summary>How it works</summary><p><p class="idea">Breadth-first search explores a graph layer by layer, using a queue. It checks every node at distance 1 before any node at distance 2, so the first time it reaches the goal, the path is the shortest.</p><ol><li>Put the start node in a queue and mark it as visited.</li><li>Take the front node out of the queue.</li><li>Add each unvisited neighbour to the back of the queue and mark it visited.</li><li>Repeat until the goal is taken out of the queue, then follow the stored parents back to the start.</li></ol><p class="ex"><b>Example:</b> On a grid, BFS reaches every cell one step away, then two steps away, so the path it finds to the exit is the fewest steps.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="dfs" style="--c:var(--blue)"><div class="ico">🕳️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Depth-first search</h3><details class="how"><summary>How it works</summary><p><p class="idea">Depth-first search goes as far as it can along one path, then backtracks and tries the next branch. It uses a stack, or recursion.</p><ol><li>Put the start node on a stack and mark it visited.</li><li>Pop the top node.</li><li>Push its unvisited neighbours and mark them visited.</li><li>Repeat. When a node has no new neighbours, the search backtracks to the last branch.</li></ol><p class="ex"><b>Example:</b> DFS on a maze follows one corridor to its end before trying the next one, so the path it finds is not always the shortest.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="dijkstra" style="--c:var(--blue)"><div class="ico">🗺️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Dijkstra</h3><details class="how"><summary>How it works</summary><p><p class="idea">Dijkstra's algorithm finds the shortest distance from a start node to every other node. It always works on the closest node it has not finished yet.</p><ol><li>Set the start distance to 0 and every other distance to infinity.</li><li>Pick the unfinished node with the smallest distance.</li><li>For each neighbour, check whether going through this node is shorter, and update it if so.</li><li>Mark the node as finished and repeat until all nodes are finished.</li></ol><p class="ex"><b>Example:</b> If A to B costs 4 and A to C costs 1, then reaching C first lets Dijkstra check whether C to B is shorter than 4.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="bellman" style="--c:var(--blue)"><div class="ico">📉</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Bellman-Ford</h3><details class="how"><summary>How it works</summary><p><p class="idea">Bellman-Ford finds shortest paths even when some edges have negative weights. It checks every edge many times, and it can detect a negative cycle.</p><ol><li>Set the start distance to 0 and all others to infinity.</li><li>Go through every edge, and relax it: if going through it is shorter, update the distance.</li><li>Repeat this V minus 1 times, where V is the number of nodes.</li><li>Check every edge once more. If any distance still improves, there is a negative cycle.</li></ol><p class="ex"><b>Example:</b> A negative edge can make a longer route cheaper than a direct one, which Dijkstra cannot handle.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="floyd" style="--c:var(--blue)"><div class="ico">🌐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Floyd-Warshall</h3><details class="how"><summary>How it works</summary><p><p class="idea">Floyd-Warshall finds the shortest path between every pair of nodes. It tries each node as a stepping stone between every pair.</p><ol><li>Start with a table of direct edge costs, and infinity where there is no edge.</li><li>For each node k, check every pair (i, j): is going i to k to j shorter than i to j?</li><li>Update the table when it is shorter.</li><li>After all nodes have been tried, the table holds every shortest distance.</li></ol><p class="ex"><b>Example:</b> With a table of 4 nodes, the algorithm makes 4 passes over all 16 pairs.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="kruskal" style="--c:var(--blue)"><div class="ico">🌳</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kruskal</h3><details class="how"><summary>How it works</summary><p><p class="idea">Kruskal's algorithm builds a minimum spanning tree, the cheapest set of edges that connects all nodes without a cycle.</p><ol><li>Sort all edges from cheapest to most expensive.</li><li>Take the next edge.</li><li>If it joins two groups that are not yet connected, keep it. If it would make a cycle, skip it.</li><li>Stop when every node is connected.</li></ol><p class="ex"><b>Example:</b> Union-find is used to check quickly whether two nodes are already in the same group.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="prim" style="--c:var(--blue)"><div class="ico">🌲</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Prim</h3><details class="how"><summary>How it works</summary><p><p class="idea">Prim's algorithm grows a minimum spanning tree from one node, always adding the cheapest edge that reaches a new node.</p><ol><li>Start from any node, and put it in the tree.</li><li>Look at all edges that leave the tree.</li><li>Add the cheapest one that reaches a node outside the tree.</li><li>Repeat until every node is in the tree.</li></ol><p class="ex"><b>Example:</b> Starting from A, Prim adds the cheapest edge out of A, then the cheapest edge out of the bigger tree, and so on.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="topo" style="--c:var(--blue)"><div class="ico">📋</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Topological sort</h3><details class="how"><summary>How it works</summary><p><p class="idea">Topological sort orders the tasks of a directed graph so every task comes after the tasks it depends on. It only works if there are no cycles.</p><ol><li>Count how many prerequisites each node has.</li><li>Put every node with no prerequisites into a queue.</li><li>Take a node from the queue, add it to the order, and remove its outgoing edges.</li><li>When a node has no prerequisites left, add it to the queue. If nodes are left over, there is a cycle.</li></ol><p class="ex"><b>Example:</b> For tasks A to B and B to C, the order is A, B, C.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="kosaraju" style="--c:var(--blue)"><div class="ico">🔗</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kosaraju</h3><details class="how"><summary>How it works</summary><p><p class="idea">Kosaraju's algorithm finds the strongly connected components of a directed graph. A component is a group where every node can reach every other node.</p><ol><li>Run depth-first search on the graph and record the order nodes finish.</li><li>Reverse all the edges.</li><li>Run depth-first search again, starting from the node that finished last.</li><li>Each search from one start finds one component.</li></ol><p class="ex"><b>Example:</b> Two nodes that point at each other, with no other links, form one component.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="pagerank" style="--c:var(--blue)"><div class="ico">⭐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">PageRank</h3><details class="how"><summary>How it works</summary><p><p class="idea">PageRank measures how important each page is, based on which pages link to it. A link from an important page is worth more.</p><ol><li>Give every page the same starting rank.</li><li>Each page shares its rank equally among the pages it links to.</li><li>Add up the rank each page receives.</li><li>Repeat until the ranks stop changing much.</li></ol><p class="ex"><b>Example:</b> A page linked to by many important pages ends up with a high rank.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="astar" style="--c:var(--blue)"><div class="ico">🧭</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">A* pathfinding</h3><details class="how"><summary>How it works</summary><p><p class="idea">A* finds the shortest path like Dijkstra, but it adds an estimate of the distance left to the goal, so it looks at fewer nodes.</p><ol><li>Score each node as cost so far plus estimated cost to the goal.</li><li>Always expand the node with the lowest score.</li><li>Update neighbours when a cheaper route is found.</li><li>Stop when the goal is reached.</li></ol><p class="ex"><b>Example:</b> On a map, the straight-line distance to the goal is a good estimate, because a road can never be shorter than the straight line.</p></p></details><span class="done-badge">✅</span></div></div>
+<h2><span class="dot" style="--c:var(--blue)"></span>Graphs</h2><h2><span class="dot" style="--c:var(--blue)"></span>Live examples</h2><h3 class="live-h">Bellman-Ford</h3><p class="lead" style="margin-top:0">Relaxes every edge again and again; works with negative edges.</p><div class="viz" data-graph="bellman"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button><button class="btn ghost sm" data-toggle>Directed graph (switch)</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Floyd-Warshall</h3><p class="lead" style="margin-top:0">Tries each node as a stepping stone for every pair.</p><div class="viz" data-graph="floyd"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button><button class="btn ghost sm" data-toggle>Directed graph (switch)</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Kruskal</h3><p class="lead" style="margin-top:0">Takes the cheapest edges that do not form a cycle.</p><div class="viz" data-graph="kruskal"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Prim</h3><p class="lead" style="margin-top:0">Grows one tree from a start node, always adding the cheapest edge.</p><div class="viz" data-graph="prim"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Topological sort</h3><p class="lead" style="margin-top:0">Orders tasks so each comes after its prerequisites.</p><div class="viz" data-graph="topo"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button><button class="btn ghost sm" data-toggle>Directed graph (switch)</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">Kosaraju</h3><p class="lead" style="margin-top:0">Finds groups of nodes that all reach each other.</p><div class="viz" data-graph="kosaraju"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button><button class="btn ghost sm" data-toggle>Directed graph (switch)</button></div><div class="gwrap"></div><div class="status"></div></div><h3 class="live-h">PageRank</h3><p class="lead" style="margin-top:0">Shares rank along links, so linked-to pages rise.</p><div class="viz" data-graph="pagerank"><div class="vctl"><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button><button class="btn ghost sm" data-toggle>Directed graph (switch)</button></div><div class="gwrap"></div><div class="status"></div></div><div class="viz" data-bfs><div class="vctl"><select class="pick" aria-label="Search type"><option value="bfs">Breadth-first search</option><option value="dfs">Depth-first search</option></select><button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button><button class="btn alt sm" data-new>Another example</button></div><div class="grid-viz"></div><div class="status"></div></div><div class="grid"><div class="card" data-topic="bfs" style="--c:var(--blue)"><div class="ico">🌊</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Breadth-first search</h3><details class="how"><summary>How it works</summary><p><p class="idea">Breadth-first search explores a graph layer by layer, using a queue. It checks every node at distance 1 before any node at distance 2, so the first time it reaches the goal, the path is the shortest.</p><ol><li>Put the start node in a queue and mark it as visited.</li><li>Take the front node out of the queue.</li><li>Add each unvisited neighbour to the back of the queue and mark it visited.</li><li>Repeat until the goal is taken out of the queue, then follow the stored parents back to the start.</li></ol><p class="ex"><b>Example:</b> On a grid, BFS reaches every cell one step away, then two steps away, so the path it finds to the exit is the fewest steps.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="dfs" style="--c:var(--blue)"><div class="ico">🕳️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Depth-first search</h3><details class="how"><summary>How it works</summary><p><p class="idea">Depth-first search goes as far as it can along one path, then backtracks and tries the next branch. It uses a stack, or recursion.</p><ol><li>Put the start node on a stack and mark it visited.</li><li>Pop the top node.</li><li>Push its unvisited neighbours and mark them visited.</li><li>Repeat. When a node has no new neighbours, the search backtracks to the last branch.</li></ol><p class="ex"><b>Example:</b> DFS on a maze follows one corridor to its end before trying the next one, so the path it finds is not always the shortest.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="dijkstra" style="--c:var(--blue)"><div class="ico">🗺️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Dijkstra</h3><details class="how"><summary>How it works</summary><p><p class="idea">Dijkstra's algorithm finds the shortest distance from a start node to every other node. It always works on the closest node it has not finished yet.</p><ol><li>Set the start distance to 0 and every other distance to infinity.</li><li>Pick the unfinished node with the smallest distance.</li><li>For each neighbour, check whether going through this node is shorter, and update it if so.</li><li>Mark the node as finished and repeat until all nodes are finished.</li></ol><p class="ex"><b>Example:</b> If A to B costs 4 and A to C costs 1, then reaching C first lets Dijkstra check whether C to B is shorter than 4.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="bellman" style="--c:var(--blue)"><div class="ico">📉</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Bellman-Ford</h3><details class="how"><summary>How it works</summary><p><p class="idea">Bellman-Ford finds shortest paths even when some edges have negative weights. It checks every edge many times, and it can detect a negative cycle.</p><ol><li>Set the start distance to 0 and all others to infinity.</li><li>Go through every edge, and relax it: if going through it is shorter, update the distance.</li><li>Repeat this V minus 1 times, where V is the number of nodes.</li><li>Check every edge once more. If any distance still improves, there is a negative cycle.</li></ol><p class="ex"><b>Example:</b> A negative edge can make a longer route cheaper than a direct one, which Dijkstra cannot handle.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="floyd" style="--c:var(--blue)"><div class="ico">🌐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Floyd-Warshall</h3><details class="how"><summary>How it works</summary><p><p class="idea">Floyd-Warshall finds the shortest path between every pair of nodes. It tries each node as a stepping stone between every pair.</p><ol><li>Start with a table of direct edge costs, and infinity where there is no edge.</li><li>For each node k, check every pair (i, j): is going i to k to j shorter than i to j?</li><li>Update the table when it is shorter.</li><li>After all nodes have been tried, the table holds every shortest distance.</li></ol><p class="ex"><b>Example:</b> With a table of 4 nodes, the algorithm makes 4 passes over all 16 pairs.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="kruskal" style="--c:var(--blue)"><div class="ico">🌳</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kruskal</h3><details class="how"><summary>How it works</summary><p><p class="idea">Kruskal's algorithm builds a minimum spanning tree, the cheapest set of edges that connects all nodes without a cycle.</p><ol><li>Sort all edges from cheapest to most expensive.</li><li>Take the next edge.</li><li>If it joins two groups that are not yet connected, keep it. If it would make a cycle, skip it.</li><li>Stop when every node is connected.</li></ol><p class="ex"><b>Example:</b> Union-find is used to check quickly whether two nodes are already in the same group.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="prim" style="--c:var(--blue)"><div class="ico">🌲</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Prim</h3><details class="how"><summary>How it works</summary><p><p class="idea">Prim's algorithm grows a minimum spanning tree from one node, always adding the cheapest edge that reaches a new node.</p><ol><li>Start from any node, and put it in the tree.</li><li>Look at all edges that leave the tree.</li><li>Add the cheapest one that reaches a node outside the tree.</li><li>Repeat until every node is in the tree.</li></ol><p class="ex"><b>Example:</b> Starting from A, Prim adds the cheapest edge out of A, then the cheapest edge out of the bigger tree, and so on.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="topo" style="--c:var(--blue)"><div class="ico">📋</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Topological sort</h3><details class="how"><summary>How it works</summary><p><p class="idea">Topological sort orders the tasks of a directed graph so every task comes after the tasks it depends on. It only works if there are no cycles.</p><ol><li>Count how many prerequisites each node has.</li><li>Put every node with no prerequisites into a queue.</li><li>Take a node from the queue, add it to the order, and remove its outgoing edges.</li><li>When a node has no prerequisites left, add it to the queue. If nodes are left over, there is a cycle.</li></ol><p class="ex"><b>Example:</b> For tasks A to B and B to C, the order is A, B, C.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="kosaraju" style="--c:var(--blue)"><div class="ico">🔗</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Kosaraju</h3><details class="how"><summary>How it works</summary><p><p class="idea">Kosaraju's algorithm finds the strongly connected components of a directed graph. A component is a group where every node can reach every other node.</p><ol><li>Run depth-first search on the graph and record the order nodes finish.</li><li>Reverse all the edges.</li><li>Run depth-first search again, starting from the node that finished last.</li><li>Each search from one start finds one component.</li></ol><p class="ex"><b>Example:</b> Two nodes that point at each other, with no other links, form one component.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="pagerank" style="--c:var(--blue)"><div class="ico">⭐</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">PageRank</h3><details class="how"><summary>How it works</summary><p><p class="idea">PageRank measures how important each page is, based on which pages link to it. A link from an important page is worth more.</p><ol><li>Give every page the same starting rank.</li><li>Each page shares its rank equally among the pages it links to.</li><li>Add up the rank each page receives.</li><li>Repeat until the ranks stop changing much.</li></ol><p class="ex"><b>Example:</b> A page linked to by many important pages ends up with a high rank.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="astar" style="--c:var(--blue)"><div class="ico">🧭</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">A* pathfinding</h3><details class="how"><summary>How it works</summary><p><p class="idea">A* finds the shortest path like Dijkstra, but it adds an estimate of the distance left to the goal, so it looks at fewer nodes.</p><ol><li>Score each node as cost so far plus estimated cost to the goal.</li><li>Always expand the node with the lowest score.</li><li>Update neighbours when a cheaper route is found.</li><li>Stop when the goal is reached.</li></ol><p class="ex"><b>Example:</b> On a map, the straight-line distance to the goal is a good estimate, because a road can never be shorter than the straight line.</p></p></details><span class="done-badge">✅</span></div></div>
 <div class="quiz" data-quiz="graphs"></div>
 <h2><span class="dot" style="--c:var(--pink)"></span>Dynamic programming and greedy</h2><div class="grid"><div class="card" data-topic="fib" style="--c:var(--pink)"><div class="ico">🐇</div><span class="pill">DP</span><h3 style="margin-top:8px">Fibonacci with memory</h3><details class="how"><summary>How it works</summary><p><p class="idea">Dynamic programming with memory: store each answer the first time you calculate it, so later you look it up instead of recalculating.</p><ol><li>Write the recursive rule: fib(n) = fib(n - 1) + fib(n - 2).</li><li>Keep a table of answers already found.</li><li>Before calculating, check the table. If the answer is there, return it.</li><li>Otherwise calculate it, store it in the table, and return it.</li></ol><p class="ex"><b>Example:</b> fib(6) needs fib(5) and fib(4), but fib(4) is only calculated once and then reused.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="knap" style="--c:var(--pink)"><div class="ico">🎒</div><span class="pill">DP</span><h3 style="margin-top:8px">Knapsack</h3><details class="how"><summary>How it works</summary><p><p class="idea">Knapsack picks items to get the most value without going over a weight limit. For each capacity, it stores the best value found so far.</p><ol><li>Make a table with a row for each item and a column for each capacity.</li><li>For each cell, choose the better of: skip the item, or take it and add its value to the best value for the leftover capacity.</li><li>Fill the table row by row.</li><li>The bottom-right cell is the best value.</li></ol><p class="ex"><b>Example:</b> With capacity 5 and items of weight 2 (value 3) and weight 3 (value 4), taking both is too heavy, so the best is 4.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="coin" style="--c:var(--pink)"><div class="ico">🪙</div><span class="pill">DP</span><h3 style="margin-top:8px">Coin change</h3><details class="how"><summary>How it works</summary><p><p class="idea">Coin change finds the fewest coins that make an amount. For each amount, it uses the best answers for smaller amounts.</p><ol><li>Set the answer for 0 to 0 coins.</li><li>For each amount from 1 up to the target, try every coin that fits.</li><li>The answer is one more than the best answer for the amount left after that coin.</li><li>Keep the smallest answer found.</li></ol><p class="ex"><b>Example:</b> For 6 with coins 1, 3 and 4, the answer is 2 coins, 3 plus 3.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="lcs" style="--c:var(--pink)"><div class="ico">🔤</div><span class="pill">DP</span><h3 style="margin-top:8px">Longest common subsequence</h3><details class="how"><summary>How it works</summary><p><p class="idea">Longest common subsequence finds the longest sequence of letters that appears in both words, in the same order, not necessarily next to each other.</p><ol><li>Make a table with one row for each letter of word one and one column for each letter of word two.</li><li>If the letters match, add 1 to the value diagonally up and left.</li><li>If they do not match, take the bigger value from above or from the left.</li><li>The bottom-right cell holds the answer.</li></ol><p class="ex"><b>Example:</b> For ABCD and ACDB, the longest common subsequence is ACD, with length 3.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="edit" style="--c:var(--pink)"><div class="ico">✏️</div><span class="pill">DP</span><h3 style="margin-top:8px">Edit distance</h3><details class="how"><summary>How it works</summary><p><p class="idea">Edit distance counts the fewest insertions, deletions and replacements that turn one word into another.</p><ol><li>Make a table with the prefixes of both words along its edges.</li><li>If the letters match, copy the diagonal value.</li><li>If they do not match, take the smallest of: the cell above, the cell to the left, or the diagonal, plus 1.</li><li>The bottom-right cell is the edit distance.</li></ol><p class="ex"><b>Example:</b> CAT becomes CUT with one replacement, so the edit distance is 1.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="kadane" style="--c:var(--pink)"><div class="ico">📈</div><span class="pill">DP</span><h3 style="margin-top:8px">Kadane's algorithm</h3><details class="how"><summary>How it works</summary><p><p class="idea">Kadane's algorithm finds the maximum sum of a contiguous part of a list in one pass, by keeping the best sum that ends at each position.</p><ol><li>Set the running sum and the best sum to the first value.</li><li>For each next value, either extend the running sum or start again from this value, whichever is bigger.</li><li>Update the best sum if the running sum is bigger.</li><li>The best sum at the end is the answer.</li></ol><p class="ex"><b>Example:</b> On [-2, 1, -3, 4, -1, 2, 1], the best part is 4, -1, 2, 1, with sum 6.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="activity" style="--c:var(--pink)"><div class="ico">📅</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Activity selection</h3><details class="how"><summary>How it works</summary><p><p class="idea">Activity selection picks the most activities that do not overlap, by always choosing the one that finishes earliest.</p><ol><li>Sort the activities by finish time.</li><li>Take the first activity.</li><li>Take the next activity whose start is at or after the finish of the last one you took.</li><li>Repeat until the list ends.</li></ol><p class="ex"><b>Example:</b> From A (1 to 4), B (3 to 5), C (0 to 6), D (5 to 7), E (8 to 9), F (5 to 9), the choice is A, D and E.</p></p></details><span class="done-badge">✅</span></div><div class="card" data-topic="huffman" style="--c:var(--pink)"><div class="ico">🗜️</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Huffman coding</h3><details class="how"><summary>How it works</summary><p><p class="idea">Huffman coding builds a tree that gives frequent letters short codes and rare letters long codes, so the text takes fewer bits.</p><ol><li>Count how often each letter appears.</li><li>Take the two least frequent items and join them under a new node.</li><li>Add the new node back, with the sum of their counts.</li><li>Repeat until one tree is left. Left means 0 and right means 1.</li></ol><p class="ex"><b>Example:</b> In AAAB, A gets a short code because it is frequent, and B gets a longer one.</p></p></details><span class="done-badge">✅</span></div></div>
 <div class="quiz" data-quiz="dp"></div>
@@ -211,6 +233,34 @@ window.QUIZZES=QZ;
       if (e.target.closest('a,summary,details')) return;
       progress[id] = !progress[id]; try { localStorage.setItem(PKEY, JSON.stringify(progress)); } catch (err) {}
       card.classList.toggle('done', !!progress[id]);
+    });
+  });
+
+  // Project pop-up: the how-to opens in a box on the same page
+  var guideOv = document.createElement('div');
+  guideOv.className = 'guide-overlay';
+  guideOv.innerHTML = '<div class="guide-box" role="dialog" aria-modal="true"><button class="guide-x" type="button">Close ✕</button><div class="guide-body"></div></div>';
+  document.body.appendChild(guideOv);
+  function openGuide(id) {
+    var g = (window.GUIDES || {})[id]; if (!g) return;
+    var h = '<h2>' + g.title + '</h2><p class="sub">Language: ' + g.lang + ' · Time: ' + g.time + '</p><p style="font-size:17px;line-height:1.6">' + g.idea + '</p>';
+    h += '<h3>What you need</h3><ul>' + g.needs.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    h += '<h3>How to build it</h3><ol>' + g.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+    h += '<h3>Finish it</h3><p style="font-size:16px;line-height:1.6">' + g.finish + '</p>';
+    guideOv.querySelector('.guide-body').innerHTML = h;
+    guideOv.classList.add('show');
+  }
+  document.querySelectorAll('[data-proj]').forEach(function (el) { el.addEventListener('click', function () { openGuide(el.getAttribute('data-proj')); }); });
+  guideOv.addEventListener('click', function (e) { if (e.target === guideOv || e.target.closest('.guide-x')) guideOv.classList.remove('show'); });
+
+  // Home: play one YouTube result for the channel on demand
+  document.querySelectorAll('[data-yt]').forEach(function (box) {
+    var b = box.querySelector('.yt-play');
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); f.setAttribute('allowfullscreen', '');
+      f.src = 'https://www.youtube.com/embed?listType=search&list=CS_LEARNING&autoplay=1';
+      box.innerHTML = ''; box.appendChild(f);
     });
   });
 
@@ -473,95 +523,114 @@ window.QUIZZES=QZ;
 <script>
 
 (function () {
-  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#2a2350', C_EDGE = '#5a5296', C_HOT = '#ff5fb2';
+  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#2a2350', C_EDGE = '#6a63b0', C_HOT = '#ff5fb2', C_TREE = '#ff5fb2';
   var PAL = ['#2ee6c5', '#4dabff', '#ff5fb2', '#ffd23f', '#9d7bff'];
-  var uid = 0;
+  var uid = 0, RAD = 26;
 
-  // Draw a small graph with nodes at fixed positions (300 x 260 units). Returns a draw(frame) function.
+  function ekey(u, v, directed) { return directed ? u + '>' + v : [u, v].sort().join('-'); }
+
+  // Draw a graph (300 x 260 units). Arrows stop at the node edge so they stay visible.
   function gviz(host, G) {
     uid++;
-    var mid = 'arr' + uid;
+    var mid = 'arr' + uid, svgNS = 'http://www.w3.org/2000/svg';
     host.innerHTML = '';
     var box = document.createElement('div'); box.className = 'gbox';
-    var svgNS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', '0 0 300 260'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'gsvg');
-    svg.innerHTML = '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8f88cc"/></marker></defs>';
+    svg.innerHTML = '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9c3f5"/></marker></defs>';
     box.appendChild(svg);
-    var edgeEls = {}, labelEls = {}, nodeEls = {};
+    var edgeEls = {}, labelEls = [], nodeEls = {};
+    function pos(id) { var n = G.nodes.filter(function (q) { return q.id === id; })[0]; return { x: n.x, y: n.y }; }
     G.edges.forEach(function (e) {
-      var a = pos(e.u), b = pos(e.v);
+      var a = pos(e.u), b = pos(e.v), dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / L, uy = dy / L;
       var line = document.createElementNS(svgNS, 'line');
-      line.setAttribute('x1', a.x); line.setAttribute('y1', a.y); line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+      line.setAttribute('x1', a.x + ux * RAD); line.setAttribute('y1', a.y + uy * RAD);
+      line.setAttribute('x2', b.x - ux * RAD); line.setAttribute('y2', b.y - uy * RAD);
       line.setAttribute('stroke', C_EDGE); line.setAttribute('stroke-width', '3');
       if (G.directed) line.setAttribute('marker-end', 'url(#' + mid + ')');
       svg.appendChild(line);
+      var k = ekey(e.u, e.v, G.directed);
+      edgeEls[k] = line; if (!G.directed) edgeEls[ekey(e.v, e.u, false)] = line;
+      labelEls.push({ k: k, el: null, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, w: e.w });
+    });
+    // weight labels go on top, with a dark outline so the numbers stay readable on any line colour
+    labelEls.forEach(function (l) {
+      if (l.w === undefined) return;
       var t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', (a.x + b.x) / 2); t.setAttribute('y', (a.y + b.y) / 2 - 6);
-      t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '13'); t.setAttribute('font-weight', '800'); t.setAttribute('fill', '#ffffff');
-      t.textContent = e.w !== undefined ? e.w : '';
-      svg.appendChild(t);
-      edgeEls[ekey(e.u, e.v, G.directed)] = line; labelEls[ekey(e.u, e.v, G.directed)] = t;
-      if (!G.directed) { edgeEls[ekey(e.v, e.u, false)] = line; }
+      t.setAttribute('x', l.mx); t.setAttribute('y', l.my - 7); t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size', '15'); t.setAttribute('font-weight', '900'); t.setAttribute('fill', '#ffffff');
+      t.setAttribute('stroke', '#0f0b1f'); t.setAttribute('stroke-width', '4'); t.setAttribute('paint-order', 'stroke');
+      t.textContent = l.w; svg.appendChild(t);
     });
     G.nodes.forEach(function (n) {
       var d = document.createElement('div'); d.className = 'gnode'; d.style.left = (n.x / 300 * 100) + '%'; d.style.top = (n.y / 260 * 100) + '%';
       d.textContent = n.id; box.appendChild(d); nodeEls[n.id] = d;
     });
     host.appendChild(box);
-    function pos(id) { var n = G.nodes.filter(function (q) { return q.id === id; })[0]; return { x: n.x, y: n.y }; }
     return function draw(f) {
       Object.keys(nodeEls).forEach(function (id) {
         var s = (f.n && f.n[id]) || {};
         nodeEls[id].style.background = s.c || C_OFF;
         nodeEls[id].style.color = s.c ? '#1a1030' : '#ffffff';
+        nodeEls[id].style.borderColor = s.c ? '#ffffff' : '#3b3370';
         nodeEls[id].textContent = s.t !== undefined ? s.t : id;
       });
       Object.keys(edgeEls).forEach(function (k) { edgeEls[k].setAttribute('stroke', C_EDGE); edgeEls[k].setAttribute('stroke-width', '3'); });
-      Object.keys(f.e || {}).forEach(function (k) {
-        var el = edgeEls[k]; if (!el) return;
-        el.setAttribute('stroke', f.e[k]); el.setAttribute('stroke-width', '6');
-      });
+      Object.keys(f.e || {}).forEach(function (k) { var el = edgeEls[k]; if (el) { el.setAttribute('stroke', f.e[k]); el.setAttribute('stroke-width', '7'); } });
       if (f.table !== undefined) { var tb = host.parentNode.querySelector('.gtable'); if (tb) tb.innerHTML = f.table; }
     };
   }
-  function ekey(u, v, directed) { return directed ? u + '>' + v : [u, v].sort().join('-'); }
 
-  // Frame generators -------------------------------------------------------
+  // Arcs: in a directed graph only u>v counts. In an undirected graph both ways count.
+  function arcs(G) {
+    if (G.directed) return G.edges.map(function (e) { return { u: e.u, v: e.v, w: e.w }; });
+    var out = [];
+    G.edges.forEach(function (e) { out.push({ u: e.u, v: e.v, w: e.w }); out.push({ u: e.v, v: e.u, w: e.w }); });
+    return out;
+  }
+
   function bellman(G) {
-    var d = {}, out = [], text;
+    var d = {}, out = [], ARCS = arcs(G), V = G.nodes.length;
     G.nodes.forEach(function (n) { d[n.id] = Infinity; }); d[G.start] = 0;
-    function snap(text, e, sound, hl) { var n = {}; G.nodes.forEach(function (x) { var v = d[x.id]; n[x.id] = { t: x.id + ':' + (v === Infinity ? '∞' : v), c: (hl && hl[x.id]) || null }; }); out.push({ n: n, e: e || {}, text: text, sound: sound }); }
-    snap('Start at ' + G.start + ': distance 0, every other node is ∞', {}, 'done', {});
-    var V = G.nodes.length;
+    function lab(id) { return id + ':' + (d[id] === Infinity ? '∞' : d[id]); }
+    function snap(text, e, sound, cols) {
+      var n = {}; G.nodes.forEach(function (x) { n[x.id] = { t: lab(x.id), c: (cols && cols[x.id]) || null }; });
+      out.push({ n: n, e: e || {}, text: text, sound: sound });
+    }
+    snap('Start at ' + G.start + ': its distance is 0, every other node is ∞', {}, 'done', (function () { var c = {}; c[G.start] = C_DONE; return c; })());
     for (var i = 1; i < V; i++) {
-      G.edges.forEach(function (e) {
-        var k = ekey(e.u, e.v, true);
-        snap('Round ' + i + ': check ' + e.u + ' to ' + e.v + ' (weight ' + e.w + ')', (function () { var o = {}; o[k] = C_CUR; return o; })(), 'tick', {});
+      ARCS.forEach(function (e) {
+        var k = ekey(e.u, e.v, true), cols = {}; cols[e.u] = C_CUR; cols[e.v] = C_HOT;
+        var ed = {}; ed[k] = C_CUR;
+        snap('Round ' + i + ': check ' + e.u + ' to ' + e.v + ' (weight ' + e.w + ')', ed, 'tick', cols);
         if (d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]) {
           d[e.v] = d[e.u] + e.w;
-          var hl = {}; hl[e.v] = C_DONE;
-          var o = {}; o[k] = C_DONE;
-          snap(e.v + ' improves to ' + d[e.v], o, 'done', hl);
+          var c2 = {}; c2[e.v] = C_DONE; c2[e.u] = C_DONE;
+          var ed2 = {}; ed2[k] = C_DONE;
+          snap(e.v + ' improves to ' + d[e.v], ed2, 'done', c2);
         }
       });
     }
-    var neg = G.edges.some(function (e) { return d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]; });
-    snap(neg ? 'Still improving: there is a negative cycle.' : 'Done. These are the shortest distances from ' + G.start + '.', {}, neg ? 'swap' : 'done', {});
+    var neg = ARCS.some(function (e) { return d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]; });
+    snap(neg ? 'Still improving after V − 1 rounds: there is a negative cycle.' : 'Done. These are the shortest distances from ' + G.start + '.', {}, neg ? 'swap' : 'done', {});
     return out;
   }
 
   function floyd(G) {
-    var ids = G.nodes.map(function (n) { return n.id; }), INF = 1e9, dist = {}, out = [];
+    var ids = G.nodes.map(function (n) { return n.id; }), INF = 1e9, dist = {}, out = [], ARCS = arcs(G);
     ids.forEach(function (i) { dist[i] = {}; ids.forEach(function (j) { dist[i][j] = i === j ? 0 : INF; }); });
-    G.edges.forEach(function (e) { dist[e.u][e.v] = e.w; });
+    ARCS.forEach(function (e) { dist[e.u][e.v] = e.w; });
     function table() {
       var h = '<table><tr><th></th>' + ids.map(function (j) { return '<th>' + j + '</th>'; }).join('') + '</tr>';
       ids.forEach(function (i) { h += '<tr><th>' + i + '</th>' + ids.map(function (j) { var v = dist[i][j]; return '<td>' + (v >= INF ? '∞' : v) + '</td>'; }).join('') + '</tr>'; });
       return h + '</table>';
     }
-    function snap(text, hot, sound) { out.push({ n: hot ? (function () { var n = {}; ids.forEach(function (x) { n[x] = { c: x === hot ? C_CUR : null }; }); return n; })() : {}, e: {}, text: text, sound: sound, table: table() }); }
-    snap('Start with the direct edge costs. ∞ means no direct edge.', null, 'done');
+    function snap(text, hot, sound) {
+      var n = {}; ids.forEach(function (x) { n[x] = { c: x === hot ? C_CUR : null }; });
+      out.push({ n: n, e: {}, text: text, sound: sound, table: table() });
+    }
+    snap('Start with the direct costs. ∞ means there is no direct edge.', null, 'done');
     ids.forEach(function (k) {
       snap('Try ' + k + ' as a stepping stone between every pair', k, 'tick');
       ids.forEach(function (i) { ids.forEach(function (j) {
@@ -576,95 +645,87 @@ window.QUIZZES=QZ;
   }
 
   function kruskal(G) {
-    var parent = {}, out = [], total = 0, tree = [];
+    var parent = {}, out = [], total = 0, tree = {}, visited = {};
     G.nodes.forEach(function (n) { parent[n.id] = n.id; });
     function find(x) { return parent[x] === x ? x : (parent[x] = find(parent[x])); }
     var edges = G.edges.slice().sort(function (a, b) { return a.w - b.w; });
-    function snap(text, e, sound) { out.push({ n: {}, e: e || {}, text: text, sound: sound }); }
+    function nodes(hot) { var n = {}; G.nodes.forEach(function (x) { n[x.id] = { c: visited[x.id] ? C_DONE : (x.id === hot ? C_CUR : null) }; }); return n; }
+    function snap(text, e, sound, hot) { out.push({ n: nodes(hot), e: e || {}, text: text, sound: sound }); }
     snap('Sort the edges from cheapest to most expensive', {}, 'tick');
     edges.forEach(function (e) {
-      var k = ekey(e.u, e.v, false);
-      snap('Check ' + e.u + '-' + e.v + ' (cost ' + e.w + ')', (function () { var o = {}; o[k] = C_CUR; return o; })(), 'tick');
+      var k = ekey(e.u, e.v, false), ed = {}; ed[k] = C_CUR;
+      snap('Check ' + e.u + '-' + e.v + ' (cost ' + e.w + ')', ed, 'tick', e.u);
       if (find(e.u) !== find(e.v)) {
-        parent[find(e.u)] = find(e.v); total += e.w; tree.push(k);
-        var o = {}; o[k] = C_DONE; snap('Different groups, so keep it. Total: ' + total, o, 'done');
+        parent[find(e.u)] = find(e.v); total += e.w; tree[k] = C_TREE; visited[e.u] = true; visited[e.v] = true;
+        var o = {}; o[k] = C_TREE; snap('Different groups, so keep it. Total: ' + total, o, 'done', e.v);
       } else {
-        var r = {}; r[k] = C_BAD; snap('Same group already, so it would make a cycle. Skip it.', r, 'swap');
+        var r = {}; r[k] = C_BAD; snap('Same group already, so it would make a cycle. Skip it.', r, 'swap', e.u);
       }
     });
-    snap('Done. Minimum spanning tree cost: ' + total, (function () { var o = {}; tree.forEach(function (k) { o[k] = C_DONE; }); return o; })(), 'done');
+    snap('Done. Minimum spanning tree cost: ' + total, JSON.parse(JSON.stringify(tree)), 'done', null);
     return out;
   }
 
   function prim(G) {
     var inTree = {}, out = [], total = 0, tree = {};
     inTree[G.start] = true;
-    var hl = {}; hl[G.start] = C_DONE;
-    out.push({ n: (function () { var n = {}; n[G.start] = { c: C_DONE }; return n; })(), e: {}, text: 'Start the tree at ' + G.start, sound: 'done' });
-    var n = G.nodes.length;
-    while (Object.keys(inTree).length < n) {
+    function nodes(extra) { var n = {}; G.nodes.forEach(function (x) { n[x.id] = { c: inTree[x.id] ? C_DONE : null }; }); if (extra) extra.forEach(function (id) { n[id] = { c: C_CUR }; }); return n; }
+    out.push({ n: nodes(), e: {}, text: 'Start the tree at ' + G.start, sound: 'done' });
+    while (Object.keys(inTree).length < G.nodes.length) {
       var best = null;
-      G.edges.forEach(function (e) {
-        var a = inTree[e.u], b = inTree[e.v];
-        if (a !== b && (best === null || e.w < best.w)) best = e;
-      });
+      G.edges.forEach(function (e) { var a = inTree[e.u], b = inTree[e.v]; if (a !== b && (best === null || e.w < best.w)) best = e; });
       if (!best) break;
-      var newNode = inTree[best.u] ? best.v : best.u;
-      var k = ekey(best.u, best.v, false);
+      var newNode = inTree[best.u] ? best.v : best.u, k = ekey(best.u, best.v, false);
       var cand = {}; cand[k] = C_CUR;
-      out.push({ n: {}, e: cand, text: 'Cheapest edge out of the tree: ' + best.u + '-' + best.v + ' (' + best.w + ')', sound: 'tick' });
-      inTree[newNode] = true; total += best.w; tree[k] = C_DONE;
-      var nn = {}; Object.keys(inTree).forEach(function (x) { nn[x] = { c: C_DONE }; });
-      out.push({ n: nn, e: JSON.parse(JSON.stringify(tree)), text: 'Add ' + newNode + '. Total so far: ' + total, sound: 'done' });
+      out.push({ n: nodes([best.u, best.v]), e: cand, text: 'Cheapest edge out of the tree: ' + best.u + '-' + best.v + ' (' + best.w + ')', sound: 'tick' });
+      inTree[newNode] = true; total += best.w; tree[k] = C_TREE;
+      out.push({ n: nodes(), e: JSON.parse(JSON.stringify(tree)), text: 'Add ' + newNode + '. Total so far: ' + total, sound: 'done' });
     }
-    out.push({ n: {}, e: tree, text: 'Done. Minimum spanning tree cost: ' + total, sound: 'done' });
+    out.push({ n: nodes(), e: JSON.parse(JSON.stringify(tree)), text: 'Done. Minimum spanning tree cost: ' + total, sound: 'done' });
     return out;
   }
 
   function topo(G) {
-    var indeg = {}, adj = {}, out = [], order = [];
+    var indeg = {}, adj = {}, out = [], order = [], ARCS = arcs(G);
     G.nodes.forEach(function (n) { indeg[n.id] = 0; adj[n.id] = []; });
-    G.edges.forEach(function (e) { indeg[e.v]++; adj[e.u].push(e.v); });
+    ARCS.forEach(function (e) { indeg[e.v]++; adj[e.u].push(e.v); });
     var queue = G.nodes.filter(function (n) { return indeg[n.id] === 0; }).map(function (n) { return n.id; });
     function snap(text, hot, sound) {
       var n = {}; G.nodes.forEach(function (x) { var c = null; if (order.indexOf(x.id) > -1) c = C_DONE; if (x.id === hot) c = C_CUR; n[x.id] = { c: c, t: x.id + ' (' + indeg[x.id] + ')' }; });
       out.push({ n: n, e: {}, text: text, sound: sound });
     }
-    snap('Count the arrows pointing into each node. The number in brackets is that count.', null, 'done');
+    snap('Each node shows how many arrows point into it, in brackets.', null, 'done');
     while (queue.length) {
       var cur = queue.shift(); order.push(cur);
       snap('Take ' + cur + ' (no prerequisites left). Add it to the order.', cur, 'tick');
       adj[cur].forEach(function (v) { indeg[v]--; if (indeg[v] === 0) { queue.push(v); snap(v + ' has no prerequisites left, so it joins the queue.', null, 'swap'); } });
     }
-    snap('Order: ' + order.join(' → ') + (order.length < G.nodes.length ? ' (cycle: not all nodes)' : ''), null, 'done');
+    snap(order.length < G.nodes.length ? 'Some nodes are left over: there is a cycle, so no order exists.' : 'Order: ' + order.join(' → '), null, 'done');
     return out;
   }
 
   function kosaraju(G) {
-    var adj = {}, radj = {}, out = [], visited = {}, finish = [], comp = {}, k = 0;
+    var ARCS = arcs(G), adj = {}, radj = {}, out = [], visited = {}, finish = [], comp = {}, count = 0;
     G.nodes.forEach(function (n) { adj[n.id] = []; radj[n.id] = []; });
-    G.edges.forEach(function (e) { adj[e.u].push(e.v); radj[e.v].push(e.u); });
-    function dfs1(u) { visited[u] = true; adj[u].forEach(function (v) { if (!visited[v]) dfs1(v); }); finish.push(u); out.push({ n: (function () { var n = {}; n[u] = { c: C_DONE }; return n; })(), e: {}, text: 'Finished ' + u + ' (first pass)', sound: 'tick' }); }
+    ARCS.forEach(function (e) { adj[e.u].push(e.v); radj[e.v].push(e.u); });
+    function dfs1(u) { visited[u] = true; adj[u].forEach(function (v) { if (!visited[v]) dfs1(v); }); finish.push(u); var n = {}; n[u] = { c: C_DONE }; out.push({ n: n, e: {}, text: 'Finished ' + u + ' (first pass)', sound: 'tick' }); }
     G.nodes.forEach(function (n) { if (!visited[n.id]) dfs1(n.id); });
     out.push({ n: {}, e: {}, text: 'Now reverse every arrow and go in reverse finish order', sound: 'done' });
     visited = {};
     function dfs2(u, c) { visited[u] = true; comp[u] = c; radj[u].forEach(function (v) { if (!visited[v]) dfs2(v, c); }); }
-    var count = 0;
     finish.slice().reverse().forEach(function (u) {
       if (visited[u]) return;
-      count++;
-      var before = Object.keys(comp).length;
-      dfs2(u, count - 1);
+      count++; dfs2(u, count - 1);
       var n = {}; Object.keys(comp).forEach(function (x) { n[x] = { c: PAL[comp[x] % PAL.length] }; });
-      out.push({ n: n, e: {}, text: 'Group ' + count + ' found: ' + Object.keys(comp).filter(function (x) { return comp[x] === count - 1; }).join(', '), sound: 'done' });
+      out.push({ n: n, e: {}, text: 'Group ' + count + ': ' + Object.keys(comp).filter(function (x) { return comp[x] === count - 1; }).join(', '), sound: 'done' });
     });
     return out;
   }
 
   function pagerank(G) {
-    var N = G.nodes.length, d = 0.85, rank = {}, out = [], outdeg = {};
+    var N = G.nodes.length, d = 0.85, rank = {}, out = [], outdeg = {}, ARCS = arcs(G);
     G.nodes.forEach(function (n) { rank[n.id] = 1 / N; outdeg[n.id] = 0; });
-    G.edges.forEach(function (e) { outdeg[e.u]++; });
+    ARCS.forEach(function (e) { outdeg[e.u]++; });
     function snap(text, sound) {
       var mx = Math.max.apply(null, G.nodes.map(function (n) { return rank[n.id]; })), n = {};
       G.nodes.forEach(function (x) { n[x.id] = { t: x.id + ' ' + rank[x.id].toFixed(2), c: rank[x.id] === mx ? C_CUR : null }; });
@@ -674,7 +735,7 @@ window.QUIZZES=QZ;
     for (var r = 1; r <= 4; r++) {
       var next = {};
       G.nodes.forEach(function (x) { next[x.id] = (1 - d) / N; });
-      G.edges.forEach(function (e) { next[e.v] += d * rank[e.u] / outdeg[e.u]; });
+      ARCS.forEach(function (e) { next[e.v] += d * rank[e.u] / outdeg[e.u]; });
       rank = next;
       snap('Round ' + r + ': each page shares its rank with the pages it links to', 'tick');
     }
@@ -684,10 +745,8 @@ window.QUIZZES=QZ;
 
   // Examples ---------------------------------------------------------------
   var P = { A: [40, 50], B: [150, 40], C: [260, 60], D: [80, 200], E: [220, 200] };
-  function nodesFor(ids, pos) { return ids.map(function (id) { return { id: id, x: pos[id][0], y: pos[id][1] }; }); }
   var POS4 = { A: [60, 50], B: [240, 50], C: [60, 200], D: [240, 200] };
-  var POS4B = { A: [60, 50], B: [240, 50], C: [60, 200], D: [240, 200] };
-  var POS3 = { A: [150, 40], B: [60, 200], C: [240, 200] };
+  function nodesFor(ids, pos) { return ids.map(function (id) { return { id: id, x: pos[id][0], y: pos[id][1] }; }); }
   var EX = {
     bellman: [
       { directed: true, start: 'A', nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:4},{u:'A',v:'D',w:5},{u:'B',v:'C',w:3},{u:'D',v:'B',w:-2},{u:'D',v:'E',w:3},{u:'E',v:'C',w:1}] },
@@ -719,34 +778,40 @@ window.QUIZZES=QZ;
     ]
   };
   var GEN = { bellman: bellman, floyd: floyd, kruskal: kruskal, prim: prim, topo: topo, kosaraju: kosaraju, pagerank: pagerank };
+  var CAN_TOGGLE = { bellman: true, floyd: true, topo: true, kosaraju: true, pagerank: true };
 
-  // Wire up every graph block on the page
   document.querySelectorAll('[data-graph]').forEach(function (root) {
     var kind = root.getAttribute('data-graph'), pool = EX[kind];
     var host = root.querySelector('.gwrap'), status = root.querySelector('.status');
+    var togg = root.querySelector('[data-toggle]');
     var pick = Math.floor(Math.random() * pool.length), frames = [], draw = null, timer = null, k = 0;
+    var directed = null; // null = as in the example
+    function label() { if (togg) togg.textContent = (directedNow() ? 'Directed graph' : 'Undirected graph') + ' (switch)'; }
+    function directedNow() { return directed === null ? pool[pick].directed : directed; }
     function build() {
-      var G = Object.assign({}, pool[pick]);
-      if (G.directed === undefined) G.directed = false;
+      var G = JSON.parse(JSON.stringify(pool[pick]));
+      G.directed = directedNow();
+      if (!G.directed && kind === 'topo') G.directed = false;
       G.start = G.start || G.nodes[0].id;
       frames = GEN[kind](G);
       draw = gviz(host, G);
       if (!host.parentNode.querySelector('.gtable')) { var tb = document.createElement('div'); tb.className = 'gtable'; host.parentNode.insertBefore(tb, host.nextSibling); }
-      k = 0; draw(frames[0]); status.textContent = frames[0].text;
+      k = 0; draw(frames[0]); status.textContent = frames[0].text; label();
     }
     function show(i) { var f = frames[i]; draw(f); status.textContent = f.text; if (f.sound && window.__sfx) window.__sfx[f.sound](); }
     build();
     root.querySelector('[data-play]').addEventListener('click', function () {
-      if (timer) { clearInterval(timer); timer = null; this.innerHTML = '▶ Play'; return; }
+      if (timer) { clearInterval(timer); timer = null; this.textContent = '▶ Play'; return; }
       if (k >= frames.length) k = 0;
-      this.innerHTML = '⏸ Pause';
+      this.textContent = '⏸ Pause';
       var btn = this;
-      timer = setInterval(function () { show(k); k++; if (k >= frames.length) { clearInterval(timer); timer = null; btn.innerHTML = '▶ Play'; } }, 650);
+      timer = setInterval(function () { show(k); k++; if (k >= frames.length) { clearInterval(timer); timer = null; btn.textContent = '▶ Play'; } }, 650);
     });
-    root.querySelector('[data-step]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; } if (k < frames.length) { show(k); k++; } else status.textContent = 'Finished. Press reset to go again.'; });
-    root.querySelector('[data-reset]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; } build(); });
+    root.querySelector('[data-step]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; root.querySelector('[data-play]').textContent = '▶ Play'; } if (k < frames.length) { show(k); k++; } else status.textContent = 'Finished. Press reset to go again.'; });
+    root.querySelector('[data-reset]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; root.querySelector('[data-play]').textContent = '▶ Play'; } build(); });
     var nb = root.querySelector('[data-new]');
     if (nb) nb.addEventListener('click', function () { var next; do { next = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && next === pick); pick = next; build(); });
+    if (togg) togg.addEventListener('click', function () { directed = !directedNow(); build(); });
   });
 })();
 

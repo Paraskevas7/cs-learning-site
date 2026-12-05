@@ -132,6 +132,28 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 .back-link{display:inline-block;margin-bottom:12px;font-weight:800;color:var(--teal)}
 .footer-beta{max-width:680px;margin:0 auto}
 .footer-beta a{color:var(--yellow);font-weight:800}
+.grid{align-items:start}
+.vctl .btn,.vctl .btn.step,.vctl .btn.reset,.vctl .btn.alt.sm{font-size:15px;padding:9px 14px;border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.vctl .btn.step{box-shadow:0 5px 0 #6a4fd1}
+.vctl .btn.reset{box-shadow:0 5px 0 #b84545}
+.vctl .arrow{font-size:18px}
+select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;padding:8px 30px 8px 12px}
+.btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
+.guide-overlay{position:fixed;inset:0;background:rgba(8,5,20,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}
+.guide-overlay.show{display:flex}
+.guide-box{background:var(--card);border:3px solid var(--yellow);border-radius:24px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px 22px;position:relative}
+.guide-box h2{margin:0 0 6px;font-size:26px}
+.guide-box .sub{color:var(--muted);font-size:16px;margin:0 0 12px}
+.guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
+.guide-box ol,.guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
+.guide-box li{margin-bottom:6px}
+.guide-x{position:absolute;top:12px;right:14px;background:var(--coral);color:#2a0a0a;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:16px;padding:6px 14px;cursor:pointer}
+.channel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2a1d5e,#14306b);border:2px solid var(--yellow);border-radius:22px;padding:20px}
+.channel h3{margin:0 0 4px;font-size:22px}
+.channel p{margin:0;color:#e4dfff}
+.yt-embed{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid var(--line);margin-top:14px;position:relative}
+.yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;color:var(--yellow);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
 @media (max-width:640px){header.site{position:static}.bars{height:190px}}
 
 </style>
@@ -139,7 +161,7 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 <body oncontextmenu="return true">
 <header class="site"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a><nav><a href="index.html" class="active">Home</a><a href="algorithms.html">Algorithms</a><a href="data-structures.html">Data Structures</a><a href="projects.html">Projects</a></nav></header>
 <main>
-<section class="hero"><div style="width:90px;height:90px;margin:0 auto"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg></div><h1>Learn computer science, one picture at a time</h1><p>Animated algorithms, hands-on exercises, weekend projects, and quizzes, all in one place.</p><div class="btns"><a class="btn" href="algorithms.html">Start learning</a></div></section><h2><span class="dot" style="--c:var(--teal)"></span>Your learning path</h2><ol style="padding-left:20px;line-height:2"><li><b>Basics</b>: Big-O, Fibonacci, stacks and queues.</li><li><b>Sorting and searching</b>: bubble, merge, quick, binary search.</li><li><b>Graphs</b>: BFS, DFS, Dijkstra, and the animated grid.</li><li><b>Quizzes</b>: answer three questions and check your score.</li><li><b>Project</b>: build a weekend project and put it on GitHub.</li></ol><h2><span class="dot" style="--c:var(--pink)"></span>Explore</h2><div class="grid"><a href="algorithms.html" class="card" style="--c:var(--yellow);text-decoration:none;color:inherit"><div class="ico">🧭</div><span class="pill">ALGORITHMS</span><h3 style="margin-top:8px">Sorting, graphs and more</h3><p>How each one works, live visuals, and quizzes.</p></a><a href="data-structures.html" class="card" style="--c:var(--teal);text-decoration:none;color:inherit"><div class="ico">📦</div><span class="pill">DATA STRUCTURES</span><h3 style="margin-top:8px">Stacks, queues and trees</h3><p>Push, pop and watch how each one behaves.</p></a><a href="projects.html" class="card" style="--c:var(--blue);text-decoration:none;color:inherit"><div class="ico">🛠️</div><span class="pill">PROJECTS</span><h3 style="margin-top:8px">Weekend projects</h3><p>Small builds that look great on GitHub and your CV.</p></a>
+<section class="hero"><div style="width:90px;height:90px;margin:0 auto"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg></div><h1>Learn computer science, one picture at a time</h1><p>Animated algorithms, hands-on exercises, weekend projects, and quizzes, all in one place.</p><div class="btns"><a class="btn" href="algorithms.html">Start learning</a></div></section><h2><span class="dot" style="--c:var(--coral)"></span>Our YouTube channel</h2><div class="channel"><div><h3>CS_LEARNING</h3><p>@CS_LEARNINGFORALL · short computer science videos</p></div><a class="btn" href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">Open the channel ▶</a></div><div class="yt-embed" data-yt><button class="yt-play" type="button">▶ Play a video from CS_LEARNING</button></div><h2><span class="dot" style="--c:var(--teal)"></span>Your learning path</h2><ol style="padding-left:20px;line-height:2"><li><b>Basics</b>: Big-O, Fibonacci, stacks and queues.</li><li><b>Sorting and searching</b>: bubble, merge, quick, binary search.</li><li><b>Graphs</b>: BFS, DFS, Dijkstra, and the animated grid.</li><li><b>Quizzes</b>: answer three questions and check your score.</li><li><b>Project</b>: build a weekend project and put it on GitHub.</li></ol><h2><span class="dot" style="--c:var(--pink)"></span>Explore</h2><div class="grid"><a href="algorithms.html" class="card" style="--c:var(--yellow);text-decoration:none;color:inherit"><div class="ico">🧭</div><span class="pill">ALGORITHMS</span><h3 style="margin-top:8px">Sorting, graphs and more</h3><p>How each one works, live visuals, and quizzes.</p></a><a href="data-structures.html" class="card" style="--c:var(--teal);text-decoration:none;color:inherit"><div class="ico">📦</div><span class="pill">DATA STRUCTURES</span><h3 style="margin-top:8px">Stacks, queues and trees</h3><p>Push, pop and watch how each one behaves.</p></a><a href="projects.html" class="card" style="--c:var(--blue);text-decoration:none;color:inherit"><div class="ico">🛠️</div><span class="pill">PROJECTS</span><h3 style="margin-top:8px">Weekend projects</h3><p>Small builds that look great on GitHub and your CV.</p></a>
 </main>
 <footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students.<br>Beta version: we are still building and improving this site, so some things may change. Thank you for your patience.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
 
@@ -189,6 +211,34 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
       if (e.target.closest('a,summary,details')) return;
       progress[id] = !progress[id]; try { localStorage.setItem(PKEY, JSON.stringify(progress)); } catch (err) {}
       card.classList.toggle('done', !!progress[id]);
+    });
+  });
+
+  // Project pop-up: the how-to opens in a box on the same page
+  var guideOv = document.createElement('div');
+  guideOv.className = 'guide-overlay';
+  guideOv.innerHTML = '<div class="guide-box" role="dialog" aria-modal="true"><button class="guide-x" type="button">Close ✕</button><div class="guide-body"></div></div>';
+  document.body.appendChild(guideOv);
+  function openGuide(id) {
+    var g = (window.GUIDES || {})[id]; if (!g) return;
+    var h = '<h2>' + g.title + '</h2><p class="sub">Language: ' + g.lang + ' · Time: ' + g.time + '</p><p style="font-size:17px;line-height:1.6">' + g.idea + '</p>';
+    h += '<h3>What you need</h3><ul>' + g.needs.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    h += '<h3>How to build it</h3><ol>' + g.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
+    h += '<h3>Finish it</h3><p style="font-size:16px;line-height:1.6">' + g.finish + '</p>';
+    guideOv.querySelector('.guide-body').innerHTML = h;
+    guideOv.classList.add('show');
+  }
+  document.querySelectorAll('[data-proj]').forEach(function (el) { el.addEventListener('click', function () { openGuide(el.getAttribute('data-proj')); }); });
+  guideOv.addEventListener('click', function (e) { if (e.target === guideOv || e.target.closest('.guide-x')) guideOv.classList.remove('show'); });
+
+  // Home: play one YouTube result for the channel on demand
+  document.querySelectorAll('[data-yt]').forEach(function (box) {
+    var b = box.querySelector('.yt-play');
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); f.setAttribute('allowfullscreen', '');
+      f.src = 'https://www.youtube.com/embed?listType=search&list=CS_LEARNING&autoplay=1';
+      box.innerHTML = ''; box.appendChild(f);
     });
   });
 
@@ -451,95 +501,114 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 <script>
 
 (function () {
-  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#2a2350', C_EDGE = '#5a5296', C_HOT = '#ff5fb2';
+  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#2a2350', C_EDGE = '#6a63b0', C_HOT = '#ff5fb2', C_TREE = '#ff5fb2';
   var PAL = ['#2ee6c5', '#4dabff', '#ff5fb2', '#ffd23f', '#9d7bff'];
-  var uid = 0;
+  var uid = 0, RAD = 26;
 
-  // Draw a small graph with nodes at fixed positions (300 x 260 units). Returns a draw(frame) function.
+  function ekey(u, v, directed) { return directed ? u + '>' + v : [u, v].sort().join('-'); }
+
+  // Draw a graph (300 x 260 units). Arrows stop at the node edge so they stay visible.
   function gviz(host, G) {
     uid++;
-    var mid = 'arr' + uid;
+    var mid = 'arr' + uid, svgNS = 'http://www.w3.org/2000/svg';
     host.innerHTML = '';
     var box = document.createElement('div'); box.className = 'gbox';
-    var svgNS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', '0 0 300 260'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'gsvg');
-    svg.innerHTML = '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8f88cc"/></marker></defs>';
+    svg.innerHTML = '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9c3f5"/></marker></defs>';
     box.appendChild(svg);
-    var edgeEls = {}, labelEls = {}, nodeEls = {};
+    var edgeEls = {}, labelEls = [], nodeEls = {};
+    function pos(id) { var n = G.nodes.filter(function (q) { return q.id === id; })[0]; return { x: n.x, y: n.y }; }
     G.edges.forEach(function (e) {
-      var a = pos(e.u), b = pos(e.v);
+      var a = pos(e.u), b = pos(e.v), dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1;
+      var ux = dx / L, uy = dy / L;
       var line = document.createElementNS(svgNS, 'line');
-      line.setAttribute('x1', a.x); line.setAttribute('y1', a.y); line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+      line.setAttribute('x1', a.x + ux * RAD); line.setAttribute('y1', a.y + uy * RAD);
+      line.setAttribute('x2', b.x - ux * RAD); line.setAttribute('y2', b.y - uy * RAD);
       line.setAttribute('stroke', C_EDGE); line.setAttribute('stroke-width', '3');
       if (G.directed) line.setAttribute('marker-end', 'url(#' + mid + ')');
       svg.appendChild(line);
+      var k = ekey(e.u, e.v, G.directed);
+      edgeEls[k] = line; if (!G.directed) edgeEls[ekey(e.v, e.u, false)] = line;
+      labelEls.push({ k: k, el: null, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, w: e.w });
+    });
+    // weight labels go on top, with a dark outline so the numbers stay readable on any line colour
+    labelEls.forEach(function (l) {
+      if (l.w === undefined) return;
       var t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', (a.x + b.x) / 2); t.setAttribute('y', (a.y + b.y) / 2 - 6);
-      t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '13'); t.setAttribute('font-weight', '800'); t.setAttribute('fill', '#ffffff');
-      t.textContent = e.w !== undefined ? e.w : '';
-      svg.appendChild(t);
-      edgeEls[ekey(e.u, e.v, G.directed)] = line; labelEls[ekey(e.u, e.v, G.directed)] = t;
-      if (!G.directed) { edgeEls[ekey(e.v, e.u, false)] = line; }
+      t.setAttribute('x', l.mx); t.setAttribute('y', l.my - 7); t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('font-size', '15'); t.setAttribute('font-weight', '900'); t.setAttribute('fill', '#ffffff');
+      t.setAttribute('stroke', '#0f0b1f'); t.setAttribute('stroke-width', '4'); t.setAttribute('paint-order', 'stroke');
+      t.textContent = l.w; svg.appendChild(t);
     });
     G.nodes.forEach(function (n) {
       var d = document.createElement('div'); d.className = 'gnode'; d.style.left = (n.x / 300 * 100) + '%'; d.style.top = (n.y / 260 * 100) + '%';
       d.textContent = n.id; box.appendChild(d); nodeEls[n.id] = d;
     });
     host.appendChild(box);
-    function pos(id) { var n = G.nodes.filter(function (q) { return q.id === id; })[0]; return { x: n.x, y: n.y }; }
     return function draw(f) {
       Object.keys(nodeEls).forEach(function (id) {
         var s = (f.n && f.n[id]) || {};
         nodeEls[id].style.background = s.c || C_OFF;
         nodeEls[id].style.color = s.c ? '#1a1030' : '#ffffff';
+        nodeEls[id].style.borderColor = s.c ? '#ffffff' : '#3b3370';
         nodeEls[id].textContent = s.t !== undefined ? s.t : id;
       });
       Object.keys(edgeEls).forEach(function (k) { edgeEls[k].setAttribute('stroke', C_EDGE); edgeEls[k].setAttribute('stroke-width', '3'); });
-      Object.keys(f.e || {}).forEach(function (k) {
-        var el = edgeEls[k]; if (!el) return;
-        el.setAttribute('stroke', f.e[k]); el.setAttribute('stroke-width', '6');
-      });
+      Object.keys(f.e || {}).forEach(function (k) { var el = edgeEls[k]; if (el) { el.setAttribute('stroke', f.e[k]); el.setAttribute('stroke-width', '7'); } });
       if (f.table !== undefined) { var tb = host.parentNode.querySelector('.gtable'); if (tb) tb.innerHTML = f.table; }
     };
   }
-  function ekey(u, v, directed) { return directed ? u + '>' + v : [u, v].sort().join('-'); }
 
-  // Frame generators -------------------------------------------------------
+  // Arcs: in a directed graph only u>v counts. In an undirected graph both ways count.
+  function arcs(G) {
+    if (G.directed) return G.edges.map(function (e) { return { u: e.u, v: e.v, w: e.w }; });
+    var out = [];
+    G.edges.forEach(function (e) { out.push({ u: e.u, v: e.v, w: e.w }); out.push({ u: e.v, v: e.u, w: e.w }); });
+    return out;
+  }
+
   function bellman(G) {
-    var d = {}, out = [], text;
+    var d = {}, out = [], ARCS = arcs(G), V = G.nodes.length;
     G.nodes.forEach(function (n) { d[n.id] = Infinity; }); d[G.start] = 0;
-    function snap(text, e, sound, hl) { var n = {}; G.nodes.forEach(function (x) { var v = d[x.id]; n[x.id] = { t: x.id + ':' + (v === Infinity ? '∞' : v), c: (hl && hl[x.id]) || null }; }); out.push({ n: n, e: e || {}, text: text, sound: sound }); }
-    snap('Start at ' + G.start + ': distance 0, every other node is ∞', {}, 'done', {});
-    var V = G.nodes.length;
+    function lab(id) { return id + ':' + (d[id] === Infinity ? '∞' : d[id]); }
+    function snap(text, e, sound, cols) {
+      var n = {}; G.nodes.forEach(function (x) { n[x.id] = { t: lab(x.id), c: (cols && cols[x.id]) || null }; });
+      out.push({ n: n, e: e || {}, text: text, sound: sound });
+    }
+    snap('Start at ' + G.start + ': its distance is 0, every other node is ∞', {}, 'done', (function () { var c = {}; c[G.start] = C_DONE; return c; })());
     for (var i = 1; i < V; i++) {
-      G.edges.forEach(function (e) {
-        var k = ekey(e.u, e.v, true);
-        snap('Round ' + i + ': check ' + e.u + ' to ' + e.v + ' (weight ' + e.w + ')', (function () { var o = {}; o[k] = C_CUR; return o; })(), 'tick', {});
+      ARCS.forEach(function (e) {
+        var k = ekey(e.u, e.v, true), cols = {}; cols[e.u] = C_CUR; cols[e.v] = C_HOT;
+        var ed = {}; ed[k] = C_CUR;
+        snap('Round ' + i + ': check ' + e.u + ' to ' + e.v + ' (weight ' + e.w + ')', ed, 'tick', cols);
         if (d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]) {
           d[e.v] = d[e.u] + e.w;
-          var hl = {}; hl[e.v] = C_DONE;
-          var o = {}; o[k] = C_DONE;
-          snap(e.v + ' improves to ' + d[e.v], o, 'done', hl);
+          var c2 = {}; c2[e.v] = C_DONE; c2[e.u] = C_DONE;
+          var ed2 = {}; ed2[k] = C_DONE;
+          snap(e.v + ' improves to ' + d[e.v], ed2, 'done', c2);
         }
       });
     }
-    var neg = G.edges.some(function (e) { return d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]; });
-    snap(neg ? 'Still improving: there is a negative cycle.' : 'Done. These are the shortest distances from ' + G.start + '.', {}, neg ? 'swap' : 'done', {});
+    var neg = ARCS.some(function (e) { return d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]; });
+    snap(neg ? 'Still improving after V − 1 rounds: there is a negative cycle.' : 'Done. These are the shortest distances from ' + G.start + '.', {}, neg ? 'swap' : 'done', {});
     return out;
   }
 
   function floyd(G) {
-    var ids = G.nodes.map(function (n) { return n.id; }), INF = 1e9, dist = {}, out = [];
+    var ids = G.nodes.map(function (n) { return n.id; }), INF = 1e9, dist = {}, out = [], ARCS = arcs(G);
     ids.forEach(function (i) { dist[i] = {}; ids.forEach(function (j) { dist[i][j] = i === j ? 0 : INF; }); });
-    G.edges.forEach(function (e) { dist[e.u][e.v] = e.w; });
+    ARCS.forEach(function (e) { dist[e.u][e.v] = e.w; });
     function table() {
       var h = '<table><tr><th></th>' + ids.map(function (j) { return '<th>' + j + '</th>'; }).join('') + '</tr>';
       ids.forEach(function (i) { h += '<tr><th>' + i + '</th>' + ids.map(function (j) { var v = dist[i][j]; return '<td>' + (v >= INF ? '∞' : v) + '</td>'; }).join('') + '</tr>'; });
       return h + '</table>';
     }
-    function snap(text, hot, sound) { out.push({ n: hot ? (function () { var n = {}; ids.forEach(function (x) { n[x] = { c: x === hot ? C_CUR : null }; }); return n; })() : {}, e: {}, text: text, sound: sound, table: table() }); }
-    snap('Start with the direct edge costs. ∞ means no direct edge.', null, 'done');
+    function snap(text, hot, sound) {
+      var n = {}; ids.forEach(function (x) { n[x] = { c: x === hot ? C_CUR : null }; });
+      out.push({ n: n, e: {}, text: text, sound: sound, table: table() });
+    }
+    snap('Start with the direct costs. ∞ means there is no direct edge.', null, 'done');
     ids.forEach(function (k) {
       snap('Try ' + k + ' as a stepping stone between every pair', k, 'tick');
       ids.forEach(function (i) { ids.forEach(function (j) {
@@ -554,95 +623,87 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
   }
 
   function kruskal(G) {
-    var parent = {}, out = [], total = 0, tree = [];
+    var parent = {}, out = [], total = 0, tree = {}, visited = {};
     G.nodes.forEach(function (n) { parent[n.id] = n.id; });
     function find(x) { return parent[x] === x ? x : (parent[x] = find(parent[x])); }
     var edges = G.edges.slice().sort(function (a, b) { return a.w - b.w; });
-    function snap(text, e, sound) { out.push({ n: {}, e: e || {}, text: text, sound: sound }); }
+    function nodes(hot) { var n = {}; G.nodes.forEach(function (x) { n[x.id] = { c: visited[x.id] ? C_DONE : (x.id === hot ? C_CUR : null) }; }); return n; }
+    function snap(text, e, sound, hot) { out.push({ n: nodes(hot), e: e || {}, text: text, sound: sound }); }
     snap('Sort the edges from cheapest to most expensive', {}, 'tick');
     edges.forEach(function (e) {
-      var k = ekey(e.u, e.v, false);
-      snap('Check ' + e.u + '-' + e.v + ' (cost ' + e.w + ')', (function () { var o = {}; o[k] = C_CUR; return o; })(), 'tick');
+      var k = ekey(e.u, e.v, false), ed = {}; ed[k] = C_CUR;
+      snap('Check ' + e.u + '-' + e.v + ' (cost ' + e.w + ')', ed, 'tick', e.u);
       if (find(e.u) !== find(e.v)) {
-        parent[find(e.u)] = find(e.v); total += e.w; tree.push(k);
-        var o = {}; o[k] = C_DONE; snap('Different groups, so keep it. Total: ' + total, o, 'done');
+        parent[find(e.u)] = find(e.v); total += e.w; tree[k] = C_TREE; visited[e.u] = true; visited[e.v] = true;
+        var o = {}; o[k] = C_TREE; snap('Different groups, so keep it. Total: ' + total, o, 'done', e.v);
       } else {
-        var r = {}; r[k] = C_BAD; snap('Same group already, so it would make a cycle. Skip it.', r, 'swap');
+        var r = {}; r[k] = C_BAD; snap('Same group already, so it would make a cycle. Skip it.', r, 'swap', e.u);
       }
     });
-    snap('Done. Minimum spanning tree cost: ' + total, (function () { var o = {}; tree.forEach(function (k) { o[k] = C_DONE; }); return o; })(), 'done');
+    snap('Done. Minimum spanning tree cost: ' + total, JSON.parse(JSON.stringify(tree)), 'done', null);
     return out;
   }
 
   function prim(G) {
     var inTree = {}, out = [], total = 0, tree = {};
     inTree[G.start] = true;
-    var hl = {}; hl[G.start] = C_DONE;
-    out.push({ n: (function () { var n = {}; n[G.start] = { c: C_DONE }; return n; })(), e: {}, text: 'Start the tree at ' + G.start, sound: 'done' });
-    var n = G.nodes.length;
-    while (Object.keys(inTree).length < n) {
+    function nodes(extra) { var n = {}; G.nodes.forEach(function (x) { n[x.id] = { c: inTree[x.id] ? C_DONE : null }; }); if (extra) extra.forEach(function (id) { n[id] = { c: C_CUR }; }); return n; }
+    out.push({ n: nodes(), e: {}, text: 'Start the tree at ' + G.start, sound: 'done' });
+    while (Object.keys(inTree).length < G.nodes.length) {
       var best = null;
-      G.edges.forEach(function (e) {
-        var a = inTree[e.u], b = inTree[e.v];
-        if (a !== b && (best === null || e.w < best.w)) best = e;
-      });
+      G.edges.forEach(function (e) { var a = inTree[e.u], b = inTree[e.v]; if (a !== b && (best === null || e.w < best.w)) best = e; });
       if (!best) break;
-      var newNode = inTree[best.u] ? best.v : best.u;
-      var k = ekey(best.u, best.v, false);
+      var newNode = inTree[best.u] ? best.v : best.u, k = ekey(best.u, best.v, false);
       var cand = {}; cand[k] = C_CUR;
-      out.push({ n: {}, e: cand, text: 'Cheapest edge out of the tree: ' + best.u + '-' + best.v + ' (' + best.w + ')', sound: 'tick' });
-      inTree[newNode] = true; total += best.w; tree[k] = C_DONE;
-      var nn = {}; Object.keys(inTree).forEach(function (x) { nn[x] = { c: C_DONE }; });
-      out.push({ n: nn, e: JSON.parse(JSON.stringify(tree)), text: 'Add ' + newNode + '. Total so far: ' + total, sound: 'done' });
+      out.push({ n: nodes([best.u, best.v]), e: cand, text: 'Cheapest edge out of the tree: ' + best.u + '-' + best.v + ' (' + best.w + ')', sound: 'tick' });
+      inTree[newNode] = true; total += best.w; tree[k] = C_TREE;
+      out.push({ n: nodes(), e: JSON.parse(JSON.stringify(tree)), text: 'Add ' + newNode + '. Total so far: ' + total, sound: 'done' });
     }
-    out.push({ n: {}, e: tree, text: 'Done. Minimum spanning tree cost: ' + total, sound: 'done' });
+    out.push({ n: nodes(), e: JSON.parse(JSON.stringify(tree)), text: 'Done. Minimum spanning tree cost: ' + total, sound: 'done' });
     return out;
   }
 
   function topo(G) {
-    var indeg = {}, adj = {}, out = [], order = [];
+    var indeg = {}, adj = {}, out = [], order = [], ARCS = arcs(G);
     G.nodes.forEach(function (n) { indeg[n.id] = 0; adj[n.id] = []; });
-    G.edges.forEach(function (e) { indeg[e.v]++; adj[e.u].push(e.v); });
+    ARCS.forEach(function (e) { indeg[e.v]++; adj[e.u].push(e.v); });
     var queue = G.nodes.filter(function (n) { return indeg[n.id] === 0; }).map(function (n) { return n.id; });
     function snap(text, hot, sound) {
       var n = {}; G.nodes.forEach(function (x) { var c = null; if (order.indexOf(x.id) > -1) c = C_DONE; if (x.id === hot) c = C_CUR; n[x.id] = { c: c, t: x.id + ' (' + indeg[x.id] + ')' }; });
       out.push({ n: n, e: {}, text: text, sound: sound });
     }
-    snap('Count the arrows pointing into each node. The number in brackets is that count.', null, 'done');
+    snap('Each node shows how many arrows point into it, in brackets.', null, 'done');
     while (queue.length) {
       var cur = queue.shift(); order.push(cur);
       snap('Take ' + cur + ' (no prerequisites left). Add it to the order.', cur, 'tick');
       adj[cur].forEach(function (v) { indeg[v]--; if (indeg[v] === 0) { queue.push(v); snap(v + ' has no prerequisites left, so it joins the queue.', null, 'swap'); } });
     }
-    snap('Order: ' + order.join(' → ') + (order.length < G.nodes.length ? ' (cycle: not all nodes)' : ''), null, 'done');
+    snap(order.length < G.nodes.length ? 'Some nodes are left over: there is a cycle, so no order exists.' : 'Order: ' + order.join(' → '), null, 'done');
     return out;
   }
 
   function kosaraju(G) {
-    var adj = {}, radj = {}, out = [], visited = {}, finish = [], comp = {}, k = 0;
+    var ARCS = arcs(G), adj = {}, radj = {}, out = [], visited = {}, finish = [], comp = {}, count = 0;
     G.nodes.forEach(function (n) { adj[n.id] = []; radj[n.id] = []; });
-    G.edges.forEach(function (e) { adj[e.u].push(e.v); radj[e.v].push(e.u); });
-    function dfs1(u) { visited[u] = true; adj[u].forEach(function (v) { if (!visited[v]) dfs1(v); }); finish.push(u); out.push({ n: (function () { var n = {}; n[u] = { c: C_DONE }; return n; })(), e: {}, text: 'Finished ' + u + ' (first pass)', sound: 'tick' }); }
+    ARCS.forEach(function (e) { adj[e.u].push(e.v); radj[e.v].push(e.u); });
+    function dfs1(u) { visited[u] = true; adj[u].forEach(function (v) { if (!visited[v]) dfs1(v); }); finish.push(u); var n = {}; n[u] = { c: C_DONE }; out.push({ n: n, e: {}, text: 'Finished ' + u + ' (first pass)', sound: 'tick' }); }
     G.nodes.forEach(function (n) { if (!visited[n.id]) dfs1(n.id); });
     out.push({ n: {}, e: {}, text: 'Now reverse every arrow and go in reverse finish order', sound: 'done' });
     visited = {};
     function dfs2(u, c) { visited[u] = true; comp[u] = c; radj[u].forEach(function (v) { if (!visited[v]) dfs2(v, c); }); }
-    var count = 0;
     finish.slice().reverse().forEach(function (u) {
       if (visited[u]) return;
-      count++;
-      var before = Object.keys(comp).length;
-      dfs2(u, count - 1);
+      count++; dfs2(u, count - 1);
       var n = {}; Object.keys(comp).forEach(function (x) { n[x] = { c: PAL[comp[x] % PAL.length] }; });
-      out.push({ n: n, e: {}, text: 'Group ' + count + ' found: ' + Object.keys(comp).filter(function (x) { return comp[x] === count - 1; }).join(', '), sound: 'done' });
+      out.push({ n: n, e: {}, text: 'Group ' + count + ': ' + Object.keys(comp).filter(function (x) { return comp[x] === count - 1; }).join(', '), sound: 'done' });
     });
     return out;
   }
 
   function pagerank(G) {
-    var N = G.nodes.length, d = 0.85, rank = {}, out = [], outdeg = {};
+    var N = G.nodes.length, d = 0.85, rank = {}, out = [], outdeg = {}, ARCS = arcs(G);
     G.nodes.forEach(function (n) { rank[n.id] = 1 / N; outdeg[n.id] = 0; });
-    G.edges.forEach(function (e) { outdeg[e.u]++; });
+    ARCS.forEach(function (e) { outdeg[e.u]++; });
     function snap(text, sound) {
       var mx = Math.max.apply(null, G.nodes.map(function (n) { return rank[n.id]; })), n = {};
       G.nodes.forEach(function (x) { n[x.id] = { t: x.id + ' ' + rank[x.id].toFixed(2), c: rank[x.id] === mx ? C_CUR : null }; });
@@ -652,7 +713,7 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
     for (var r = 1; r <= 4; r++) {
       var next = {};
       G.nodes.forEach(function (x) { next[x.id] = (1 - d) / N; });
-      G.edges.forEach(function (e) { next[e.v] += d * rank[e.u] / outdeg[e.u]; });
+      ARCS.forEach(function (e) { next[e.v] += d * rank[e.u] / outdeg[e.u]; });
       rank = next;
       snap('Round ' + r + ': each page shares its rank with the pages it links to', 'tick');
     }
@@ -662,10 +723,8 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 
   // Examples ---------------------------------------------------------------
   var P = { A: [40, 50], B: [150, 40], C: [260, 60], D: [80, 200], E: [220, 200] };
-  function nodesFor(ids, pos) { return ids.map(function (id) { return { id: id, x: pos[id][0], y: pos[id][1] }; }); }
   var POS4 = { A: [60, 50], B: [240, 50], C: [60, 200], D: [240, 200] };
-  var POS4B = { A: [60, 50], B: [240, 50], C: [60, 200], D: [240, 200] };
-  var POS3 = { A: [150, 40], B: [60, 200], C: [240, 200] };
+  function nodesFor(ids, pos) { return ids.map(function (id) { return { id: id, x: pos[id][0], y: pos[id][1] }; }); }
   var EX = {
     bellman: [
       { directed: true, start: 'A', nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:4},{u:'A',v:'D',w:5},{u:'B',v:'C',w:3},{u:'D',v:'B',w:-2},{u:'D',v:'E',w:3},{u:'E',v:'C',w:1}] },
@@ -697,34 +756,40 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
     ]
   };
   var GEN = { bellman: bellman, floyd: floyd, kruskal: kruskal, prim: prim, topo: topo, kosaraju: kosaraju, pagerank: pagerank };
+  var CAN_TOGGLE = { bellman: true, floyd: true, topo: true, kosaraju: true, pagerank: true };
 
-  // Wire up every graph block on the page
   document.querySelectorAll('[data-graph]').forEach(function (root) {
     var kind = root.getAttribute('data-graph'), pool = EX[kind];
     var host = root.querySelector('.gwrap'), status = root.querySelector('.status');
+    var togg = root.querySelector('[data-toggle]');
     var pick = Math.floor(Math.random() * pool.length), frames = [], draw = null, timer = null, k = 0;
+    var directed = null; // null = as in the example
+    function label() { if (togg) togg.textContent = (directedNow() ? 'Directed graph' : 'Undirected graph') + ' (switch)'; }
+    function directedNow() { return directed === null ? pool[pick].directed : directed; }
     function build() {
-      var G = Object.assign({}, pool[pick]);
-      if (G.directed === undefined) G.directed = false;
+      var G = JSON.parse(JSON.stringify(pool[pick]));
+      G.directed = directedNow();
+      if (!G.directed && kind === 'topo') G.directed = false;
       G.start = G.start || G.nodes[0].id;
       frames = GEN[kind](G);
       draw = gviz(host, G);
       if (!host.parentNode.querySelector('.gtable')) { var tb = document.createElement('div'); tb.className = 'gtable'; host.parentNode.insertBefore(tb, host.nextSibling); }
-      k = 0; draw(frames[0]); status.textContent = frames[0].text;
+      k = 0; draw(frames[0]); status.textContent = frames[0].text; label();
     }
     function show(i) { var f = frames[i]; draw(f); status.textContent = f.text; if (f.sound && window.__sfx) window.__sfx[f.sound](); }
     build();
     root.querySelector('[data-play]').addEventListener('click', function () {
-      if (timer) { clearInterval(timer); timer = null; this.innerHTML = '▶ Play'; return; }
+      if (timer) { clearInterval(timer); timer = null; this.textContent = '▶ Play'; return; }
       if (k >= frames.length) k = 0;
-      this.innerHTML = '⏸ Pause';
+      this.textContent = '⏸ Pause';
       var btn = this;
-      timer = setInterval(function () { show(k); k++; if (k >= frames.length) { clearInterval(timer); timer = null; btn.innerHTML = '▶ Play'; } }, 650);
+      timer = setInterval(function () { show(k); k++; if (k >= frames.length) { clearInterval(timer); timer = null; btn.textContent = '▶ Play'; } }, 650);
     });
-    root.querySelector('[data-step]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; } if (k < frames.length) { show(k); k++; } else status.textContent = 'Finished. Press reset to go again.'; });
-    root.querySelector('[data-reset]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; } build(); });
+    root.querySelector('[data-step]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; root.querySelector('[data-play]').textContent = '▶ Play'; } if (k < frames.length) { show(k); k++; } else status.textContent = 'Finished. Press reset to go again.'; });
+    root.querySelector('[data-reset]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; root.querySelector('[data-play]').textContent = '▶ Play'; } build(); });
     var nb = root.querySelector('[data-new]');
     if (nb) nb.addEventListener('click', function () { var next; do { next = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && next === pick); pick = next; build(); });
+    if (togg) togg.addEventListener('click', function () { directed = !directedNow(); build(); });
   });
 })();
 
