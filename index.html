@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Computer Science | CS Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <meta name="description" content="Learn computer science with animated visuals, exercises and quizzes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='24' fill='%231d2a4a'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='17' fill='%23f4f1ff'/%3E%3Cpolygon points='32,30 27,35 37,35' fill='%23ffd23f'/%3E%3C/svg%3E">
 <style>
 
 :root{--bg:#0f0b1f;--bg2:#241046;--card:#1a1636;--line:#3b3370;--text:#f4f1ff;--muted:#b8b2e0;--yellow:#ffd23f;--coral:#ff6b6b;--teal:#2ee6c5;--violet:#9d7bff;--pink:#ff5fb2;--blue:#4dabff}
 *{box-sizing:border-box}
-html,body{margin:0;background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
+html,body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
 a{color:var(--teal)}
 header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(15,11,31,.9)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;font-size:20px}
@@ -26,7 +27,7 @@ main{max-width:1040px;margin:0 auto;padding:30px 20px 60px}
 .hero h1{font-size:clamp(30px,6vw,52px);margin:10px 0;line-height:1.1}
 .hero p{font-size:18px;max-width:640px;margin:0 auto 20px}
 .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
-.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;box-shadow:0 6px 0 #b8900e}
+.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:800;box-shadow:0 6px 0 #b8900e}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8900e}
 .btn.alt{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
 .btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
@@ -41,7 +42,7 @@ h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow
 .card .ico{font-size:34px;margin-bottom:6px}
 .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
-.pill{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
+.pill{align-self:flex-start;display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
 .done-badge{position:absolute;top:14px;right:14px;font-size:20px;display:none}
 .card.done .done-badge{display:block}
 details.how{background:#14112e;border:2px solid #2d2860;border-radius:14px;padding:10px 12px;margin:8px 0}
@@ -139,15 +140,17 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 .vctl .arrow{font-size:18px}
 select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;padding:8px 30px 8px 12px}
 .btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
-.guide-overlay{position:fixed;inset:0;background:rgba(8,5,20,.78);display:none;align-items:center;justify-content:center;padding:18px;z-index:120}
-.guide-overlay.show{display:flex}
-.guide-box{background:var(--card);border:3px solid var(--yellow);border-radius:24px;max-width:620px;width:100%;max-height:88vh;overflow:auto;padding:24px 22px;position:relative}
+.guide-overlay{border:0;outline:none;padding:0;background:var(--card);color:var(--text);width:min(640px,calc(100% - 28px));max-width:640px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:24px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.guide-overlay::backdrop{background:rgba(8,5,20,.78)}
+.guide-box{background:var(--card);border:0;border-radius:24px;padding:24px 22px;position:relative}
+.guide-overlay:focus,.guide-overlay:focus-visible,.guide-x:focus,.guide-x:focus-visible,.guide-x:active{outline:none;box-shadow:0 4px 0 #8e1d1b}
+.guide-x{-webkit-tap-highlight-color:transparent}
 .guide-box h2{margin:0 0 6px;font-size:26px}
 .guide-box .sub{color:var(--muted);font-size:16px;margin:0 0 12px}
 .guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
 .guide-box ol,.guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
 .guide-box li{margin-bottom:6px}
-.guide-x{position:absolute;top:12px;right:14px;background:var(--coral);color:#2a0a0a;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:16px;padding:6px 14px;cursor:pointer}
+.guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
 .previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
 .previews img{width:100%;border-radius:14px;border:2px solid var(--yellow);display:block}
 .pgrid{align-items:stretch}
@@ -161,14 +164,46 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
 .yt-embed{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid var(--line);margin-top:14px;position:relative}
 .yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .yt-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;color:var(--yellow);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
-@media (max-width:640px){header.site{position:static}.bars{height:190px}}
+code,pre,kbd,samp,.mono,.term{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:900px){main{padding:22px 16px 48px}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}}
+.vctl .btn,.vctl .btn.step,.vctl .btn.reset,.vctl .btn.alt.sm{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:800;padding:0 16px;border-radius:12px;white-space:nowrap}
+.vctl .arrow{font-size:18px;line-height:1}
+.btns .btn,.channel .btn{font-size:20px;font-weight:900;padding:16px 28px;border-radius:16px}
+.guide-x{font-size:22px;font-weight:900}
+.guide-box h2{font-size:30px;margin:0 0 8px}
+.guide-box h3{font-size:22px;margin:20px 0 8px}
+.guide-box p,.guide-box li,.guide-box ol,.guide-box ul{font-size:18px;line-height:1.65}
+.guide-overlay{width:min(820px,calc(100% - 24px));max-width:820px}
+.preview-cap{display:block;text-align:center;font-weight:800;font-size:14px;margin-top:6px;color:var(--text)}
+@media (max-width:640px){
+  header.site{position:static;padding:10px 14px}
+  .brand{font-size:17px}.brand svg{width:32px;height:32px}
+  nav a{font-size:13px;padding:5px 9px}
+  h1.page{font-size:24px}.lead{font-size:16px}
+  h2{font-size:21px;margin:30px 0 12px}
+  .hero{padding:28px 16px}.hero h1{font-size:26px}.hero p{font-size:16px}
+  .grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:16px;box-shadow:0 6px 0 #0c0a1c}
+  .card h3{font-size:17px}.card p{font-size:14px}
+  .viz{padding:12px}
+  .bars{height:170px;gap:5px}.lbl{font-size:13px}
+  .vctl{gap:6px}.vctl .btn,.vctl .btn.step,.vctl .btn.reset{font-size:13px;padding:7px 10px}
+  .gbox{max-width:100%}
+  .guide-box{padding:20px 16px}.guide-box h2{font-size:21px}
+  .quiz{padding:14px}.quiz p.q{font-size:15px}
+  .choice{font-size:14px;padding:10px 12px}
+  .btn.back,.btn.next,.btn.reset,.btn.step{font-size:15px;padding:10px 14px}
+  .guide-box h2{font-size:24px}.guide-box p,.guide-box li,.guide-box ol,.guide-box ul{font-size:16px}
+  .btn.back .arrow,.btn.next .arrow{font-size:26px}
+}
+@media (min-width:641px) and (max-width:900px){h1.page{font-size:30px}.hero h1{font-size:34px}}
 
 </style>
 </head>
 <body oncontextmenu="return true">
 <header class="site"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a><nav><a href="index.html" class="active">Home</a><a href="algorithms.html">Algorithms</a><a href="data-structures.html">Data Structures</a><a href="projects.html">Projects</a></nav></header>
 <main>
-<section class="hero"><div style="width:90px;height:90px;margin:0 auto"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg></div><h1>Learn computer science, one picture at a time</h1><p>Animated algorithms, hands-on exercises, weekend projects, and quizzes, all in one place.</p><div class="btns"><a class="btn" href="algorithms.html">Start learning</a></div></section><h2><span class="dot" style="--c:var(--coral)"></span>Our YouTube channel</h2><div class="channel"><div><h3>CS_LEARNING</h3><p>@CS_LEARNINGFORALL · short computer science videos</p></div><a class="btn" href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">Open the channel ▶</a></div><div class="previews"><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="previews/alg-bubble.gif" alt="Bubble sort video preview"></a><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="previews/stack-3d.gif" alt="Stack video preview"></a><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="previews/pagerank-3d.gif" alt="PageRank video preview"></a></div><p class="lead" style="text-align:center;margin-top:10px">Press any preview to open the channel on YouTube.</p><h2><span class="dot" style="--c:var(--teal)"></span>Your learning path</h2><ol style="padding-left:20px;line-height:2"><li><b>Basics</b>: Big-O, Fibonacci, stacks and queues.</li><li><b>Sorting and searching</b>: bubble, merge, quick, binary search.</li><li><b>Graphs</b>: BFS, DFS, Dijkstra, and the animated grid.</li><li><b>Quizzes</b>: answer three questions and check your score.</li><li><b>Project</b>: build a weekend project and put it on GitHub.</li></ol><h2><span class="dot" style="--c:var(--pink)"></span>Explore</h2><div class="grid"><a href="algorithms.html" class="card" style="--c:var(--yellow);text-decoration:none;color:inherit"><div class="ico">🧭</div><span class="pill">ALGORITHMS</span><h3 style="margin-top:8px">Sorting, graphs and more</h3><p>How each one works, live visuals, and quizzes.</p></a><a href="data-structures.html" class="card" style="--c:var(--teal);text-decoration:none;color:inherit"><div class="ico">📦</div><span class="pill">DATA STRUCTURES</span><h3 style="margin-top:8px">Stacks, queues and trees</h3><p>Push, pop and watch how each one behaves.</p></a><a href="projects.html" class="card" style="--c:var(--blue);text-decoration:none;color:inherit"><div class="ico">🛠️</div><span class="pill">PROJECTS</span><h3 style="margin-top:8px">Weekend projects</h3><p>Small builds that look great on GitHub and your CV.</p></a>
+<section class="hero"><div style="width:90px;height:90px;margin:0 auto"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg></div><h1>Learn computer science, one picture at a time</h1><p>Animated algorithms, hands-on exercises, weekend projects, and quizzes, all in one place.</p><div class="btns"><a class="btn" href="algorithms.html">Start learning</a></div></section><h2><span class="dot" style="--c:var(--coral)"></span>Our YouTube channel</h2><div class="channel"><div><h3>CS_LEARNING</h3><p>@CS_LEARNINGFORALL · short computer science videos</p></div><a class="btn" href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">Open the channel ▶</a></div><div class="previews"><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="previews/alg-bubble.gif" alt="Bubble sort video preview" width="270" height="480"><span class="preview-cap">Bubble sort</span></a><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="previews/stack-3d.gif" alt="Stack video preview" width="270" height="480"><span class="preview-cap">Stack</span></a><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="previews/pagerank-3d.gif" alt="PageRank video preview" width="270" height="480"><span class="preview-cap">PageRank</span></a></div><p class="lead" style="text-align:center;margin-top:10px">Press any preview to open the channel on YouTube.</p><h2><span class="dot" style="--c:var(--teal)"></span>Your learning path</h2><ol style="padding-left:20px;line-height:1.9;font-size:17px"><li><b>Start with the basics</b>: Big-O, stacks, queues and linked lists (Data Structures page).</li><li><b>Sorting and searching</b>: bubble, insertion, selection, merge, quick, heap and radix sort, then binary search.</li><li><b>Graphs</b>: breadth-first and depth-first search, then the shortest-path and spanning-tree algorithms.</li><li><b>Dynamic programming and greedy</b>: Fibonacci, knapsack, coin change, edit distance and activity selection.</li><li><b>Quizzes</b>: answer the three questions in each section and check your score.</li><li><b>Build a project</b>: pick a weekend project, follow its how-to, and put it on GitHub.</li></ol><h2><span class="dot" style="--c:var(--pink)"></span>Explore</h2><div class="grid"><a href="algorithms.html" class="card" style="--c:var(--yellow);text-decoration:none;color:inherit"><div class="ico">🧭</div><span class="pill">ALGORITHMS</span><h3 style="margin-top:8px">Sorting, graphs and more</h3><p>How each one works, live visuals, and quizzes.</p></a><a href="data-structures.html" class="card" style="--c:var(--teal);text-decoration:none;color:inherit"><div class="ico">📦</div><span class="pill">DATA STRUCTURES</span><h3 style="margin-top:8px">Stacks, queues and trees</h3><p>Push, pop and watch how each one behaves.</p></a><a href="projects.html" class="card" style="--c:var(--blue);text-decoration:none;color:inherit"><div class="ico">🛠️</div><span class="pill">PROJECTS</span><h3 style="margin-top:8px">Weekend projects</h3><p>Small builds that look great on GitHub and your CV.</p></a>
 </main>
 <footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students.<br>Beta version: we are still building and improving this site, so some things may change. Thank you for your patience.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
 
@@ -209,23 +244,34 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
   if (header) header.appendChild(mb);
 
 
-  // Project pop-up: the how-to opens in a box on the same page
-  var guideOv = document.createElement('div');
+  // Pop-ups use the browser's own dialog, so they open on the screen in view on phones and computers.
+  var guideOv = document.createElement('dialog');
   guideOv.className = 'guide-overlay';
-  guideOv.innerHTML = '<div class="guide-box" role="dialog" aria-modal="true"><button class="guide-x" type="button">Close ✕</button><div class="guide-body"></div></div>';
+  guideOv.innerHTML = '<div class="guide-box"><button class="guide-x" type="button" aria-label="Close">✕</button><div class="guide-body"></div></div>';
   document.body.appendChild(guideOv);
+  function showGuide() { guideOv.scrollTop = 0; if (guideOv.showModal) guideOv.showModal(); else guideOv.setAttribute('open', ''); }
+  function closeGuide() { if (guideOv.close) guideOv.close(); else guideOv.removeAttribute('open'); }
   function openGuide(id) {
     var g = (window.GUIDES || {})[id]; if (!g) return;
-    var h = '<h2>' + g.title + '</h2><p class="sub">Language: ' + g.lang + ' · Time: ' + g.time + '</p><p style="font-size:17px;line-height:1.6">' + g.idea + '</p>';
+    var h = '<h2>' + g.title + '</h2><p class="sub">Language: ' + g.lang + ' · Time: ' + g.time + '</p><p>' + g.idea + '</p>';
     h += '<h3>What you need</h3><ul>' + g.needs.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     h += '<h3>How to build it</h3><ol>' + g.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
-    h += '<h3>Finish it</h3><p style="font-size:16px;line-height:1.6">' + g.finish + '</p>';
+    h += '<h3>Finish it</h3><p>' + g.finish + '</p>';
+    h += '<button class="btn" type="button" data-close-theory style="margin-top:14px">Close</button>';
     guideOv.querySelector('.guide-body').innerHTML = h;
-    guideOv.classList.add('show');
+    showGuide();
   }
   document.querySelectorAll('[data-proj]').forEach(function (el) { el.addEventListener('click', function () { openGuide(el.getAttribute('data-proj')); }); });
-  guideOv.addEventListener('click', function (e) { if (e.target === guideOv || e.target.closest('.guide-x') || e.target.closest('[data-close-theory]')) guideOv.classList.remove('show'); });
-  document.querySelectorAll('[data-theory]').forEach(function (el) { el.addEventListener('click', function () { var t = (window.THEORY || {})[el.getAttribute('data-theory')]; if (!t) return; guideOv.querySelector('.guide-body').innerHTML = '<h2>' + t.title + '</h2>' + t.html + '<button class="btn" type="button" data-close-theory style="margin-top:14px">Close</button>'; guideOv.classList.add('show'); }); });
+  document.querySelectorAll('[data-theory]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var t = (window.THEORY || {})[el.getAttribute('data-theory')]; if (!t) return;
+      guideOv.querySelector('.guide-body').innerHTML = '<h2>' + t.title + '</h2>' + t.html + '<button class="btn" type="button" data-close-theory style="margin-top:14px">Close</button>';
+      showGuide();
+    });
+  });
+  guideOv.addEventListener('click', function (e) {
+    if (e.target === guideOv || e.target.closest('.guide-x') || e.target.closest('[data-close-theory]')) closeGuide();
+  });
 
   // Home: play one YouTube result for the channel on demand
   document.querySelectorAll('[data-yt]').forEach(function (box) {
@@ -243,14 +289,16 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
   overlay.className = 'popup-overlay';
   overlay.innerHTML = '<div class="popup" role="dialog" aria-modal="true"><div class="popup-icon"></div><h3 class="popup-title"></h3><p class="popup-text"></p><button class="btn popup-close">Continue</button></div>';
   document.body.appendChild(overlay);
-  function showPopup(ok, text) {
+  var popupAfter = null;
+  function showPopup(ok, text, after) {
+    popupAfter = after || null;
     overlay.querySelector('.popup-icon').textContent = ok ? '🎉' : '🤔';
     var t = overlay.querySelector('.popup-title'); t.textContent = ok ? 'Correct!' : 'Not quite'; t.style.color = ok ? 'var(--teal)' : 'var(--coral)';
     overlay.querySelector('.popup-text').textContent = text;
     overlay.classList.add('show');
     (ok ? sfx.done : sfx.swap)();
   }
-  function hidePopup() { overlay.classList.remove('show'); }
+  function hidePopup() { overlay.classList.remove('show'); var cb = popupAfter; popupAfter = null; if (cb) cb(); }
   overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.closest('.popup-close')) hidePopup(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePopup(); });
 
@@ -287,7 +335,7 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
           answers[i] = k;
           var ok = k === q.a;
           render();
-          showPopup(ok, q.e);
+          showPopup(ok, q.e, function () { if (i < set.length - 1) { i++; render(); } });
         });
       });
       var pv = box.querySelector('[data-prev]'); if (pv) pv.addEventListener('click', function () { if (i > 0) { i--; render(); } });
@@ -309,8 +357,8 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
       timer = setInterval(function () { if (k >= frames.length) { stop(); return; } show(k); k++; if (k >= frames.length) stop(); }, 650);
     });
     root.querySelector('[data-step]').addEventListener('click', function () { stop(); if (k < frames.length) { show(k); k++; } else if (status) status.textContent = 'Finished. Press reset to go again.'; });
-    root.querySelector('[data-reset]').addEventListener('click', function () { stop(); k = 0; draw(frames[0] || { cells: [] }); if (status) status.textContent = emptyText; });
-    draw(frames[0]); if (status) status.textContent = emptyText;
+    root.querySelector('[data-reset]').addEventListener('click', function () { stop(); k = 1; draw(frames[0] || { cells: [] }); if (status) status.textContent = emptyText; });
+    draw(frames[0]); k = 1; if (status) status.textContent = emptyText;
   }
 
   // Frames for the sorting visualizer
@@ -505,37 +553,44 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
 
   // Draw a graph (300 x 260 units). Arrows stop at the node edge so they stay visible.
   function gviz(host, G) {
-    uid++;
-    var mid = 'arr' + uid, svgNS = 'http://www.w3.org/2000/svg';
+    var svgNS = 'http://www.w3.org/2000/svg';
     host.innerHTML = '';
     var box = document.createElement('div'); box.className = 'gbox';
     var svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 300 260'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('class', 'gsvg');
-    svg.innerHTML = '<defs><marker id="' + mid + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9c3f5"/></marker></defs>';
+    svg.setAttribute('viewBox', '0 0 300 260'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.setAttribute('class', 'gsvg');
     box.appendChild(svg);
-    var edgeEls = {}, labelEls = [], nodeEls = {};
+    var edgeEls = {}, arrowEls = {}, nodeEls = {};
     function pos(id) { var n = G.nodes.filter(function (q) { return q.id === id; })[0]; return { x: n.x, y: n.y }; }
+    var AL = 10, AW = 5; // arrowhead length and half-width, in drawing units
     G.edges.forEach(function (e) {
       var a = pos(e.u), b = pos(e.v), dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1;
       var ux = dx / L, uy = dy / L;
+      var tipX = b.x - ux * RAD, tipY = b.y - uy * RAD;
+      var baseX = tipX - ux * AL, baseY = tipY - uy * AL;
       var line = document.createElementNS(svgNS, 'line');
       line.setAttribute('x1', a.x + ux * RAD); line.setAttribute('y1', a.y + uy * RAD);
-      line.setAttribute('x2', b.x - ux * RAD); line.setAttribute('y2', b.y - uy * RAD);
+      line.setAttribute('x2', G.directed ? baseX : tipX); line.setAttribute('y2', G.directed ? baseY : tipY);
       line.setAttribute('stroke', C_EDGE); line.setAttribute('stroke-width', '3');
-      if (G.directed) line.setAttribute('marker-end', 'url(#' + mid + ')');
       svg.appendChild(line);
       var k = ekey(e.u, e.v, G.directed);
       edgeEls[k] = line; if (!G.directed) edgeEls[ekey(e.v, e.u, false)] = line;
-      labelEls.push({ k: k, el: null, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, w: e.w });
+      if (G.directed) {
+        var px = -uy * AW, py = ux * AW;
+        var head = document.createElementNS(svgNS, 'polygon');
+        head.setAttribute('points', tipX + ',' + tipY + ' ' + (baseX + px) + ',' + (baseY + py) + ' ' + (baseX - px) + ',' + (baseY - py));
+        head.setAttribute('fill', C_EDGE);
+        svg.appendChild(head); arrowEls[k] = head;
+      }
+      e._mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, w: e.w };
     });
-    // weight labels go on top, with a dark outline so the numbers stay readable on any line colour
-    labelEls.forEach(function (l) {
-      if (l.w === undefined) return;
+    // weight labels on top, with a dark outline so the numbers stay readable
+    G.edges.forEach(function (e) {
+      if (e.w === undefined) return;
       var t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', l.mx); t.setAttribute('y', l.my - 7); t.setAttribute('text-anchor', 'middle');
+      t.setAttribute('x', e._mid.x); t.setAttribute('y', e._mid.y - 7); t.setAttribute('text-anchor', 'middle');
       t.setAttribute('font-size', '15'); t.setAttribute('font-weight', '900'); t.setAttribute('fill', '#ffffff');
       t.setAttribute('stroke', '#0f0b1f'); t.setAttribute('stroke-width', '4'); t.setAttribute('paint-order', 'stroke');
-      t.textContent = l.w; svg.appendChild(t);
+      t.textContent = e.w; svg.appendChild(t);
     });
     G.nodes.forEach(function (n) {
       var d = document.createElement('div'); d.className = 'gnode'; d.style.left = (n.x / 300 * 100) + '%'; d.style.top = (n.y / 260 * 100) + '%';
@@ -550,8 +605,12 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
         nodeEls[id].style.borderColor = s.c ? '#ffffff' : '#3b3370';
         nodeEls[id].textContent = s.t !== undefined ? s.t : id;
       });
-      Object.keys(edgeEls).forEach(function (k) { edgeEls[k].setAttribute('stroke', C_EDGE); edgeEls[k].setAttribute('stroke-width', '3'); });
-      Object.keys(f.e || {}).forEach(function (k) { var el = edgeEls[k]; if (el) { el.setAttribute('stroke', f.e[k]); el.setAttribute('stroke-width', '7'); } });
+      Object.keys(edgeEls).forEach(function (k) { edgeEls[k].setAttribute('stroke', C_EDGE); });
+      Object.keys(arrowEls).forEach(function (k) { arrowEls[k].setAttribute('fill', C_EDGE); });
+      Object.keys(f.e || {}).forEach(function (k) {
+        if (edgeEls[k]) edgeEls[k].setAttribute('stroke', f.e[k]);
+        if (arrowEls[k]) arrowEls[k].setAttribute('fill', f.e[k]);
+      });
       if (f.table !== undefined) { var tb = host.parentNode.querySelector('.gtable'); if (tb) tb.innerHTML = f.table; }
     };
   }
@@ -770,7 +829,7 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
       frames = GEN[kind](G);
       draw = gviz(host, G);
       if (!host.parentNode.querySelector('.gtable')) { var tb = document.createElement('div'); tb.className = 'gtable'; host.parentNode.insertBefore(tb, host.nextSibling); }
-      k = 0; draw(frames[0]); status.textContent = frames[0].text; label();
+      k = 0; draw({ n: {}, e: {} }); status.textContent = 'Press play or step through one change at a time.'; label();
     }
     function show(i) { var f = frames[i]; draw(f); status.textContent = f.text; if (f.sound && window.__sfx) window.__sfx[f.sound](); }
     build();
