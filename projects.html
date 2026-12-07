@@ -198,5 +198,50 @@ code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monos
 })();
 
 </script>
+<style>
+.as-anchor{position:fixed;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--teal);background:rgba(46,230,197,.18);pointer-events:none;z-index:200;display:none}
+.as-anchor::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--teal)}
+body.as-on,body.as-on *{cursor:ns-resize!important}
+</style>
+<div class="as-anchor" id="asAnchor" aria-hidden="true"></div>
+<script>
+// Middle-button autoscroll: press the scroll wheel once to start, move the mouse up or down to scroll,
+// then press the wheel again (or press Escape) to stop. Works the same in every browser.
+(function () {
+  var anchorY = null, anchorX = 0, dy = 0, raf = 0, last = 0;
+  var dot = document.getElementById('asAnchor');
+  function step(t) {
+    if (anchorY === null) return;
+    var dt = last ? Math.min(50, t - last) : 16; last = t;
+    if (dy) window.scrollBy(0, dy * 0.05 * (dt / 16));
+    raf = requestAnimationFrame(step);
+  }
+  function stop() {
+    anchorY = null; dy = 0; last = 0;
+    cancelAnimationFrame(raf); raf = 0;
+    dot.style.display = 'none'; document.body.classList.remove('as-on');
+  }
+  function start(x, y) {
+    anchorX = x; anchorY = y; dy = 0; last = 0;
+    dot.style.left = x + 'px'; dot.style.top = y + 'px'; dot.style.display = 'block';
+    document.body.classList.add('as-on');
+    raf = requestAnimationFrame(step);
+  }
+  document.addEventListener('mousedown', function (e) {
+    if (anchorY !== null) { if (e.button === 1 || e.button === 0) { e.preventDefault(); stop(); } return; }
+    if (e.button !== 1 || (e.target.closest && e.target.closest('a[href],input,select,textarea'))) return;
+    e.preventDefault(); start(e.clientX, e.clientY);
+  });
+  document.addEventListener('mouseup', function (e) { if (e.button === 1 && anchorY !== null) e.preventDefault(); });
+  document.addEventListener('auxclick', function (e) { if (e.button === 1 && anchorY !== null) e.preventDefault(); });
+  document.addEventListener('mousemove', function (e) {
+    if (anchorY === null) return;
+    var d = e.clientY - anchorY, dead = 14;
+    dy = Math.abs(d) < dead ? 0 : d - Math.sign(d) * dead;
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
+  window.addEventListener('blur', stop);
+})();
+</script>
 </body>
 </html>
