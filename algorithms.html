@@ -61,7 +61,7 @@ select.pick{background:#241f47;color:var(--text);border:2px solid var(--line);bo
 .bar{width:100%;border-radius:10px 10px 4px 4px;transition:height .3s ease,background .2s}
 .bar.hi{background:var(--yellow)!important}
 .bar.ok{background:var(--teal)!important}
-.status{margin-top:10px;font-weight:700;color:var(--muted);min-height:24px}
+.status{margin-top:12px;font-weight:700;color:var(--text);font-size:18px;line-height:1.5;min-height:28px}
 .grid-viz{display:grid;gap:6px;margin:10px auto;max-width:360px}
 .cell{aspect-ratio:1;border-radius:10px;background:#2a2350;display:grid;place-items:center;font-weight:900;font-size:15px;transition:background .25s,transform .25s}
 .cell.wall{background:#07050f;border:2px solid #1d1740}
@@ -152,13 +152,13 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
 .guide-box li{margin-bottom:6px}
 .guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
 .previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
-.previews img{width:100%;min-height:220px;background:#120d28;border-radius:14px;border:2px solid var(--yellow);display:block;object-fit:contain}
+.previews img{width:100%;min-height:220px;background:#120d28;border-radius:14px;border:4px solid var(--yellow);display:block;object-fit:contain}
 .pgrid{align-items:stretch}
 .pcard{display:flex;flex-direction:column;min-height:250px}
 .pcard .more{margin-top:auto;color:var(--yellow);font-weight:800}
 .theory-h{color:var(--teal);font-size:19px;margin:18px 0 6px}
 .theory-h2{font-size:17px}
-.channel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2a1d5e,#14306b);border:2px solid var(--yellow);border-radius:22px;padding:20px}
+.channel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2a1d5e,#14306b);border:4px solid var(--yellow);border-radius:22px;padding:20px}
 .channel h3{margin:0 0 4px;font-size:22px}
 .channel p{margin:0;color:#e4dfff}
 .yt-embed{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid var(--line);margin-top:14px;position:relative}
@@ -202,6 +202,10 @@ code,pre,kbd,samp,.mono,.term{font-family:'JetBrains Mono',ui-monospace,Menlo,Co
 }
 @media (min-width:641px) and (max-width:900px){h1.page{font-size:30px}.hero h1{font-size:34px}}
 
+.vctl .btn{min-width:136px;width:auto;max-width:100%}
+.vctl .btn.alt{box-shadow:0 5px 0 #14937c}
+.vctl .btn.reset{box-shadow:0 5px 0 #b84545}
+.vctl .btn[data-toggle]{height:auto;min-height:44px;width:auto;min-width:136px;max-width:100%;white-space:normal;line-height:1.25;padding:8px 14px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.35)}
 </style>
 </head>
 <body oncontextmenu="return true">
@@ -349,11 +353,11 @@ window.QUIZZES=QZ;
       var correct = answers.filter(function (a, idx) { return a !== null && a === set[idx].a; }).length;
       html += '<span class="score">Score: ' + (answered ? (Math.round(correct / answered * 1000) / 10).toFixed(1).replace('.', ',') : '0') + '%</span>';
       html += '<button class="btn next" data-next' + (i === set.length - 1 ? ' disabled' : '') + '>Next <span class="arrow">→</span></button></div>';
+      html += '<div style="margin-top:12px"><button class="btn reset" data-reset>Reset quiz</button></div>';
       if (answers.every(function (a) { return a !== null; })) {
         var pct = (Math.round(correct / set.length * 1000) / 10).toFixed(1).replace('.', ',');
         html += '<p class="note" style="margin-top:14px">Finished: ' + correct + ' out of ' + set.length + ' right, <b>' + pct + '%</b>.</p>';
       }
-      html += '<div style="margin-top:12px"><button class="btn reset" data-reset>Reset quiz</button></div>';
       box.innerHTML = html;
       box.querySelectorAll('.choice').forEach(function (b) {
         b.addEventListener('click', function () {
