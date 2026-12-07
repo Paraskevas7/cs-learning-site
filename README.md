@@ -33,8 +33,3 @@ A free website that teaches **computer science** with animated visuals, step-by-
 
 ## Running it
 Open `index.html` in a browser. The page works offline apart from the fonts (Inter and JetBrains Mono), which load from Google Fonts, and the links to YouTube.
-
-## Publish on GitHub Pages (free)
-1. Go to **Settings > Pages**.
-2. Choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-3. The site will be live at the link above.
