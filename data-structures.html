@@ -89,6 +89,10 @@ details.how p.idea{font-size:18px;line-height:1.6;color:#fff;margin:10px 0}
 details.how ol{font-size:17px;line-height:1.6;color:#e4dfff;padding-left:22px;margin:8px 0}
 details.how ol li{margin-bottom:6px}
 details.how p.ex{font-size:17px;color:var(--yellow);margin:10px 0 0}
+.ex{user-select:text;-webkit-user-select:text}
+.ex-copy{display:inline-block;margin:8px 0 0;padding:6px 14px;border-radius:999px;border:2px solid var(--teal);background:transparent;color:var(--teal);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.ex-copy:hover{background:rgba(46,230,197,.12)}
+.ex-copy:focus-visible{outline:3px solid #fff;outline-offset:2px}
 details.how{padding:14px 16px}
 details.how summary{font-size:18px}
 .arrow{font-size:24px;line-height:1;display:inline-block;vertical-align:-3px;margin:0 2px}
@@ -183,8 +187,42 @@ window.QUIZZES=QZ;
 
 (function () {
   // Block copy, cut, drag and text selection (a deterrent, not real protection).
-  ['copy','cut','dragstart'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
-  document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+  // Copying is allowed only inside worked examples (.ex), where a Copy button is added.
+  var allowCopy = false;
+  function inEx(n) { var el = n && (n.nodeType === 3 ? n.parentNode : n); return !!(el && el.closest && el.closest('.ex')); }
+  document.addEventListener('copy', function (e) {
+    if (allowCopy) return;
+    var sel = window.getSelection();
+    if (inEx(sel && sel.anchorNode) || inEx(e.target)) return;
+    e.preventDefault();
+  });
+  ['cut','dragstart'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (ev === 'dragstart' && inEx(e.target)) return; e.preventDefault(); }); });
+  document.addEventListener('selectstart', function (e) { if (inEx(e.target)) return; e.preventDefault(); });
+  function copyText(text, btn) {
+    function done(ok) { btn.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(function () { btn.textContent = 'Copy example'; }, 1600); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); allowCopy = true; var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      allowCopy = false; ta.remove(); done(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    else fallback();
+  }
+  function addExampleCopy(root) {
+    (root || document).querySelectorAll('.ex:not([data-cp])').forEach(function (ex) {
+      ex.setAttribute('data-cp', '1');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ex-copy'; b.textContent = 'Copy example'; b.setAttribute('aria-label', 'Copy this example');
+      b.addEventListener('click', function () {
+        var c = ex.cloneNode(true); c.querySelectorAll('.ex-copy').forEach(function (n) { n.remove(); });
+        copyText(c.textContent.replace(/\s+/g, ' ').trim(), b);
+      });
+      ex.appendChild(b);
+    });
+  }
+  addExampleCopy();
+  new MutationObserver(function () { addExampleCopy(); }).observe(document.body, { childList: true, subtree: true });
 
   // Sound: short tones made with the Web Audio API, no files needed.
   var MKEY = 'cslearn-mute';
