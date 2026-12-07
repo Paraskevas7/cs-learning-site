@@ -124,7 +124,7 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
 .btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
 .guide-overlay{border:0;outline:none;padding:0;background:var(--card);color:var(--text);width:min(640px,calc(100% - 28px));max-width:640px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:24px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .guide-overlay::backdrop{background:rgba(8,5,20,.78)}
-.guide-box{background:var(--card);border:0;border-radius:24px;padding:24px 22px;position:relative}
+.guide-box{background:var(--card);border:0;border-radius:24px;padding:24px 22px;position:relative;max-width:680px}
 .guide-overlay:focus,.guide-overlay:focus-visible{outline:none}
 .guide-x:focus,.guide-x:focus-visible,.guide-x:active{outline:none;box-shadow:0 4px 0 #8e1d1b}
 .guide-x{-webkit-tap-highlight-color:transparent}
@@ -181,7 +181,7 @@ code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monos
 <body oncontextmenu="return true">
 <header class="site"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a><nav><a href="index.html">Home</a><a href="algorithms.html" class="active">Algorithms</a><a href="data-structures.html">Data Structures</a><a href="projects.html">Projects</a></nav></header>
 <main>
-<h1 class="page">Algorithms</h1><p class="lead">Read how each one works, then watch it run. Use play, or step through one change at a time. Sound is on by default, and you can mute it in the top bar.</p>
+<h1 class="page">Algorithms</h1><p class="lead">Read how each one works, then watch it run. Use play, or step through one change at a time. Sound is on by default, and you can mute it in the top bar.</p><p class="note"><b>By the end you will</b> be able to explain how each sorting, searching, graph and dynamic-programming method works, and trace one by hand on a small example. <b>Before you start:</b> loops, arrays, and the idea of a graph (points joined by lines). <b>Time:</b> about 40 minutes to read and play, plus about 10 minutes for the quizzes.</p>
 <h2><span class="dot" style="--c:var(--yellow)"></span>Sorting, live</h2>
 <div class="viz" data-sort><div class="vctl"><select class="pick" aria-label="Sorting algorithm"><option value="bubble">Bubble sort</option><option value="insertion">Insertion sort</option><option value="selection">Selection sort</option></select>
 <button class="btn sm" data-play>▶ Play</button><button class="btn step" data-step>Step <span class="arrow">→</span></button><button class="btn reset" data-reset>Reset</button></div>
