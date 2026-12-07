@@ -22,15 +22,9 @@ nav a:hover{color:var(--text);background:#2a2350}
 nav a.active{background:var(--yellow);color:#2a1d00}
 .mute{background:#2a2350;color:var(--text);border:2px solid var(--line);border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 main{max-width:1040px;margin:0 auto;padding:30px 20px 60px}
-.hero{text-align:center;padding:50px 20px;border-radius:28px;background:linear-gradient(120deg,var(--pink),var(--violet),var(--blue),var(--teal));background-size:300% 300%;animation:shift 10s ease infinite;color:#fff;box-shadow:0 20px 60px rgba(157,123,255,.35)}
 @keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.hero h1{font-size:clamp(30px,6vw,52px);margin:10px 0;line-height:1.1}
-.hero p{font-size:18px;max-width:640px;margin:0 auto 20px}
-.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
 .btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:800;box-shadow:0 6px 0 #b8900e}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8900e}
-.btn.alt{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
-.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line);box-shadow:none}
 .btn.sm{padding:8px 14px;font-size:14px}
 h1.page{font-size:clamp(28px,5vw,40px);margin:10px 0 6px}
 .lead{color:var(--muted);font-size:18px;margin:0 0 20px}
@@ -43,70 +37,31 @@ h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow
 .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
 .pill{align-self:flex-start;display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
-.done-badge{position:absolute;top:14px;right:14px;font-size:20px;display:none}
-.card.done .done-badge{display:block}
 details.how{background:#14112e;border:2px solid #2d2860;border-radius:14px;padding:10px 12px;margin:8px 0}
 details.how summary{cursor:pointer;font-weight:800;color:var(--teal);list-style:none}
 details.how summary::-webkit-details-marker{display:none}
 details.how summary::before{content:'▸ ';color:var(--yellow)}
 details[open].how summary::before{content:'▾ '}
 details.how p{margin:8px 0 0;font-size:15px;color:#dcd7ff}
-.vlink{display:inline-block;margin-top:6px;font-weight:800;color:var(--yellow);text-decoration:none;font-size:14px}
-.viz{background:#120d28;border:2px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
-.vctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-select.pick{background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700}
-.bars{display:flex;align-items:flex-end;gap:8px;height:240px;padding:6px 0}
 .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
-.lbl{font-weight:900;font-size:16px;margin-bottom:4px;color:var(--text)}
-.bar{width:100%;border-radius:10px 10px 4px 4px;transition:height .3s ease,background .2s}
-.bar.hi{background:var(--yellow)!important}
-.bar.ok{background:var(--teal)!important}
-.status{margin-top:12px;font-weight:700;color:var(--text);font-size:18px;line-height:1.5;min-height:28px}
-.grid-viz{display:grid;gap:6px;margin:10px auto;max-width:360px}
 .cell{aspect-ratio:1;border-radius:10px;background:#2a2350;display:grid;place-items:center;font-weight:900;font-size:15px;transition:background .25s,transform .25s}
 .cell.wall{background:#07050f;border:2px solid #1d1740}
-.cell.seen{background:#3d6dff}
-.cell.front{background:var(--pink);transform:scale(1.08)}
 .cell.path{background:var(--yellow);color:#2a1d00}
 .cell.start{background:var(--teal);color:#042b24}
 .cell.goal{background:var(--coral)}
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;min-height:110px}
 .box{width:84px;height:66px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#1a1030}
-.note{background:linear-gradient(120deg,#1e2b52,#2c1f57);border-left:6px solid var(--teal);padding:16px 18px;border-radius:16px;margin:18px 0}
 .quiz{background:var(--card);border:2px dashed var(--pink);border-radius:22px;padding:20px;margin:18px 0}
 .quiz h3{margin:0 0 4px;color:var(--pink)}
-.qprog{font-size:13px;color:var(--muted);margin-bottom:8px}
 .quiz p.q{font-size:17px;font-weight:700;margin:8px 0 12px}
-.choices{display:grid;gap:10px;margin:8px 0}
-.choice{text-align:left;background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer}
-.choice:hover{border-color:var(--yellow)}
-.choice.right{background:rgba(46,230,197,.18);border-color:var(--teal)}
-.choice.wrong{background:rgba(255,107,107,.18);border-color:var(--coral)}
-.choice:disabled{cursor:default}
-.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:14px}
 .score{font-size:22px;font-weight:900;color:var(--yellow)}
-.popup-overlay{position:fixed;inset:0;background:rgba(8,5,20,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
-.popup-overlay.show{display:flex}
-.popup{background:var(--card);border:3px solid var(--yellow);border-radius:26px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,210,63,.35)}
-.popup-icon{font-size:56px;margin-bottom:6px}
-.popup-title{font-size:28px;margin:0 0 8px}
-.popup-text{font-size:17px;color:#e4dfff;margin:0 0 18px}
-.vgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.vcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px;scroll-margin-top:100px}
-.vcard h3{font-size:15px;margin:8px 0 0}
-.vcard.hit{border-color:var(--yellow)}
 footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
-.vthumb{position:relative;display:block;margin-top:10px;border-radius:14px;overflow:hidden;border:2px solid var(--yellow);text-decoration:none;cursor:pointer}
-.vthumb img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
-.vthumb .vtag{position:absolute;left:10px;bottom:10px;background:var(--yellow);color:#2a1d00;font-weight:900;font-size:14px;padding:6px 12px;border-radius:99px}
 .btn.back,.btn.next,.btn.reset,.btn.step{font-size:17px;padding:12px 18px;border-radius:14px;font-weight:800;border:0;cursor:pointer;font-family:inherit}
 .btn.back{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
 .btn.next{background:var(--yellow);color:#2a1d00;box-shadow:0 6px 0 #b8900e}
 .btn.reset{background:var(--coral);color:#2a0a0a;box-shadow:0 6px 0 #b84545}
 .btn.step{background:var(--violet);color:#fff;box-shadow:0 6px 0 #6a4fd1}
 .btn.back:disabled,.btn.next:disabled{opacity:.4;cursor:default}
-.btn.alt.sm{font-size:15px}
-select.pick{width:auto;max-width:220px;padding:8px 8px;font-size:16px;appearance:auto}
 details.how p.idea{font-size:18px;line-height:1.6;color:#fff;margin:10px 0}
 details.how ol{font-size:17px;line-height:1.6;color:#e4dfff;padding-left:22px;margin:8px 0}
 details.how ol li{margin-bottom:6px}
@@ -115,35 +70,19 @@ details.how{padding:14px 16px}
 details.how summary{font-size:18px}
 .arrow{font-size:24px;line-height:1;display:inline-block;vertical-align:-3px;margin:0 2px}
 .btn.step .arrow{font-size:26px}
-select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;padding:8px 26px 8px 12px;background:#241f47 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffd23f' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;border:2px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-.gbox{position:relative;width:100%;max-width:640px;aspect-ratio:300/260;margin:0 auto}
-.gsvg{position:absolute;inset:0;width:100%;height:100%}
-.gnode{position:absolute;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;line-height:1.15;text-align:center;background:#2a2350;color:#fff;border:2px solid #3b3370;white-space:pre;padding:2px;transition:background .25s}
-.gtable{overflow-x:auto;margin-top:8px}
-.gtable table{border-collapse:collapse;margin:0 auto;font-size:15px}
-.gtable th,.gtable td{border:1px solid #3b3370;padding:6px 10px;text-align:center}
-.gtable th{color:var(--teal)}
-.live-h{font-size:20px;margin:24px 0 6px;color:var(--yellow)}
-.proj-meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
-.proj-meta span{background:#241f47;border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px}
 .guide h2{font-size:22px}
 .guide ol{font-size:17px;line-height:1.7;padding-left:22px}
 .guide li{margin-bottom:6px}
 .guide ul{font-size:17px;line-height:1.7}
-.back-link{display:inline-block;margin-bottom:12px;font-weight:800;color:var(--teal)}
 .footer-beta{max-width:680px;margin:0 auto}
 .footer-beta a{color:var(--yellow);font-weight:800}
 .grid{align-items:start}
-.vctl .btn,.vctl .btn.step,.vctl .btn.reset,.vctl .btn.alt.sm{font-size:15px;padding:9px 14px;border-radius:12px;box-shadow:0 5px 0 rgba(0,0,0,.35)}
-.vctl .btn.step{box-shadow:0 5px 0 #6a4fd1;width:136px}
-.vctl .btn.reset{box-shadow:0 5px 0 #b84545;width:136px}
-.vctl .arrow{font-size:18px}
-select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;padding:8px 30px 8px 12px}
 .btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
 .guide-overlay{border:0;outline:none;padding:0;background:var(--card);color:var(--text);width:min(640px,calc(100% - 28px));max-width:640px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:24px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .guide-overlay::backdrop{background:rgba(8,5,20,.78)}
 .guide-box{background:var(--card);border:0;border-radius:24px;padding:24px 22px;position:relative}
-.guide-overlay:focus,.guide-overlay:focus-visible,.guide-x:focus,.guide-x:focus-visible,.guide-x:active{outline:none;box-shadow:0 4px 0 #8e1d1b}
+.guide-overlay:focus,.guide-overlay:focus-visible{outline:none}
+.guide-x:focus,.guide-x:focus-visible,.guide-x:active{outline:none;box-shadow:0 4px 0 #8e1d1b}
 .guide-x{-webkit-tap-highlight-color:transparent}
 .guide-box h2{margin:0 0 6px;font-size:26px}
 .guide-box .sub{color:var(--muted);font-size:16px;margin:0 0 12px}
@@ -151,61 +90,35 @@ select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;p
 .guide-box ol,.guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
 .guide-box li{margin-bottom:6px}
 .guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
-.previews{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
-.previews img{width:100%;min-height:220px;background:#120d28;border-radius:14px;border:4px solid var(--yellow);display:block;object-fit:contain}
+@keyframes edgeFlow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}
+@media (prefers-reduced-motion:reduce){.channel,.previews img{animation:none}}
 .pgrid{align-items:stretch}
 .pcard{display:flex;flex-direction:column;min-height:250px}
 .pcard .more{margin-top:auto;color:var(--yellow);font-weight:800}
-.theory-h{color:var(--teal);font-size:19px;margin:18px 0 6px}
-.theory-h2{font-size:17px}
-.channel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2a1d5e,#14306b);border:4px solid var(--yellow);border-radius:22px;padding:20px}
-.channel h3{margin:0 0 4px;font-size:22px}
-.channel p{margin:0;color:#e4dfff}
-.yt-embed{width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:2px solid var(--line);margin-top:14px;position:relative}
-.yt-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.yt-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;color:var(--yellow);font:inherit;font-weight:900;font-size:18px;cursor:pointer}
-code,pre,kbd,samp,.mono,.term{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
 @media (max-width:900px){main{padding:22px 16px 48px}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}}
-.vctl .btn{box-shadow:0 5px 0 #b8900e;width:136px;text-align:center}
-.vctl .btn.step{box-shadow:0 5px 0 #6a4fd1;width:136px}
-.vctl .btn.reset{box-shadow:0 5px 0 #b84545;width:136px}
-.vctl .btn,.vctl .btn.step,.vctl .btn.reset{box-sizing:border-box;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:800;padding:0 16px;border-radius:12px;white-space:nowrap}
-.vctl .arrow{font-size:18px;line-height:1}
-.btns .btn{font-size:17px;font-weight:900;padding:14px 24px;border-radius:15px}
-.channel .btn{font-size:15px;font-weight:900;padding:10px 18px;border-radius:12px}
 .guide-x{font-size:22px;font-weight:900}
 .guide-box h2{font-size:30px;margin:0 0 8px}
 .guide-box h3{font-size:22px;margin:20px 0 8px}
 .guide-box p,.guide-box li,.guide-box ol,.guide-box ul{font-size:18px;line-height:1.65}
 .guide-overlay{width:min(820px,calc(100% - 24px));max-width:820px}
-.preview-cap{display:block;text-align:center;font-weight:800;font-size:14px;margin-top:6px;color:var(--text)}
 @media (max-width:640px){
   header.site{position:static;padding:10px 14px}
   .brand{font-size:17px}.brand svg{width:32px;height:32px}
   nav a{font-size:13px;padding:5px 9px}
   h1.page{font-size:24px}.lead{font-size:16px}
   h2{font-size:21px;margin:30px 0 12px}
-  .hero{padding:28px 16px}.hero h1{font-size:26px}.hero p{font-size:16px}
   .grid{grid-template-columns:1fr;gap:12px}
   .card{padding:16px;box-shadow:0 6px 0 #0c0a1c}
   .card h3{font-size:17px}.card p{font-size:14px}
-  .viz{padding:12px}
-  .bars{height:170px;gap:5px}.lbl{font-size:13px}
-  .vctl{gap:6px}.vctl .btn,.vctl .btn.step,.vctl .btn.reset{font-size:13px;padding:7px 10px}
-  .gbox{max-width:100%}
   .guide-box{padding:20px 16px}.guide-box h2{font-size:21px}
   .quiz{padding:14px}.quiz p.q{font-size:15px}
-  .choice{font-size:14px;padding:10px 12px}
   .btn.back,.btn.next,.btn.reset,.btn.step{font-size:15px;padding:10px 14px}
   .guide-box h2{font-size:24px}.guide-box p,.guide-box li,.guide-box ol,.guide-box ul{font-size:16px}
   .btn.back .arrow,.btn.next .arrow{font-size:26px}
 }
 @media (min-width:641px) and (max-width:900px){h1.page{font-size:30px}.hero h1{font-size:34px}}
 
-.vctl .btn{min-width:136px;width:auto;max-width:100%}
-.vctl .btn.alt{box-shadow:0 5px 0 #14937c}
-.vctl .btn.reset{box-shadow:0 5px 0 #b84545}
-.vctl .btn[data-toggle]{height:auto;min-height:44px;width:auto;min-width:136px;max-width:100%;white-space:normal;line-height:1.25;padding:8px 14px;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.35)}
 </style>
 </head>
 <body oncontextmenu="return true">
@@ -214,7 +127,7 @@ code,pre,kbd,samp,.mono,.term{font-family:'JetBrains Mono',ui-monospace,Menlo,Co
 <h1 class="page">Weekend projects</h1><p class="lead">Small builds you can finish in a weekend, and show on GitHub. Press a project to open its how-to.</p><div class="grid pgrid"><button class="card pcard" type="button" data-proj="p-calc" style="--c:var(--yellow);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🧮</div><span class="pill">PARSING</span><h3 style="margin-top:8px">Expression calculator</h3><p>Evaluate maths expressions, and respect order of operations.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-files" style="--c:var(--coral);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🗂️</div><span class="pill">AUTOMATION</span><h3 style="margin-top:8px">File organizer</h3><p>Sort files into folders by extension.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-maze" style="--c:var(--blue);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🧩</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Maze solver</h3><p>Find the shortest path through a grid with BFS.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-route" style="--c:var(--blue);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🗺️</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Route planner</h3><p>Find the fastest route on a map with Dijkstra.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-sudoku" style="--c:var(--violet);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🔢</div><span class="pill">RECURSION</span><h3 style="margin-top:8px">Sudoku solver</h3><p>Fill a grid with backtracking, undoing wrong guesses.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-huff" style="--c:var(--pink);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🗜️</div><span class="pill">GREEDY</span><h3 style="margin-top:8px">Huffman compressor</h3><p>Build a tree that compresses text.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-ttt" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">❌</div><span class="pill">GAME TREES</span><h3 style="margin-top:8px">Tic-tac-toe AI</h3><p>A computer player that searches every move with minimax.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-life" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🟩</div><span class="pill">SIMULATION</span><h3 style="margin-top:8px">Game of Life</h3><p>Simple rules that create patterns on a grid.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-kv" style="--c:var(--coral);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🔐</div><span class="pill">HASHING</span><h3 style="margin-top:8px">Key-value store</h3><p>A hash table built from scratch.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-search" style="--c:var(--yellow);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🔎</div><span class="pill">INDEXING</span><h3 style="margin-top:8px">Mini search engine</h3><p>An inverted index that finds documents by word.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-cipher" style="--c:var(--violet);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🔑</div><span class="pill">MATHS</span><h3 style="margin-top:8px">Cipher tool</h3><p>Encode and decode text with a Caesar cipher.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-adv" style="--c:var(--pink);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🏰</div><span class="pill">GRAPHS</span><h3 style="margin-top:8px">Text adventure</h3><p>Rooms connected as a graph, with the player moving between them.</p><span class="more">How to build it →</span></button></div><h2><span class="dot" style="--c:var(--teal)"></span>Home automation</h2><div class="grid pgrid"><button class="card pcard" type="button" data-proj="h-sched" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">⏰</div><span class="pill">TIMERS</span><h3 style="margin-top:8px">Lighting scheduler</h3><p>Run actions at set times, from a schedule in a file.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="h-state" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">💡</div><span class="pill">STATES</span><h3 style="margin-top:8px">Hallway state machine</h3><p>A light that moves between idle and lit, with a timeout.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="h-dash" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">📊</div><span class="pill">WEB</span><h3 style="margin-top:8px">Home dashboard</h3><p>A small REST API that reports each device's state.</p><span class="more">How to build it →</span></button></div>
 </main>
 <footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students.<br>Beta version: we are still building and improving this site, so some things may change. Thank you for your patience.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
-<script>window.GUIDES = {"p-calc": {"title": "Expression calculator", "lang": "Python", "time": "1 weekend", "idea": "A program that reads a maths expression like 2 + 3 * 4 and prints the answer, following the usual order of operations.", "needs": ["Python 3 installed", "A text editor (VS Code is free)", "Basic knowledge of loops and lists"], "steps": ["Split the expression into tokens: numbers and operators.", "Convert the tokens into a list where multiplication and division come before addition and subtraction (the shunting-yard method uses two stacks).", "Evaluate the list using a stack: push numbers, and when you meet an operator, pop two numbers and push the result.", "Test with several expressions, including brackets and negative numbers.", "Put the code and a README with examples on GitHub."], "finish": "Show three example expressions and their results in the README."}, "p-files": {"title": "File organizer", "lang": "Python", "time": "1 weekend", "idea": "A script that looks at a folder and moves each file into a subfolder based on its extension, such as Images for .jpg.", "needs": ["Python 3", "A test folder with a few files of different types"], "steps": ["Use the pathlib module to list the files in a folder.", "Make a dictionary that maps extensions to folder names, such as {'.jpg': 'Images', '.pdf': 'Documents'}.", "For each file, create the folder if it doesn't exist and move the file into it with shutil.move.", "Add a dry-run option that prints the moves without doing them.", "Put the code on GitHub with a short README showing a before and after."], "finish": "Use a copy of a real folder first, so nothing is lost while you test."}, "p-maze": {"title": "Maze solver", "lang": "Python", "time": "1 weekend", "idea": "A program that reads a maze as text (walls and open cells) and finds the shortest path from the start to the exit.", "needs": ["Python 3", "A way to draw a maze as text, such as a list of strings"], "steps": ["Store the maze as a list of strings: # for a wall, . for an open cell, S for the start and E for the exit.", "Use a queue (collections.deque) to run breadth-first search from S.", "Keep a dictionary of parents, so you can rebuild the path once you reach E.", "Print the maze with the path marked.", "Add a small visual with a library such as matplotlib, then publish the code."], "finish": "Add a second maze to show that your solver works on more than one example."}, "p-route": {"title": "Route planner", "lang": "Python", "time": "1 weekend", "idea": "A program that holds a map of towns and road times, and finds the fastest route between two towns using Dijkstra's algorithm.", "needs": ["Python 3", "The heapq module (built in)", "A small map written as a dictionary"], "steps": ["Describe the map as a dictionary: each town maps to its neighbours and the travel time to each.", "Start with the distance to the start town set to 0, and all others to infinity.", "Use heapq as a priority queue to always take the closest unfinished town next.", "Update the distance to each neighbour when a faster route is found, and store the parent.", "Print the route and its total time. Put it on GitHub."], "finish": "Use real town names and times to make the README more interesting."}, "p-sudoku": {"title": "Sudoku solver", "lang": "Python", "time": "1 weekend", "idea": "A program that fills in a Sudoku grid using backtracking: try a number, and undo it if it leads to a dead end.", "needs": ["Python 3", "A Sudoku puzzle written as a 9x9 list, with 0 for empty cells"], "steps": ["Write a function that checks whether a number fits in a given cell (row, column and 3x3 box).", "Find the next empty cell.", "Try each number from 1 to 9 in that cell. If it fits, place it and solve the rest recursively.", "If nothing works, reset the cell to 0 and return False. This is the backtrack.", "Print the solved grid, and put the code on GitHub."], "finish": "Show the puzzle before and after in the README."}, "p-huff": {"title": "Huffman compressor", "lang": "Python", "time": "1 weekend", "idea": "A program that compresses a text file by giving frequent letters short codes, using a Huffman tree.", "needs": ["Python 3", "A text file to compress", "The heapq module"], "steps": ["Count how often each character appears.", "Put each character in a heap, ordered by its count.", "Take the two smallest, join them under a new node, and push that node back with the sum of their counts.", "When one tree is left, walk it to give each character a binary code.", "Write the encoded bits and the tree to a file, then write the decoder. Test that decoding gives back the original text."], "finish": "Show the size of the file before and after compressing."}, "p-ttt": {"title": "Tic-tac-toe AI", "lang": "Python", "time": "1 weekend", "idea": "A tic-tac-toe game for a person against a computer that never loses, because it searches every possible move with minimax.", "needs": ["Python 3", "A board stored as a list of 9 cells"], "steps": ["Write a function that returns the winner of a board, or None if nothing has won yet.", "Write minimax: for each empty cell, place the computer's mark, then recurse for the opponent.", "Score wins as +1, losses as -1 and draws as 0, and choose the move with the best score.", "Let the player type a cell number, then let the computer reply.", "Put the code on GitHub with instructions to play."], "finish": "Try to beat your computer and mention in the README that it cannot be beaten."}, "p-life": {"title": "Game of Life", "lang": "Python", "time": "1 weekend", "idea": "Conway's Game of Life, where each cell lives or dies based on its neighbours, creating patterns from simple rules.", "needs": ["Python 3", "A grid stored as a list of lists", "Optional: pygame or matplotlib for drawing"], "steps": ["Create a grid and set some cells alive at random.", "For each cell, count its eight neighbours.", "Apply the rules: a live cell with 2 or 3 neighbours survives, and a dead cell with exactly 3 becomes alive. Everything else dies.", "Build the next generation in a new grid, then replace the old one.", "Draw each generation in a loop, and publish the code with a glider pattern as an example."], "finish": "Add a glider pattern that moves across the grid."}, "p-kv": {"title": "Key-value store", "lang": "Python", "time": "1 weekend", "idea": "A small hash table, like a dictionary built from scratch, that stores key and value pairs and handles collisions.", "needs": ["Python 3"], "steps": ["Create a list of buckets, each one an empty list.", "Write a hash function that turns a key into a bucket number, using hash(key) % size.", "Write put(key, value): if the key exists in its bucket, update it, otherwise append it.", "Write get(key) and delete(key) in the same way.", "Test with many keys, and print how many keys share each bucket."], "finish": "Show how collisions are stored in the README."}, "p-search": {"title": "Mini search engine", "lang": "Python", "time": "1 weekend", "idea": "A program that indexes a few text documents and returns the documents that contain a search word.", "needs": ["Python 3", "A few text files or short strings to act as documents"], "steps": ["Store your documents in a dictionary: document name maps to its text.", "Build an inverted index: each word maps to the set of documents that contain it.", "Lowercase and split the text into words, and remove punctuation.", "For a search, look up each word and return the documents it appears in.", "Add a command-line prompt, then publish with a README."], "finish": "Rank results by how many search words each document contains."}, "p-cipher": {"title": "Cipher tool", "lang": "Python", "time": "1 weekend", "idea": "A tool that encodes and decodes text with a Caesar cipher, which shifts each letter by a fixed amount.", "needs": ["Python 3"], "steps": ["Write a function that shifts one letter by the key, using the alphabet positions.", "Use modular arithmetic so that Z wraps around to A.", "Keep non-letters unchanged.", "Write a decode function that shifts by the negative key.", "Test with a sentence, encode it, then decode it back."], "finish": "Add a brute-force mode that tries all 25 keys."}, "p-adv": {"title": "Text adventure", "lang": "Python", "time": "1 weekend", "idea": "A small text game where the player moves between rooms that are connected as a graph.", "needs": ["Python 3", "A dictionary describing the rooms and their exits"], "steps": ["Describe each room as a dictionary of exits: direction maps to the next room.", "Keep the current room in a variable.", "Loop: print the room, read a command like 'north', and move if the exit exists.", "Add items and a goal room to finish the game.", "Publish the code with instructions on how to play."], "finish": "Add a short story to each room to make the game more fun."}, "h-sched": {"title": "Lighting scheduler", "lang": "Python", "time": "1 weekend", "idea": "A script that runs actions at set times of the day, such as turning a light on at 07:00 and off at 23:00.", "needs": ["Python 3", "A schedule stored in a JSON file", "Optional: a smart bulb or hub with an API, which you can add later"], "steps": ["Store the schedule as a dictionary: time (such as '07:00') maps to the action ('on' or 'off').", "Every minute, get the current time as HH:MM using datetime.", "If the time matches a schedule entry, run that action once.", "Replace the print with a call to your smart device's API when you have one.", "Put the code on GitHub with the schedule file as an example."], "finish": "Make sure the script doesn't repeat an action twice in the same minute."}, "h-state": {"title": "Hallway state machine", "lang": "Python", "time": "1 weekend", "idea": "A light that changes between states such as idle and lit, with a timeout that turns it off when nobody has moved for a while.", "needs": ["Python 3", "A way to read motion, or a simulated list of motion events for testing"], "steps": ["List the states: idle and lit.", "Write the transitions: idle to lit on motion, lit to idle after 5 minutes of no motion.", "Keep the time of the last motion, and check the timeout on each loop.", "Simulate events first, so you can test without a sensor.", "Put the code and a state diagram in the README."], "finish": "Draw the state diagram with arrows, using a simple text picture."}, "h-dash": {"title": "Home dashboard", "lang": "Python (Flask)", "time": "1 weekend", "idea": "A small web server with a REST API that reports the state of each device, and a page that displays it.", "needs": ["Python 3", "The Flask library (pip install flask)"], "steps": ["Install Flask and create app.py.", "Make a dictionary of devices and their states.", "Add a route @app.get('/lights') that returns the devices as JSON.", "Run the app and open http://127.0.0.1:5000/lights in your browser.", "Add a route to change a state, then publish the code with the API routes in the README."], "finish": "Show the JSON response in the README, so visitors can see your API without installing anything."}};</script>
+<script>window.GUIDES = {"p-calc": {"title": "Expression calculator", "lang": "Python", "time": "1 weekend", "idea": "A program that reads a maths expression like 2 + 3 * 4 and prints the answer, following the usual order of operations.", "needs": ["Python 3 installed", "A text editor (VS Code is free)", "Basic knowledge of loops and lists"], "steps": ["Split the expression into tokens: numbers and operators.", "Convert the tokens into a list where multiplication and division come before addition and subtraction (the shunting-yard method uses a stack for operators and a queue for the output).", "Evaluate the list using a stack: push numbers, and when you meet an operator, pop two numbers and push the result.", "Test with several expressions, including brackets and negative numbers.", "Put the code and a README with examples on GitHub."], "finish": "Show three example expressions and their results in the README."}, "p-files": {"title": "File organizer", "lang": "Python", "time": "1 weekend", "idea": "A script that looks at a folder and moves each file into a subfolder based on its extension, such as Images for .jpg.", "needs": ["Python 3", "A test folder with a few files of different types"], "steps": ["Use the pathlib module to list the files in a folder.", "Make a dictionary that maps extensions to folder names, such as {'.jpg': 'Images', '.pdf': 'Documents'}.", "For each file, create the folder if it doesn't exist and move the file into it with shutil.move.", "Add a dry-run option that prints the moves without doing them.", "Put the code on GitHub with a short README showing a before and after."], "finish": "Use a copy of a real folder first, so nothing is lost while you test."}, "p-maze": {"title": "Maze solver", "lang": "Python", "time": "1 weekend", "idea": "A program that reads a maze as text (walls and open cells) and finds the shortest path from the start to the exit.", "needs": ["Python 3", "A way to draw a maze as text, such as a list of strings"], "steps": ["Store the maze as a list of strings: # for a wall, . for an open cell, S for the start and E for the exit.", "Use a queue (collections.deque) to run breadth-first search from S.", "Keep a dictionary of parents, so you can rebuild the path once you reach E.", "Print the maze with the path marked.", "Add a small visual with a library such as matplotlib, then publish the code."], "finish": "Add a second maze to show that your solver works on more than one example."}, "p-route": {"title": "Route planner", "lang": "Python", "time": "1 weekend", "idea": "A program that holds a map of towns and road times, and finds the fastest route between two towns using Dijkstra's algorithm.", "needs": ["Python 3", "The heapq module (built in)", "A small map written as a dictionary"], "steps": ["Describe the map as a dictionary: each town maps to its neighbours and the travel time to each.", "Start with the distance to the start town set to 0, and all others to infinity.", "Use heapq as a priority queue to always take the closest unfinished town next.", "Update the distance to each neighbour when a faster route is found, and store the parent.", "Print the route and its total time. Put it on GitHub."], "finish": "Use real town names and times to make the README more interesting."}, "p-sudoku": {"title": "Sudoku solver", "lang": "Python", "time": "1 weekend", "idea": "A program that fills in a Sudoku grid using backtracking: try a number, and undo it if it leads to a dead end.", "needs": ["Python 3", "A Sudoku puzzle written as a 9x9 list, with 0 for empty cells"], "steps": ["Write a function that checks whether a number fits in a given cell (row, column and 3x3 box).", "Find the next empty cell.", "Try each number from 1 to 9 in that cell. If it fits, place it and solve the rest recursively.", "If nothing works, reset the cell to 0 and return False. This is the backtrack.", "Print the solved grid, and put the code on GitHub."], "finish": "Show the puzzle before and after in the README."}, "p-huff": {"title": "Huffman compressor", "lang": "Python", "time": "1 weekend", "idea": "A program that compresses a text file by giving frequent letters short codes, using a Huffman tree.", "needs": ["Python 3", "A text file to compress", "The heapq module"], "steps": ["Count how often each character appears.", "Put each character in a heap, ordered by its count.", "Take the two smallest, join them under a new node, and push that node back with the sum of their counts.", "When one tree is left, walk it to give each character a binary code.", "Write the encoded bits and the tree to a file, then write the decoder. Test that decoding gives back the original text."], "finish": "Show the size of the file before and after compressing."}, "p-ttt": {"title": "Tic-tac-toe AI", "lang": "Python", "time": "1 weekend", "idea": "A tic-tac-toe game for a person against a computer that never loses, because it searches every possible move with minimax.", "needs": ["Python 3", "A board stored as a list of 9 cells"], "steps": ["Write a function that returns the winner of a board, or None if nothing has won yet.", "Write minimax: for each empty cell, place the computer's mark, then recurse for the opponent.", "Score wins as +1, losses as -1 and draws as 0, and choose the move with the best score.", "Let the player type a cell number, then let the computer reply.", "Put the code on GitHub with instructions to play."], "finish": "Try to beat your computer and mention in the README that it cannot be beaten."}, "p-life": {"title": "Game of Life", "lang": "Python", "time": "1 weekend", "idea": "Conway's Game of Life, where each cell lives or dies based on its neighbours, creating patterns from simple rules.", "needs": ["Python 3", "A grid stored as a list of lists", "Optional: pygame or matplotlib for drawing"], "steps": ["Create a grid and set some cells alive at random.", "For each cell, count its eight neighbours.", "Apply the rules: a live cell with 2 or 3 neighbours survives, and a dead cell with exactly 3 becomes alive. Everything else dies.", "Build the next generation in a new grid, then replace the old one.", "Draw each generation in a loop, and publish the code with a glider pattern as an example."], "finish": "Add a glider pattern that moves across the grid."}, "p-kv": {"title": "Key-value store", "lang": "Python", "time": "1 weekend", "idea": "A small hash table, like a dictionary built from scratch, that stores key and value pairs and handles collisions.", "needs": ["Python 3"], "steps": ["Create a list of buckets, each one an empty list.", "Write a hash function that turns a key into a bucket number, using hash(key) % size.", "Write put(key, value): if the key exists in its bucket, update it, otherwise append it.", "Write get(key) and delete(key) in the same way.", "Test with many keys, and print how many keys share each bucket."], "finish": "Show how collisions are stored in the README."}, "p-search": {"title": "Mini search engine", "lang": "Python", "time": "1 weekend", "idea": "A program that indexes a few text documents and returns the documents that contain a search word.", "needs": ["Python 3", "A few text files or short strings to act as documents"], "steps": ["Store your documents in a dictionary: document name maps to its text.", "Build an inverted index: each word maps to the set of documents that contain it.", "Lowercase and split the text into words, and remove punctuation.", "For a search, look up each word and return the documents it appears in.", "Add a command-line prompt, then publish with a README."], "finish": "Rank results by how many search words each document contains."}, "p-cipher": {"title": "Cipher tool", "lang": "Python", "time": "1 weekend", "idea": "A tool that encodes and decodes text with a Caesar cipher, which shifts each letter by a fixed amount.", "needs": ["Python 3"], "steps": ["Write a function that shifts one letter by the key, using the alphabet positions.", "Use modular arithmetic so that Z wraps around to A.", "Keep non-letters unchanged.", "Write a decode function that shifts by the negative key.", "Test with a sentence, encode it, then decode it back."], "finish": "Add a brute-force mode that tries all 25 keys."}, "p-adv": {"title": "Text adventure", "lang": "Python", "time": "1 weekend", "idea": "A small text game where the player moves between rooms that are connected as a graph.", "needs": ["Python 3", "A dictionary describing the rooms and their exits"], "steps": ["Describe each room as a dictionary of exits: direction maps to the next room.", "Keep the current room in a variable.", "Loop: print the room, read a command like 'north', and move if the exit exists.", "Add items and a goal room to finish the game.", "Publish the code with instructions on how to play."], "finish": "Add a short story to each room to make the game more fun."}, "h-sched": {"title": "Lighting scheduler", "lang": "Python", "time": "1 weekend", "idea": "A script that runs actions at set times of the day, such as turning a light on at 07:00 and off at 23:00.", "needs": ["Python 3", "A schedule stored in a JSON file", "Optional: a smart bulb or hub with an API, which you can add later"], "steps": ["Store the schedule as a dictionary: time (such as '07:00') maps to the action ('on' or 'off').", "Every minute, get the current time as HH:MM using datetime.", "If the time matches a schedule entry, run that action once.", "Replace the print with a call to your smart device's API when you have one.", "Put the code on GitHub with the schedule file as an example."], "finish": "Make sure the script doesn't repeat an action twice in the same minute."}, "h-state": {"title": "Hallway state machine", "lang": "Python", "time": "1 weekend", "idea": "A light that changes between states such as idle and lit, with a timeout that turns it off when nobody has moved for a while.", "needs": ["Python 3", "A way to read motion, or a simulated list of motion events for testing"], "steps": ["List the states: idle and lit.", "Write the transitions: idle to lit on motion, lit to idle after 5 minutes of no motion.", "Keep the time of the last motion, and check the timeout on each loop.", "Simulate events first, so you can test without a sensor.", "Put the code and a state diagram in the README."], "finish": "Draw the state diagram with arrows, using a simple text picture."}, "h-dash": {"title": "Home dashboard", "lang": "Python (Flask)", "time": "1 weekend", "idea": "A small web server with a REST API that reports the state of each device, and a page that displays it.", "needs": ["Python 3", "The Flask library (pip install flask)"], "steps": ["Install Flask and create app.py.", "Make a dictionary of devices and their states.", "Add a route @app.get('/lights') that returns the devices as JSON.", "Run the app and open http://127.0.0.1:5000/lights in your browser.", "Add a route to change a state, then publish the code with the API routes in the README."], "finish": "Show the JSON response in the README, so visitors can see your API without installing anything."}};</script>
 <script>
 
 (function () {
@@ -281,579 +194,6 @@ code,pre,kbd,samp,.mono,.term{font-family:'JetBrains Mono',ui-monospace,Menlo,Co
     if (e.target === guideOv || e.target.closest('.guide-x') || e.target.closest('[data-close-theory]')) closeGuide();
   });
 
-  // Home: play one YouTube result for the channel on demand
-  document.querySelectorAll('[data-yt]').forEach(function (box) {
-    var b = box.querySelector('.yt-play');
-    b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); f.setAttribute('allowfullscreen', '');
-      f.src = 'https://www.youtube.com/embed?listType=search&list=CS_LEARNING&autoplay=1';
-      box.innerHTML = ''; box.appendChild(f);
-    });
-  });
-
-  // Popup used by quizzes
-  var overlay = document.createElement('div');
-  overlay.className = 'popup-overlay';
-  overlay.innerHTML = '<div class="popup" role="dialog" aria-modal="true"><div class="popup-icon"></div><h3 class="popup-title"></h3><p class="popup-text"></p><button class="btn popup-close">Continue</button></div>';
-  document.body.appendChild(overlay);
-  var popupAfter = null;
-  function showPopup(ok, text, after) {
-    popupAfter = after || null;
-    overlay.querySelector('.popup-icon').textContent = ok ? '🎉' : '🤔';
-    var t = overlay.querySelector('.popup-title'); t.textContent = ok ? 'Correct!' : 'Not quite'; t.style.color = ok ? 'var(--teal)' : 'var(--coral)';
-    overlay.querySelector('.popup-text').textContent = text;
-    overlay.classList.add('show');
-    (ok ? sfx.done : sfx.swap)();
-  }
-  function hidePopup() { overlay.classList.remove('show'); var cb = popupAfter; popupAfter = null; if (cb) cb(); }
-  overlay.addEventListener('click', function (e) { if (e.target === overlay || e.target.closest('.popup-close')) hidePopup(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePopup(); });
-
-  // Quizzes: 3 questions each, previous/next, score as a percentage, reset
-  var QUIZZES = window.QUIZZES || {};
-  document.querySelectorAll('[data-quiz]').forEach(function (box) {
-    var set = QUIZZES[box.getAttribute('data-quiz')];
-    if (!set) return;
-    var i = 0, answers = set.map(function () { return null; });
-    function render() {
-      var q = set[i], ans = answers[i];
-      var html = '<h3>' + set.title + '</h3><div class="qprog">Question ' + (i + 1) + ' of ' + set.length + '</div>';
-      html += '<p class="q">' + q.q + '</p><div class="choices">';
-      q.c.forEach(function (c, k) {
-        var cls = 'choice';
-        if (ans !== null) { if (k === q.a) cls += ' right'; else if (k === ans && ans !== q.a) cls += ' wrong'; }
-        html += '<button class="' + cls + '" data-k="' + k + '"' + (ans !== null ? ' disabled' : '') + '>' + c + '</button>';
-      });
-      html += '</div><div class="qnav">';
-      html += '<button class="btn back" data-prev' + (i === 0 ? ' disabled' : '') + '><span class="arrow">←</span> Back</button>';
-      var answered = answers.filter(function (a) { return a !== null; }).length;
-      var correct = answers.filter(function (a, idx) { return a !== null && a === set[idx].a; }).length;
-      html += '<span class="score">Score: ' + (answered ? (Math.round(correct / answered * 1000) / 10).toFixed(1).replace('.', ',') : '0') + '%</span>';
-      html += '<button class="btn next" data-next' + (i === set.length - 1 ? ' disabled' : '') + '>Next <span class="arrow">→</span></button></div>';
-      html += '<div style="margin-top:12px"><button class="btn reset" data-reset>Reset quiz</button></div>';
-      if (answers.every(function (a) { return a !== null; })) {
-        var pct = (Math.round(correct / set.length * 1000) / 10).toFixed(1).replace('.', ',');
-        html += '<p class="note" style="margin-top:14px">Finished: ' + correct + ' out of ' + set.length + ' right, <b>' + pct + '%</b>.</p>';
-      }
-      box.innerHTML = html;
-      box.querySelectorAll('.choice').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var k = +b.getAttribute('data-k');
-          answers[i] = k;
-          var ok = k === q.a;
-          render();
-          showPopup(ok, q.e, function () { if (i < set.length - 1) { i++; render(); } });
-        });
-      });
-      var pv = box.querySelector('[data-prev]'); if (pv) pv.addEventListener('click', function () { if (i > 0) { i--; render(); } });
-      var nx = box.querySelector('[data-next]'); if (nx) nx.addEventListener('click', function () { if (i < set.length - 1) { i++; render(); } });
-      var rs = box.querySelector('[data-reset]'); if (rs) rs.addEventListener('click', function () { answers = set.map(function () { return null; }); i = 0; render(); });
-    }
-    render();
-  });
-
-  // Player: play / pause / step / reset for frame-based visualizers
-  function player(root, frames, draw, emptyText) {
-    var status = root.querySelector('.status'), timer = null, k = 0;
-    function stop() { if (timer) clearInterval(timer); timer = null; var b = root.querySelector('[data-play]'); if (b) b.textContent = '▶ Play'; }
-    function show(idx) { var f = frames[idx]; draw(f); if (status) status.textContent = f.text; if (f.sound) sfx[f.sound](); }
-    root.querySelector('[data-play]').addEventListener('click', function () {
-      if (timer) { stop(); return; }
-      if (k >= frames.length) k = 0;
-      this.textContent = '⏸ Pause';
-      timer = setInterval(function () { if (k >= frames.length) { stop(); return; } show(k); k++; if (k >= frames.length) stop(); }, 650);
-    });
-    root.querySelector('[data-step]').addEventListener('click', function () { stop(); if (k < frames.length) { show(k); k++; } else if (status) status.textContent = 'Finished. Press reset to go again.'; });
-    root.querySelector('[data-reset]').addEventListener('click', function () { stop(); k = 1; draw(frames[0] || { cells: [] }); if (status) status.textContent = emptyText; });
-    draw(frames[0]); k = 1; if (status) status.textContent = emptyText;
-  }
-
-  // Frames for the sorting visualizer
-  function sortFrames(kind, start) {
-    var a = start.slice(), out = [];
-    function snap(hi, text, sound, sorted) { out.push({ a: a.slice(), hi: hi || [], text: text, sound: sound, sorted: !!sorted }); }
-    snap([], 'Start: ' + a.join(', '));
-    if (kind === 'bubble') {
-      for (var i = 0; i < a.length; i++) for (var j = 0; j < a.length - i - 1; j++) {
-        snap([j, j + 1], 'Compare ' + a[j] + ' and ' + a[j + 1], 'tick');
-        if (a[j] > a[j + 1]) { var t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; snap([j, j + 1], 'Swap ' + a[j + 1] + ' and ' + a[j], 'swap'); }
-      }
-    } else if (kind === 'insertion') {
-      for (var x = 1; x < a.length; x++) {
-        var key = a[x], y = x - 1;
-        snap([x], 'Take ' + key + ' out to insert it', 'tick');
-        while (y >= 0 && a[y] > key) { a[y + 1] = a[y]; y--; snap([y + 1], 'Shift ' + a[y + 2] + ' right', 'swap'); }
-        a[y + 1] = key; snap([y + 1], 'Place ' + key + ' here', 'tick');
-      }
-    } else {
-      for (var p = 0; p < a.length; p++) {
-        var m = p;
-        for (var q = p + 1; q < a.length; q++) { snap([m, q], 'Is ' + a[q] + ' smaller than ' + a[m] + '?', 'tick'); if (a[q] < a[m]) m = q; }
-        if (m !== p) { var tt = a[p]; a[p] = a[m]; a[m] = tt; snap([p, m], 'Swap into place', 'swap'); }
-      }
-    }
-    snap([], 'Sorted: ' + a.join(', '), 'done', true);
-    return out;
-  }
-
-  // Sorting visualizer: bubble, insertion, selection. Random example on each load, plus "Another example".
-  var SORT_POOL = [[6, 3, 8, 1, 5, 2, 7], [4, 9, 2, 7, 1, 8, 3], [5, 1, 6, 2, 8, 3, 7]];
-  document.querySelectorAll('[data-sort]').forEach(function (root) {
-    var bars = root.querySelector('.bars'), sel = root.querySelector('select');
-    var pick = 0, start = SORT_POOL[pick];
-    var frames = [], kind = sel ? sel.value : 'bubble';
-    function build() { frames = sortFrames(kind, start); }
-    function draw(f) {
-      bars.innerHTML = '';
-      var max = Math.max.apply(null, start);
-      f.a.forEach(function (v, idx) {
-        var col = document.createElement('div'); col.className = 'col';
-        var l = document.createElement('div'); l.className = 'lbl'; l.textContent = v;
-        var b = document.createElement('div'); b.className = 'bar' + (f.hi.indexOf(idx) > -1 ? ' hi' : '') + (f.sorted ? ' ok' : '');
-        b.style.height = (v / max * 100) + '%';
-        if (!f.sorted && f.hi.indexOf(idx) < 0) b.style.background = 'hsl(' + (250 - v * 26) + ',90%,65%)';
-        col.appendChild(l); col.appendChild(b); bars.appendChild(col);
-      });
-    }
-    build();
-    var p = player(root, frames, draw, 'Press play or step through one change at a time.');
-    var nb = root.querySelector('[data-new]');
-    if (nb) nb.addEventListener('click', function () {
-      var next; do { next = Math.floor(Math.random() * SORT_POOL.length); } while (SORT_POOL.length > 1 && next === pick);
-      pick = next; start = SORT_POOL[pick]; build(); root.querySelector('[data-reset]').click();
-    });
-    if (sel) sel.addEventListener('change', function () { kind = sel.value; build(); root.querySelector('[data-reset]').click(); });
-  });
-
-  // Grid visualizer: breadth-first and depth-first search. Three mazes, one picked at random, plus "Another example".
-  var GRIDS = [
-    ['S.#....', '.##.##.', '...#...', '##...#.', '...#.#.', '.#.....', '...#..E'],
-    ['S..#...', '.#.#.#.', '.#...#.', '.####..', '.....#.', '#.###..', '....#.E'],
-    ['S..#...', '.#.#.#.', '.#...#.', '.###.#.', '.#...#.', '.#.#...', '...#..E']
-  ];
-  function gridFrames(grid, kind) {
-    var R = grid.length, C = grid[0].length, out = [], parent = {}, seen = {'0,0': true}, found = null;
-    var open = [[0, 0]];
-    function push(r, c, type, text, sound) { out.push({ r: r, c: c, type: type, text: text, sound: sound }); }
-    push(0, 0, 'front', 'Start at S', 'tick');
-    while (open.length) {
-      var cur = kind === 'bfs' ? open.shift() : open.pop();
-      push(cur[0], cur[1], 'front', 'Visiting (' + cur[0] + ',' + cur[1] + ')', 'tick');
-      if (grid[cur[0]][cur[1]] === 'E') { found = cur; break; }
-      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (d) {
-        var nr = cur[0] + d[0], nc = cur[1] + d[1], key = nr + ',' + nc;
-        if (nr < 0 || nc < 0 || nr >= R || nc >= C || grid[nr][nc] === '#' || seen[key]) return;
-        seen[key] = true; parent[key] = cur; open.push([nr, nc]);
-        push(nr, nc, 'seen', 'Found neighbour (' + nr + ',' + nc + ')', null);
-      });
-    }
-    if (found) { var p = found, path = []; while (p) { path.push(p); p = parent[p[0] + ',' + p[1]]; } path.reverse(); path.forEach(function (q) { push(q[0], q[1], 'path', 'Shortest path cell', 'done'); }); push(-1, -1, 'none', 'Path found: ' + (path.length - 1) + ' steps', 'done'); }
-    else push(-1, -1, 'none', 'No path found', null);
-    return { frames: out, R: R, C: C };
-  }
-  document.querySelectorAll('[data-bfs]').forEach(function (root) {
-    var host = root.querySelector('.grid-viz'), sel = root.querySelector('select');
-    var pick = 0, grid = GRIDS[pick], kind = 'bfs', data;
-    function build() {
-      data = gridFrames(grid, kind);
-      host.innerHTML = ''; host.style.gridTemplateColumns = 'repeat(' + data.C + ', 1fr)'; host.cells = [];
-      for (var r = 0; r < data.R; r++) for (var c = 0; c < data.C; c++) {
-        var d = document.createElement('div'); d.className = 'cell';
-        if (grid[r][c] === '#') d.classList.add('wall');
-        if (grid[r][c] === 'S') { d.classList.add('start'); d.textContent = 'S'; }
-        if (grid[r][c] === 'E') { d.classList.add('goal'); d.textContent = 'E'; }
-        host.appendChild(d); host.cells.push(d);
-      }
-    }
-    function draw(f) {
-      if (!host.cells) return;
-      host.cells.forEach(function (d) { d.classList.remove('front'); });
-      if (f.r < 0) return;
-      var el = host.cells[f.r * data.C + f.c];
-      if (f.type === 'front') el.classList.add('front');
-      if (f.type === 'seen' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('seen');
-      if (f.type === 'path' && !el.classList.contains('start') && !el.classList.contains('goal')) el.classList.add('path');
-    }
-    build();
-    player(root, data.frames, draw, 'Press play or step. BFS explores layer by layer; DFS goes deep first.');
-    var nb = root.querySelector('[data-new]');
-    if (nb) nb.addEventListener('click', function () {
-      var next; do { next = Math.floor(Math.random() * GRIDS.length); } while (GRIDS.length > 1 && next === pick);
-      pick = next; grid = GRIDS[pick]; build(); root.querySelector('[data-reset]').click();
-    });
-    if (sel) sel.addEventListener('change', function () { kind = sel.value; build(); root.querySelector('[data-reset]').click(); });
-  });
-
-  // Binary search visualizer: three examples, one picked at random, plus "Another example".
-  var BIN_POOL = [
-    {arr: [1, 3, 5, 7, 9, 11, 13, 15, 17], target: 13},
-    {arr: [2, 4, 6, 8, 10, 12, 14, 16, 18], target: 10},
-    {arr: [3, 6, 9, 12, 15, 18, 21, 24, 27], target: 21}
-  ];
-  document.querySelectorAll('[data-bin]').forEach(function (root) {
-    var host = root.querySelector('.row'), titleEl = root.querySelector('[data-title]');
-    var pick = 0, ex, frames = [];
-    function build() {
-      ex = BIN_POOL[pick]; frames = [];
-      var arr = ex.arr, target = ex.target, lo = 0, hi = arr.length - 1;
-      titleEl.textContent = 'Searching for ' + target + ' in [' + arr.join(', ') + ']';
-      frames.push({ lo: 0, hi: arr.length - 1, mid: -1, text: 'Searching for ' + target + ' in a sorted list', sound: null });
-      while (lo <= hi) {
-        var mid = Math.floor((lo + hi) / 2);
-        frames.push({ lo: lo, hi: hi, mid: mid, text: 'Middle is ' + arr[mid] + (arr[mid] === target ? ' — found it!' : arr[mid] < target ? ' — too small, search right' : ' — too big, search left'), sound: arr[mid] === target ? 'done' : 'tick' });
-        if (arr[mid] === target) break;
-        if (arr[mid] < target) lo = mid + 1; else hi = mid - 1;
-      }
-    }
-    function draw(f) {
-      host.innerHTML = '';
-      ex.arr.forEach(function (v, idx) {
-        var b = document.createElement('div'); b.className = 'box';
-        var inRange = idx >= f.lo && idx <= f.hi;
-        b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? 'hsl(' + (200 + idx * 8) + ',80%,65%)' : '#2a2350';
-        b.style.color = idx === f.mid ? '#2a1d00' : inRange ? '#1a1030' : '#7d78a8';
-        b.textContent = v; host.appendChild(b);
-      });
-    }
-    build();
-    var p = player(root, frames, draw, 'Press play or step. Each step cuts the search range in half.');
-    var nb = root.querySelector('[data-new]');
-    if (nb) nb.addEventListener('click', function () {
-      var next; do { next = Math.floor(Math.random() * BIN_POOL.length); } while (BIN_POOL.length > 1 && next === pick);
-      pick = next; build(); root.querySelector('[data-reset]').click();
-    });
-  });
-
-  // Stack and queue visualizers
-  document.querySelectorAll('[data-stack]').forEach(function (root) {
-    var host = root.querySelector('.row'), status = root.querySelector('.status'), items = [], nextVal = 1;
-    function draw() {
-      host.innerHTML = '';
-      items.forEach(function (v, idx) { var b = document.createElement('div'); b.className = 'box'; b.style.background = 'hsl(' + (v * 47 % 360) + ',90%,65%)'; b.textContent = v; host.appendChild(b); });
-      if (!items.length) host.innerHTML = '<span class="meta">Empty</span>';
-    }
-    var mode = root.getAttribute('data-stack');
-    var addLabel = mode === 'queue' ? 'Enqueue (join back)' : 'Push (add top)';
-    var remLabel = mode === 'queue' ? 'Dequeue (leave front)' : 'Pop (remove top)';
-    root.querySelector('[data-push]').textContent = addLabel;
-    root.querySelector('[data-pop]').textContent = remLabel;
-    root.querySelector('[data-push]').addEventListener('click', function () { if (mode === 'queue') items.push(nextVal++); else items.push(nextVal++); draw(); status.textContent = mode === 'queue' ? 'Joined at the back.' : 'Pushed to the top.'; sfx.pop(); });
-    root.querySelector('[data-pop]').addEventListener('click', function () {
-      if (!items.length) { status.textContent = 'Nothing to remove.'; return; }
-      var v = mode === 'queue' ? items.shift() : items.pop();
-      draw(); status.textContent = (mode === 'queue' ? 'Left from the front: ' : 'Popped from the top: ') + v; sfx.swap();
-    });
-    root.querySelector('[data-reset]').addEventListener('click', function () { items = []; nextVal = 1; draw(); status.textContent = mode === 'queue' ? 'Cleared. First in, first out.' : 'Cleared. Last in, first out.'; });
-    draw(); status.textContent = mode === 'queue' ? 'First in, first out.' : 'Last in, first out.';
-  });
-})();
-
-</script>
-<script>
-
-(function () {
-  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#2a2350', C_EDGE = '#6a63b0', C_HOT = '#ff5fb2', C_TREE = '#ff5fb2';
-  var PAL = ['#2ee6c5', '#4dabff', '#ff5fb2', '#ffd23f', '#9d7bff'];
-  var uid = 0, RAD = 20;
-
-  function ekey(u, v, directed) { return directed ? u + '>' + v : [u, v].sort().join('-'); }
-
-  // Draw a graph (300 x 260 units). Arrows stop at the node edge so they stay visible.
-  function gviz(host, G) {
-    var svgNS = 'http://www.w3.org/2000/svg';
-    host.innerHTML = '';
-    var box = document.createElement('div'); box.className = 'gbox';
-    var svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 300 260'); svg.setAttribute('preserveAspectRatio', 'xMidYMid meet'); svg.setAttribute('class', 'gsvg');
-    box.appendChild(svg);
-    var edgeEls = {}, arrowEls = {}, nodeEls = {};
-    function pos(id) { var n = G.nodes.filter(function (q) { return q.id === id; })[0]; return { x: n.x, y: n.y }; }
-    var AL = 10, AW = 5; // arrowhead length and half-width, in drawing units
-    G.edges.forEach(function (e) {
-      var a = pos(e.u), b = pos(e.v), dx = b.x - a.x, dy = b.y - a.y, L = Math.sqrt(dx * dx + dy * dy) || 1;
-      var ux = dx / L, uy = dy / L;
-      var tipX = b.x - ux * RAD, tipY = b.y - uy * RAD;
-      var baseX = tipX - ux * AL, baseY = tipY - uy * AL;
-      var line = document.createElementNS(svgNS, 'line');
-      line.setAttribute('x1', a.x + ux * RAD); line.setAttribute('y1', a.y + uy * RAD);
-      line.setAttribute('x2', G.directed ? baseX : tipX); line.setAttribute('y2', G.directed ? baseY : tipY);
-      line.setAttribute('stroke', C_EDGE); line.setAttribute('stroke-width', '3');
-      svg.appendChild(line);
-      var k = ekey(e.u, e.v, G.directed);
-      edgeEls[k] = line; if (!G.directed) edgeEls[ekey(e.v, e.u, false)] = line;
-      if (G.directed) {
-        var px = -uy * AW, py = ux * AW;
-        var head = document.createElementNS(svgNS, 'polygon');
-        head.setAttribute('points', tipX + ',' + tipY + ' ' + (baseX + px) + ',' + (baseY + py) + ' ' + (baseX - px) + ',' + (baseY - py));
-        head.setAttribute('fill', C_EDGE);
-        svg.appendChild(head); arrowEls[k] = head;
-      }
-      e._mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, w: e.w };
-    });
-    // weight labels on top, with a dark outline so the numbers stay readable
-    G.edges.forEach(function (e) {
-      if (e.w === undefined) return;
-      var t = document.createElementNS(svgNS, 'text');
-      t.setAttribute('x', e._mid.x); t.setAttribute('y', e._mid.y - 7); t.setAttribute('text-anchor', 'middle');
-      t.setAttribute('font-size', '15'); t.setAttribute('font-weight', '900'); t.setAttribute('fill', '#ffffff');
-      t.setAttribute('stroke', '#0f0b1f'); t.setAttribute('stroke-width', '4'); t.setAttribute('paint-order', 'stroke');
-      t.textContent = e.w; svg.appendChild(t);
-    });
-    G.nodes.forEach(function (n) {
-      var d = document.createElement('div'); d.className = 'gnode'; d.style.left = (n.x / 300 * 100) + '%'; d.style.top = (n.y / 260 * 100) + '%';
-      d.textContent = n.id; box.appendChild(d); nodeEls[n.id] = d;
-    });
-    host.appendChild(box);
-    return function draw(f) {
-      Object.keys(nodeEls).forEach(function (id) {
-        var s = (f.n && f.n[id]) || {};
-        nodeEls[id].style.background = s.c || C_OFF;
-        nodeEls[id].style.color = s.c ? '#1a1030' : '#ffffff';
-        nodeEls[id].style.borderColor = s.c ? '#ffffff' : '#3b3370';
-        nodeEls[id].textContent = s.t !== undefined ? s.t : id;
-      });
-      Object.keys(edgeEls).forEach(function (k) { edgeEls[k].setAttribute('stroke', C_EDGE); });
-      Object.keys(arrowEls).forEach(function (k) { arrowEls[k].setAttribute('fill', C_EDGE); });
-      Object.keys(f.e || {}).forEach(function (k) {
-        if (edgeEls[k]) edgeEls[k].setAttribute('stroke', f.e[k]);
-        if (arrowEls[k]) arrowEls[k].setAttribute('fill', f.e[k]);
-      });
-      if (f.table !== undefined) { var tb = host.parentNode.querySelector('.gtable'); if (tb) tb.innerHTML = f.table; }
-    };
-  }
-
-  // Arcs: in a directed graph only u>v counts. In an undirected graph both ways count.
-  function arcs(G) {
-    if (G.directed) return G.edges.map(function (e) { return { u: e.u, v: e.v, w: e.w }; });
-    var out = [];
-    G.edges.forEach(function (e) { out.push({ u: e.u, v: e.v, w: e.w }); out.push({ u: e.v, v: e.u, w: e.w }); });
-    return out;
-  }
-
-  function bellman(G) {
-    var d = {}, out = [], ARCS = arcs(G), V = G.nodes.length;
-    G.nodes.forEach(function (n) { d[n.id] = Infinity; }); d[G.start] = 0;
-    function lab(id) { return id + ':' + (d[id] === Infinity ? '∞' : d[id]); }
-    function snap(text, e, sound, cols) {
-      var n = {}; G.nodes.forEach(function (x) { n[x.id] = { t: lab(x.id), c: (cols && cols[x.id]) || null }; });
-      out.push({ n: n, e: e || {}, text: text, sound: sound });
-    }
-    snap('Start at ' + G.start + ': its distance is 0, every other node is ∞', {}, 'done', (function () { var c = {}; c[G.start] = C_DONE; return c; })());
-    for (var i = 1; i < V; i++) {
-      ARCS.forEach(function (e) {
-        var k = ekey(e.u, e.v, true), cols = {}; cols[e.u] = C_CUR; cols[e.v] = C_HOT;
-        var ed = {}; ed[k] = C_CUR;
-        snap('Round ' + i + ': check ' + e.u + ' to ' + e.v + ' (weight ' + e.w + ')', ed, 'tick', cols);
-        if (d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]) {
-          d[e.v] = d[e.u] + e.w;
-          var c2 = {}; c2[e.v] = C_DONE; c2[e.u] = C_DONE;
-          var ed2 = {}; ed2[k] = C_DONE;
-          snap(e.v + ' improves to ' + d[e.v], ed2, 'done', c2);
-        }
-      });
-    }
-    var neg = ARCS.some(function (e) { return d[e.u] !== Infinity && d[e.u] + e.w < d[e.v]; });
-    snap(neg ? 'Still improving after V − 1 rounds: there is a negative cycle.' : 'Done. These are the shortest distances from ' + G.start + '.', {}, neg ? 'swap' : 'done', {});
-    return out;
-  }
-
-  function floyd(G) {
-    var ids = G.nodes.map(function (n) { return n.id; }), INF = 1e9, dist = {}, out = [], ARCS = arcs(G);
-    ids.forEach(function (i) { dist[i] = {}; ids.forEach(function (j) { dist[i][j] = i === j ? 0 : INF; }); });
-    ARCS.forEach(function (e) { dist[e.u][e.v] = e.w; });
-    function table() {
-      var h = '<table><tr><th></th>' + ids.map(function (j) { return '<th>' + j + '</th>'; }).join('') + '</tr>';
-      ids.forEach(function (i) { h += '<tr><th>' + i + '</th>' + ids.map(function (j) { var v = dist[i][j]; return '<td>' + (v >= INF ? '∞' : v) + '</td>'; }).join('') + '</tr>'; });
-      return h + '</table>';
-    }
-    function snap(text, hot, sound) {
-      var n = {}; ids.forEach(function (x) { n[x] = { c: x === hot ? C_CUR : null }; });
-      out.push({ n: n, e: {}, text: text, sound: sound, table: table() });
-    }
-    snap('Start with the direct costs. ∞ means there is no direct edge.', null, 'done');
-    ids.forEach(function (k) {
-      snap('Try ' + k + ' as a stepping stone between every pair', k, 'tick');
-      ids.forEach(function (i) { ids.forEach(function (j) {
-        if (dist[i][k] < INF && dist[k][j] < INF && dist[i][k] + dist[k][j] < dist[i][j]) {
-          dist[i][j] = dist[i][k] + dist[k][j];
-          snap('Better route ' + i + ' to ' + j + ' through ' + k + ': cost ' + dist[i][j], k, 'done');
-        }
-      }); });
-    });
-    snap('Done: the table holds the shortest cost between every pair.', null, 'done');
-    return out;
-  }
-
-  function kruskal(G) {
-    var parent = {}, out = [], total = 0, tree = {}, visited = {};
-    G.nodes.forEach(function (n) { parent[n.id] = n.id; });
-    function find(x) { return parent[x] === x ? x : (parent[x] = find(parent[x])); }
-    var edges = G.edges.slice().sort(function (a, b) { return a.w - b.w; });
-    function nodes(hot) { var n = {}; G.nodes.forEach(function (x) { n[x.id] = { c: visited[x.id] ? C_DONE : (x.id === hot ? C_CUR : null) }; }); return n; }
-    function snap(text, e, sound, hot) { out.push({ n: nodes(hot), e: e || {}, text: text, sound: sound }); }
-    snap('Sort the edges from cheapest to most expensive', {}, 'tick');
-    edges.forEach(function (e) {
-      var k = ekey(e.u, e.v, false), ed = {}; ed[k] = C_CUR;
-      snap('Check ' + e.u + '-' + e.v + ' (cost ' + e.w + ')', ed, 'tick', e.u);
-      if (find(e.u) !== find(e.v)) {
-        parent[find(e.u)] = find(e.v); total += e.w; tree[k] = C_TREE; visited[e.u] = true; visited[e.v] = true;
-        var o = {}; o[k] = C_TREE; snap('Different groups, so keep it. Total: ' + total, o, 'done', e.v);
-      } else {
-        var r = {}; r[k] = C_BAD; snap('Same group already, so it would make a cycle. Skip it.', r, 'swap', e.u);
-      }
-    });
-    snap('Done. Minimum spanning tree cost: ' + total, JSON.parse(JSON.stringify(tree)), 'done', null);
-    return out;
-  }
-
-  function prim(G) {
-    var inTree = {}, out = [], total = 0, tree = {};
-    inTree[G.start] = true;
-    function nodes(extra) { var n = {}; G.nodes.forEach(function (x) { n[x.id] = { c: inTree[x.id] ? C_DONE : null }; }); if (extra) extra.forEach(function (id) { n[id] = { c: C_CUR }; }); return n; }
-    out.push({ n: nodes(), e: {}, text: 'Start the tree at ' + G.start, sound: 'done' });
-    while (Object.keys(inTree).length < G.nodes.length) {
-      var best = null;
-      G.edges.forEach(function (e) { var a = inTree[e.u], b = inTree[e.v]; if (a !== b && (best === null || e.w < best.w)) best = e; });
-      if (!best) break;
-      var newNode = inTree[best.u] ? best.v : best.u, k = ekey(best.u, best.v, false);
-      var cand = {}; cand[k] = C_CUR;
-      out.push({ n: nodes([best.u, best.v]), e: cand, text: 'Cheapest edge out of the tree: ' + best.u + '-' + best.v + ' (' + best.w + ')', sound: 'tick' });
-      inTree[newNode] = true; total += best.w; tree[k] = C_TREE;
-      out.push({ n: nodes(), e: JSON.parse(JSON.stringify(tree)), text: 'Add ' + newNode + '. Total so far: ' + total, sound: 'done' });
-    }
-    out.push({ n: nodes(), e: JSON.parse(JSON.stringify(tree)), text: 'Done. Minimum spanning tree cost: ' + total, sound: 'done' });
-    return out;
-  }
-
-  function topo(G) {
-    var indeg = {}, adj = {}, out = [], order = [], ARCS = arcs(G);
-    G.nodes.forEach(function (n) { indeg[n.id] = 0; adj[n.id] = []; });
-    ARCS.forEach(function (e) { indeg[e.v]++; adj[e.u].push(e.v); });
-    var queue = G.nodes.filter(function (n) { return indeg[n.id] === 0; }).map(function (n) { return n.id; });
-    function snap(text, hot, sound) {
-      var n = {}; G.nodes.forEach(function (x) { var c = null; if (order.indexOf(x.id) > -1) c = C_DONE; if (x.id === hot) c = C_CUR; n[x.id] = { c: c, t: x.id + ' (' + indeg[x.id] + ')' }; });
-      out.push({ n: n, e: {}, text: text, sound: sound });
-    }
-    snap('Each node shows how many arrows point into it, in brackets.', null, 'done');
-    while (queue.length) {
-      var cur = queue.shift(); order.push(cur);
-      snap('Take ' + cur + ' (no prerequisites left). Add it to the order.', cur, 'tick');
-      adj[cur].forEach(function (v) { indeg[v]--; if (indeg[v] === 0) { queue.push(v); snap(v + ' has no prerequisites left, so it joins the queue.', null, 'swap'); } });
-    }
-    snap(order.length < G.nodes.length ? 'Some nodes are left over: there is a cycle, so no order exists.' : 'Order: ' + order.join(' → '), null, 'done');
-    return out;
-  }
-
-  function kosaraju(G) {
-    var ARCS = arcs(G), adj = {}, radj = {}, out = [], visited = {}, finish = [], comp = {}, count = 0;
-    G.nodes.forEach(function (n) { adj[n.id] = []; radj[n.id] = []; });
-    ARCS.forEach(function (e) { adj[e.u].push(e.v); radj[e.v].push(e.u); });
-    function dfs1(u) { visited[u] = true; adj[u].forEach(function (v) { if (!visited[v]) dfs1(v); }); finish.push(u); var n = {}; n[u] = { c: C_DONE }; out.push({ n: n, e: {}, text: 'Finished ' + u + ' (first pass)', sound: 'tick' }); }
-    G.nodes.forEach(function (n) { if (!visited[n.id]) dfs1(n.id); });
-    out.push({ n: {}, e: {}, text: 'Now reverse every arrow and go in reverse finish order', sound: 'done' });
-    visited = {};
-    function dfs2(u, c) { visited[u] = true; comp[u] = c; radj[u].forEach(function (v) { if (!visited[v]) dfs2(v, c); }); }
-    finish.slice().reverse().forEach(function (u) {
-      if (visited[u]) return;
-      count++; dfs2(u, count - 1);
-      var n = {}; Object.keys(comp).forEach(function (x) { n[x] = { c: PAL[comp[x] % PAL.length] }; });
-      out.push({ n: n, e: {}, text: 'Group ' + count + ': ' + Object.keys(comp).filter(function (x) { return comp[x] === count - 1; }).join(', '), sound: 'done' });
-    });
-    return out;
-  }
-
-  function pagerank(G) {
-    var N = G.nodes.length, d = 0.85, rank = {}, out = [], outdeg = {}, ARCS = arcs(G);
-    G.nodes.forEach(function (n) { rank[n.id] = 1 / N; outdeg[n.id] = 0; });
-    ARCS.forEach(function (e) { outdeg[e.u]++; });
-    function snap(text, sound) {
-      var mx = Math.max.apply(null, G.nodes.map(function (n) { return rank[n.id]; })), n = {};
-      G.nodes.forEach(function (x) { n[x.id] = { t: x.id + ' ' + rank[x.id].toFixed(2), c: rank[x.id] === mx ? C_CUR : null }; });
-      out.push({ n: n, e: {}, text: text, sound: sound });
-    }
-    snap('Every page starts with the same rank', 'done');
-    for (var r = 1; r <= 4; r++) {
-      var next = {};
-      G.nodes.forEach(function (x) { next[x.id] = (1 - d) / N; });
-      ARCS.forEach(function (e) { next[e.v] += d * rank[e.u] / outdeg[e.u]; });
-      rank = next;
-      snap('Round ' + r + ': each page shares its rank with the pages it links to', 'tick');
-    }
-    snap('The highest rank (yellow) is the most important page here.', 'done');
-    return out;
-  }
-
-  // Examples ---------------------------------------------------------------
-  var P = { A: [40, 50], B: [150, 40], C: [260, 60], D: [80, 200], E: [220, 200] };
-  var POS4 = { A: [60, 50], B: [240, 50], C: [60, 200], D: [240, 200] };
-  function nodesFor(ids, pos) { return ids.map(function (id) { return { id: id, x: pos[id][0], y: pos[id][1] }; }); }
-  var EX = {
-    bellman: [
-      { directed: true, start: 'A', nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:4},{u:'A',v:'D',w:5},{u:'B',v:'C',w:3},{u:'D',v:'B',w:-2},{u:'D',v:'E',w:3},{u:'E',v:'C',w:1}] },
-      { directed: true, start: 'A', nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:6},{u:'A',v:'C',w:2},{u:'C',v:'B',w:-1},{u:'B',v:'D',w:2},{u:'C',v:'D',w:6},{u:'D',v:'E',w:1}] }
-    ],
-    floyd: [
-      { directed: true, nodes: nodesFor(['A','B','C','D'], POS4), edges: [{u:'A',v:'B',w:3},{u:'B',v:'C',w:1},{u:'C',v:'D',w:2},{u:'A',v:'C',w:7},{u:'D',v:'A',w:4}] },
-      { directed: true, nodes: nodesFor(['A','B','C','D'], POS4), edges: [{u:'A',v:'B',w:2},{u:'B',v:'D',w:5},{u:'D',v:'C',w:1},{u:'C',v:'A',w:3},{u:'A',v:'D',w:9}] }
-    ],
-    kruskal: [
-      { directed: false, nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:1},{u:'B',v:'C',w:2},{u:'A',v:'C',w:3},{u:'C',v:'D',w:4},{u:'D',v:'E',w:2},{u:'B',v:'D',w:5},{u:'C',v:'E',w:6}] },
-      { directed: false, nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:4},{u:'A',v:'D',w:2},{u:'B',v:'C',w:3},{u:'B',v:'D',w:1},{u:'C',v:'E',w:5},{u:'D',v:'E',w:6},{u:'C',v:'D',w:7}] }
-    ],
-    prim: [
-      { directed: false, start: 'A', nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:1},{u:'B',v:'C',w:2},{u:'A',v:'C',w:3},{u:'C',v:'D',w:4},{u:'D',v:'E',w:2},{u:'B',v:'D',w:5},{u:'C',v:'E',w:6}] },
-      { directed: false, start: 'A', nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B',w:4},{u:'A',v:'D',w:2},{u:'B',v:'C',w:3},{u:'B',v:'D',w:1},{u:'C',v:'E',w:5},{u:'D',v:'E',w:6},{u:'C',v:'D',w:7}] }
-    ],
-    topo: [
-      { directed: true, nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B'},{u:'A',v:'C'},{u:'B',v:'D'},{u:'C',v:'E'},{u:'D',v:'E'}] },
-      { directed: true, nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'D'},{u:'B',v:'D'},{u:'D',v:'E'},{u:'C',v:'E'}] }
-    ],
-    kosaraju: [
-      { directed: true, nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B'},{u:'B',v:'C'},{u:'C',v:'A'},{u:'C',v:'D'},{u:'D',v:'E'},{u:'E',v:'D'}] },
-      { directed: true, nodes: nodesFor(['A','B','C','D','E'], P), edges: [{u:'A',v:'B'},{u:'B',v:'A'},{u:'B',v:'C'},{u:'C',v:'D'},{u:'D',v:'C'},{u:'D',v:'E'}] }
-    ],
-    pagerank: [
-      { directed: true, nodes: nodesFor(['A','B','C','D'], POS4), edges: [{u:'A',v:'B'},{u:'A',v:'C'},{u:'B',v:'C'},{u:'C',v:'A'},{u:'D',v:'C'}] },
-      { directed: true, nodes: nodesFor(['A','B','C','D'], POS4), edges: [{u:'A',v:'B'},{u:'B',v:'C'},{u:'C',v:'D'},{u:'D',v:'A'},{u:'A',v:'C'}] }
-    ]
-  };
-  var GEN = { bellman: bellman, floyd: floyd, kruskal: kruskal, prim: prim, topo: topo, kosaraju: kosaraju, pagerank: pagerank };
-  var CAN_TOGGLE = { bellman: true, floyd: true, topo: true, kosaraju: true, pagerank: true };
-
-  document.querySelectorAll('[data-graph]').forEach(function (root) {
-    var kind = root.getAttribute('data-graph'), pool = EX[kind];
-    var host = root.querySelector('.gwrap'), status = root.querySelector('.status');
-    var togg = root.querySelector('[data-toggle]');
-    var pick = 0, frames = [], draw = null, timer = null, k = 0;
-    var directed = null; // null = as in the example
-    function label() { if (togg) togg.textContent = (directedNow() ? 'Directed graph' : 'Undirected graph') + ' (switch)'; }
-    function directedNow() { return directed === null ? pool[pick].directed : directed; }
-    function build() {
-      var G = JSON.parse(JSON.stringify(pool[pick]));
-      G.directed = directedNow();
-      if (!G.directed && kind === 'topo') G.directed = false;
-      G.start = G.start || G.nodes[0].id;
-      frames = GEN[kind](G);
-      draw = gviz(host, G);
-      if (!host.parentNode.querySelector('.gtable')) { var tb = document.createElement('div'); tb.className = 'gtable'; host.parentNode.insertBefore(tb, host.nextSibling); }
-      k = 0; draw({ n: {}, e: {} }); status.textContent = 'Press play or step through one change at a time.'; label();
-    }
-    function show(i) { var f = frames[i]; draw(f); status.textContent = f.text; if (f.sound && window.__sfx) window.__sfx[f.sound](); }
-    build();
-    root.querySelector('[data-play]').addEventListener('click', function () {
-      if (timer) { clearInterval(timer); timer = null; this.textContent = '▶ Play'; return; }
-      if (k >= frames.length) k = 0;
-      this.textContent = '⏸ Pause';
-      var btn = this;
-      timer = setInterval(function () { show(k); k++; if (k >= frames.length) { clearInterval(timer); timer = null; btn.textContent = '▶ Play'; } }, 650);
-    });
-    root.querySelector('[data-step]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; root.querySelector('[data-play]').textContent = '▶ Play'; } if (k < frames.length) { show(k); k++; } else status.textContent = 'Finished. Press reset to go again.'; });
-    root.querySelector('[data-reset]').addEventListener('click', function () { if (timer) { clearInterval(timer); timer = null; root.querySelector('[data-play]').textContent = '▶ Play'; } build(); });
-    var nb = root.querySelector('[data-new]');
-    if (nb) nb.addEventListener('click', function () { var next; do { next = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && next === pick); pick = next; build(); });
-    if (togg) togg.addEventListener('click', function () { directed = !directedNow(); build(); });
-  });
 })();
 
 </script>
