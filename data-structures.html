@@ -114,9 +114,12 @@ select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:a
 .vctl .arrow{font-size:18px}
 select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;padding:8px 30px 8px 12px}
 .btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
-.guide-overlay{border:0;outline:none;padding:0;background:var(--card);color:var(--text);width:min(640px,calc(100% - 28px));max-width:640px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:24px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.guide-overlay{border:0;outline:none;padding:0;background:var(--card);color:var(--text);width:min(640px,calc(100% - 28px));max-width:640px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;border-radius:24px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .guide-overlay::backdrop{background:rgba(8,5,20,.78)}
-.guide-box{background:var(--card);border:0;border-radius:24px;padding:24px 22px;position:relative;max-width:680px}
+.guide-overlay[open]{display:flex;flex-direction:column}
+.guide-box{background:var(--card);border:0;border-radius:24px;padding:0;position:relative;max-width:680px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.guide-body{flex:1 1 auto;min-height:0;overflow:auto;padding:24px 22px 8px;-webkit-overflow-scrolling:touch}
+.guide-foot{flex:0 0 auto;padding:12px 22px 22px;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 24px 24px}
 .guide-overlay:focus,.guide-overlay:focus-visible{outline:none}
 .guide-x:focus,.guide-x:focus-visible,.guide-x:active{outline:none;box-shadow:0 4px 0 #8e1d1b}
 .guide-x{-webkit-tap-highlight-color:transparent}
@@ -155,7 +158,7 @@ code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monos
   .card h3{font-size:17px}.card p{font-size:14px}
   .viz{padding:12px}
   .vctl{gap:6px}.vctl .btn,.vctl .btn.step,.vctl .btn.reset{font-size:13px;padding:7px 10px}
-  .guide-box{padding:20px 16px}.guide-box h2{font-size:21px}
+  .guide-overlay{max-height:calc(100dvh - 120px)}.guide-body{padding:20px 16px 8px}.guide-foot{padding:12px 16px 18px}.guide-box h2{font-size:21px}
   .quiz{padding:14px}.quiz p.q{font-size:15px}
   .choice{font-size:14px;padding:10px 12px}
   .btn.back,.btn.next,.btn.reset,.btn.step{font-size:15px;padding:10px 14px}
@@ -261,7 +264,7 @@ window.QUIZZES=QZ;
   // Pop-ups use the browser's own dialog, so they open on the screen in view on phones and computers.
   var guideOv = document.createElement('dialog');
   guideOv.className = 'guide-overlay';
-  guideOv.innerHTML = '<div class="guide-box"><button class="guide-x" type="button" aria-label="Close">✕</button><div class="guide-body"></div></div>';
+  guideOv.innerHTML = '<div class="guide-box"><button class="guide-x" type="button" aria-label="Close">✕</button><div class="guide-body"></div><div class="guide-foot"><button class="btn" type="button" data-close-theory>Close</button></div></div>';
   document.body.appendChild(guideOv);
   function showGuide() { guideOv.scrollTop = 0; if (guideOv.showModal) guideOv.showModal(); else guideOv.setAttribute('open', ''); }
   function closeGuide() { if (guideOv.close) guideOv.close(); else guideOv.removeAttribute('open'); }
@@ -271,15 +274,14 @@ window.QUIZZES=QZ;
     h += '<h3>What you need</h3><ul>' + g.needs.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     h += '<h3>How to build it</h3><ol>' + g.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
     h += '<h3>Finish it</h3><p>' + g.finish + '</p>';
-    h += '<button class="btn" type="button" data-close-theory style="margin-top:14px">Close</button>';
-    guideOv.querySelector('.guide-body').innerHTML = h;
+        guideOv.querySelector('.guide-body').innerHTML = h;
     showGuide();
   }
   document.querySelectorAll('[data-proj]').forEach(function (el) { el.addEventListener('click', function () { openGuide(el.getAttribute('data-proj')); }); });
   document.querySelectorAll('[data-theory]').forEach(function (el) {
     el.addEventListener('click', function () {
       var t = (window.THEORY || {})[el.getAttribute('data-theory')]; if (!t) return;
-      guideOv.querySelector('.guide-body').innerHTML = '<h2>' + t.title + '</h2>' + t.html + '<button class="btn" type="button" data-close-theory style="margin-top:14px">Close</button>';
+      guideOv.querySelector('.guide-body').innerHTML = '<h2>' + t.title + '</h2>' + t.html + '';
       showGuide();
     });
   });
