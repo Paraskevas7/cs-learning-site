@@ -176,7 +176,7 @@ code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monos
   guideOv.className = 'guide-overlay';
   guideOv.innerHTML = '<div class="guide-box"><button class="guide-x" type="button" aria-label="Close">✕</button><div class="guide-body"></div><div class="guide-foot"><button class="btn" type="button" data-close-theory>Close</button></div></div>';
   document.body.appendChild(guideOv);
-  function showGuide() { guideOv.scrollTop = 0; if (guideOv.showModal) guideOv.showModal(); else guideOv.setAttribute('open', ''); }
+  function showGuide() { if (guideOv.showModal) guideOv.showModal(); else guideOv.setAttribute('open', ''); guideOv.scrollTop = 0; var gb = guideOv.querySelector('.guide-body'); if (gb) gb.scrollTop = 0; }
   function closeGuide() { if (guideOv.close) guideOv.close(); else guideOv.removeAttribute('open'); }
   function openGuide(id) {
     var g = (window.GUIDES || {})[id]; if (!g) return;
