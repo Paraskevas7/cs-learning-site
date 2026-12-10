@@ -251,7 +251,7 @@ body.page-algorithms .guide-box .sub{color:var(--muted);font-size:16px;margin:0 
 body.page-algorithms .guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
 body.page-algorithms .guide-box ol,body.page-algorithms .guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
 body.page-algorithms .guide-box li{margin-bottom:6px}
-body.page-algorithms .guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
+body.page-algorithms .guide-x{position:relative;align-self:flex-end;flex:0 0 auto;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
 @keyframes edgeFlow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}
 @media (prefers-reduced-motion:reduce){
 body.page-algorithms .channel,body.page-algorithms .previews img{animation:none}}
@@ -445,7 +445,7 @@ body.page-data-structures .guide-box .sub{color:var(--muted);font-size:16px;marg
 body.page-data-structures .guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
 body.page-data-structures .guide-box ol,body.page-data-structures .guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
 body.page-data-structures .guide-box li{margin-bottom:6px}
-body.page-data-structures .guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
+body.page-data-structures .guide-x{position:relative;align-self:flex-end;flex:0 0 auto;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
 @keyframes edgeFlow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}
 @media (prefers-reduced-motion:reduce){
 body.page-data-structures .channel,body.page-data-structures .previews img{animation:none}}
@@ -601,7 +601,7 @@ body.page-projects .guide-box .sub{color:var(--muted);font-size:16px;margin:0 0 
 body.page-projects .guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
 body.page-projects .guide-box ol,body.page-projects .guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
 body.page-projects .guide-box li{margin-bottom:6px}
-body.page-projects .guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
+body.page-projects .guide-x{position:relative;align-self:flex-end;flex:0 0 auto;margin:10px 10px 0 0;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
 @keyframes edgeFlow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}
 @media (prefers-reduced-motion:reduce){
 body.page-projects .channel,body.page-projects .previews img{animation:none}}
