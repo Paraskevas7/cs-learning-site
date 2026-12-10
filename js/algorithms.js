@@ -309,14 +309,14 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
     function boxShade(h) {
       var sat = 0.8;
       function lin(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
-      var Ldark = 0.2126 * lin(26 / 255) + 0.7152 * lin(16 / 255) + 0.0722 * lin(48 / 255);
+      var Ldark = 0.2126 * lin(12 / 255) + 0.7152 * lin(17 / 255) + 0.0722 * lin(24 / 255);
       for (var l = 0.65; l > 0.2; l -= 0.01) {
         var c = (1 - Math.abs(2 * l - 1)) * sat, hp = (h % 360) / 60, x = c * (1 - Math.abs(hp % 2 - 1)), r = 0, g = 0, b = 0;
         if (hp < 1) { r = c; g = x; } else if (hp < 2) { r = x; g = c; } else if (hp < 3) { g = c; b = x; } else if (hp < 4) { g = x; b = c; } else if (hp < 5) { r = x; b = c; } else { r = c; b = x; }
         var m = l - c / 2;
         var L = 0.2126 * lin(r + m) + 0.7152 * lin(g + m) + 0.0722 * lin(b + m);
         var dark = (L + 0.05) / (Ldark + 0.05), white = 1.05 / (L + 0.05);
-        if (Math.max(dark, white) >= 4.5) return { bg: 'hsl(' + (h % 360) + ',80%,' + Math.round(l * 100) + '%)', fg: dark >= white ? '#1a1030' : '#ffffff' };
+        if (Math.max(dark, white) >= 4.5) return { bg: 'hsl(' + (h % 360) + ',80%,' + Math.round(l * 100) + '%)', fg: dark >= white ? '#0c1118' : '#ffffff' };
       }
       return { bg: 'hsl(' + (h % 360) + ',80%,20%)', fg: '#ffffff' };
     }
@@ -326,8 +326,8 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
         var b = document.createElement('div'); b.className = 'box';
         var inRange = idx >= f.lo && idx <= f.hi;
         var shade = inRange && idx !== f.mid ? boxShade(200 + idx * 8) : null;
-        b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? shade.bg : '#2a2350';
-        b.style.color = idx === f.mid ? '#2a1d00' : inRange ? shade.fg : '#7d78a8';
+        b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? shade.bg : '#1e222b';
+        b.style.color = idx === f.mid ? '#0c1118' : inRange ? shade.fg : '#9aa2b3';
         b.textContent = v; host.appendChild(b);
       });
     }
@@ -341,7 +341,7 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
 
 
 (function () {
-  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#2a2350', C_EDGE = '#6a63b0', C_HOT = '#ff5fb2', C_TREE = '#ff5fb2';
+  var C_CUR = '#ffd23f', C_DONE = '#2ee6c5', C_BAD = '#ff6b6b', C_OFF = '#1e222b', C_EDGE = '#6a63b0', C_HOT = '#ff5fb2', C_TREE = '#ff5fb2';
   var PAL = ['#2ee6c5', '#4dabff', '#ff5fb2', '#ffd23f', '#9d7bff'];
   var uid = 0, RAD = 21;  // node radius in drawing units: a node is 13% of the box width, and the box is 300 units wide
 
@@ -397,7 +397,7 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
       Object.keys(nodeEls).forEach(function (id) {
         var s = (f.n && f.n[id]) || {};
         nodeEls[id].style.background = s.c || C_OFF;
-        nodeEls[id].style.color = s.c ? '#1a1030' : '#ffffff';
+        nodeEls[id].style.color = s.c ? '#0c1118' : '#ffffff';
         nodeEls[id].style.borderColor = s.c ? '#ffffff' : '#3b3370';
         nodeEls[id].textContent = s.t !== undefined ? s.t : id;
       });
