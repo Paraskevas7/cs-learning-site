@@ -45,8 +45,7 @@ h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow
 .card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 0 #0c0a1c;cursor:pointer}
 .card:hover{transform:translateY(-6px);border-color:var(--c,var(--yellow))}
 @media (hover:none){.card:hover{transform:none}.choice:hover{border-color:var(--line)}}
-.card .ico{font-size:34px;margin-bottom:6px}
-.card h3{margin:0 0 6px;font-size:19px}
+.card .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
 .pill{align-self:flex-start;display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
 details.how{background:#14112e;border:2px solid #2d2860;border-radius:14px;padding:10px 12px;margin:8px 0}
@@ -83,7 +82,6 @@ select.pick{background:#241f47;color:var(--text);border:2px solid var(--line);bo
 .popup-overlay{position:fixed;inset:0;background:rgba(8,5,20,.72);display:none;align-items:center;justify-content:center;padding:20px;z-index:100}
 .popup-overlay.show{display:flex}
 .popup{background:var(--card);border:3px solid var(--yellow);border-radius:26px;padding:28px 24px;max-width:380px;width:100%;text-align:center;box-shadow:0 0 40px rgba(255,210,63,.35)}
-.popup-icon{font-size:56px;margin-bottom:6px}
 .popup-title{font-size:28px;margin:0 0 8px}
 .popup-text{font-size:17px;color:#e4dfff;margin:0 0 18px}
 footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
@@ -201,7 +199,7 @@ code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monos
 <div class="viz" data-stack="stack"><div class="vctl"><button class="btn" data-push>Push</button><button class="btn alt" data-pop>Pop</button><button class="btn reset" data-reset>Clear</button></div><div class="row"></div><div class="status"></div></div>
 <h2><span class="dot" style="--c:var(--blue)"></span>Queue, live</h2>
 <div class="viz" data-stack="queue"><div class="vctl"><button class="btn" data-push>Enqueue</button><button class="btn alt" data-pop>Dequeue</button><button class="btn reset" data-reset>Clear</button></div><div class="row"></div><div class="status"></div></div>
-<h2><span class="dot" style="--c:var(--teal)"></span>All data structures</h2><div class="grid"><button class="card pcard" type="button" data-theory="stack" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🥞</div><span class="pill">LAST IN, FIRST OUT</span><h3 style="margin-top:8px">Stack</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="queue" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🎟️</div><span class="pill">FIRST IN, FIRST OUT</span><h3 style="margin-top:8px">Queue</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="ll" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🔗</div><span class="pill">NODES</span><h3 style="margin-top:8px">Linked list</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="hash" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🪣</div><span class="pill">HASHING</span><h3 style="margin-top:8px">Hash table</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="heap" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">👑</div><span class="pill">TREES</span><h3 style="margin-top:8px">Heap and priority queue</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="bst" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🌲</div><span class="pill">TREES</span><h3 style="margin-top:8px">Binary search tree</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="trie" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🔡</div><span class="pill">TREES</span><h3 style="margin-top:8px">Trie</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="uf" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">👥</div><span class="pill">GROUPS</span><h3 style="margin-top:8px">Union-find</h3><span class="more">How it works →</span></button></div>
+<h2><span class="dot" style="--c:var(--teal)"></span>All data structures</h2><div class="grid"><button class="card pcard" type="button" data-theory="stack" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">LAST IN, FIRST OUT</span><h3 style="margin-top:8px">Stack</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="queue" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">FIRST IN, FIRST OUT</span><h3 style="margin-top:8px">Queue</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="ll" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">NODES</span><h3 style="margin-top:8px">Linked list</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="hash" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">HASHING</span><h3 style="margin-top:8px">Hash table</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="heap" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">TREES</span><h3 style="margin-top:8px">Heap and priority queue</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="bst" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">TREES</span><h3 style="margin-top:8px">Binary search tree</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="trie" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">TREES</span><h3 style="margin-top:8px">Trie</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="uf" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">GROUPS</span><h3 style="margin-top:8px">Union-find</h3><span class="more">How it works →</span></button></div>
 <div class="quiz" data-quiz="ds"></div>
 </main>
 <footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students. <a href="privacy.html">Privacy notice</a><br>This site is in beta. Pages and visuals will still change as we fix and add to them.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
@@ -275,7 +273,7 @@ window.QUIZZES=QZ;
   var header = document.querySelector('header.site');
   var mb = document.createElement('button');
   mb.className = 'mute'; mb.setAttribute('aria-label', 'Sound on or off');
-  function paintMute() { mb.textContent = muted ? '🔇 Sound off' : '🔊 Sound on'; }
+  function paintMute() { mb.textContent = muted ? 'Sound off' : 'Sound on'; }
   mb.addEventListener('click', function () { muted = !muted; try { localStorage.setItem(MKEY, muted ? '1' : '0'); } catch (e) {} paintMute(); if (!muted) sfx.pop(); });
   paintMute();
   if (header) header.appendChild(mb);
@@ -312,12 +310,11 @@ window.QUIZZES=QZ;
   // Popup used by quizzes
   var overlay = document.createElement('div');
   overlay.className = 'popup-overlay';
-  overlay.innerHTML = '<div class="popup" role="dialog" aria-modal="true"><div class="popup-icon"></div><h3 class="popup-title"></h3><p class="popup-text"></p><button class="btn popup-close">Continue</button></div>';
+  overlay.innerHTML = '<div class="popup" role="dialog" aria-modal="true"><h3 class="popup-title"></h3><p class="popup-text"></p><button class="btn popup-close">Continue</button></div>';
   document.body.appendChild(overlay);
   var popupAfter = null;
   function showPopup(ok, text, after) {
     popupAfter = after || null;
-    overlay.querySelector('.popup-icon').textContent = ok ? '🎉' : '🤔';
     var t = overlay.querySelector('.popup-title'); t.textContent = ok ? 'Correct!' : 'Not quite'; t.style.color = ok ? 'var(--teal)' : 'var(--coral)';
     overlay.querySelector('.popup-text').textContent = text;
     overlay.classList.add('show');
