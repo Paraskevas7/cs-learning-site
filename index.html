@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-home">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Computer Science | CS Learning</title>
-<link rel="stylesheet" href="fonts/fonts.css">
 <meta name="description" content="Free computer science lessons with animated visuals you can step through, quizzes, and small projects to build.">
 <link rel="canonical" href="https://paraskevas7.github.io/cs-learning-site/">
 <meta property="og:site_name" content="CS Learning">
@@ -14,200 +13,19 @@
 <meta property="og:url" content="https://paraskevas7.github.io/cs-learning-site/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='24' fill='%231d2a4a'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='17' fill='%23f4f1ff'/%3E%3Cpolygon points='32,30 27,35 37,35' fill='%23ffd23f'/%3E%3C/svg%3E">
-<style>
-/* No double-tap zoom on controls (pinch zoom still works). */
-button,a,summary,input,select,textarea,label,[role=button]{touch-action:manipulation}
-
-:root{--bg:#0f0b1f;--bg2:#241046;--card:#1a1636;--line:#3b3370;--text:#f4f1ff;--muted:#b8b2e0;--yellow:#ffd23f;--coral:#ff6b6b;--teal:#2ee6c5;--violet:#9d7bff;--pink:#ff5fb2;--blue:#4dabff}
-*{box-sizing:border-box}
-html,body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:transparent;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
-html{background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%) no-repeat fixed #0b0718;min-height:100%}
-a{color:var(--teal)}
-header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(15,11,31,.9)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;font-size:20px}
-.brand svg{width:40px;height:40px}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;align-items:center}
-nav a{color:var(--muted);text-decoration:none;margin-left:0;white-space:nowrap;font-weight:600;font-size:15px;padding:6px 10px;border-radius:99px}
-nav a:hover{color:var(--text);background:#2a2350}
-nav a.active{background:var(--yellow);color:#2a1d00}
-.mute{background:#2a2350;color:var(--text);border:2px solid var(--line);border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
-main{max-width:1040px;margin:0 auto;padding:30px 20px 60px}
-.hero{text-align:center;padding:50px 20px;border-radius:28px;background:linear-gradient(120deg,var(--pink),var(--violet),var(--blue),var(--teal));background-size:300% 300%;animation:shift 10s ease infinite;color:#fff;box-shadow:0 20px 60px rgba(157,123,255,.35)}
-@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.hero h1{font-size:clamp(30px,6vw,52px);margin:10px 0;line-height:1.1}
-.hero p{font-size:18px;max-width:640px;margin:0 auto 20px}
-.btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:8px}
-.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:800;box-shadow:0 6px 0 #b8900e}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8900e}
-.btn.alt{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
-.btn.sm{padding:8px 14px;font-size:14px}
-h1.page{font-size:clamp(28px,5vw,40px);margin:10px 0 6px}
-.lead{color:var(--muted);font-size:18px;margin:0 0 20px}
-h2{font-size:26px;margin:44px 0 16px;display:flex;align-items:center;gap:10px}
-h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow));box-shadow:0 0 14px var(--c,var(--yellow));flex:0 0 14px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 0 #0c0a1c;cursor:pointer}
-.card:hover{transform:translateY(-6px);border-color:var(--c,var(--yellow))}
-.card .card h3{margin:0 0 6px;font-size:19px}
-.card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
-.pill{align-self:flex-start;display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
-details.how{background:#14112e;border:2px solid #2d2860;border-radius:14px;padding:10px 12px;margin:8px 0}
-details.how summary{cursor:pointer;font-weight:800;color:var(--teal);list-style:none}
-details.how summary::-webkit-details-marker{display:none}
-details.how summary::before{content:'▸ ';color:var(--yellow)}
-details[open].how summary::before{content:'▾ '}
-details.how p{margin:8px 0 0;font-size:15px;color:#dcd7ff}
-.viz{background:#120d28;border:2px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}
-select.pick{background:#241f47;color:var(--text);border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700}
-.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
-.bar{width:100%;border-radius:10px 10px 4px 4px;transition:height .3s ease,background .2s}
-.bar.hi{background:var(--yellow)!important}
-.bar.ok{background:var(--teal)!important}
-.quiz{background:var(--card);border:2px dashed var(--pink);border-radius:22px;padding:20px;margin:18px 0}
-.quiz h3{margin:0 0 4px;color:var(--pink)}
-.quiz p.q{font-size:17px;font-weight:700;margin:8px 0 12px}
-.score{font-size:22px;font-weight:900;color:var(--yellow)}
-footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
-.btn.alt.sm{font-size:15px}
-select.pick{width:auto;max-width:220px;padding:8px 8px;font-size:16px;appearance:auto}
-details.how ol{font-size:17px;line-height:1.6;color:#e4dfff;padding-left:22px;margin:8px 0}
-details.how ol li{margin-bottom:6px}
-details.how p.ex{font-size:17px;color:var(--yellow);margin:10px 0 0}
-details.how{padding:14px 16px}
-details.how summary{font-size:18px}
-select.pick{appearance:none;-webkit-appearance:none;field-sizing:content;width:auto;padding:8px 26px 8px 12px;background:#241f47 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ffd23f' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 9px center;border:2px solid var(--line);border-radius:12px;color:var(--text);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-.footer-beta{max-width:680px;margin:0 auto}
-.footer-beta a{color:var(--yellow);font-weight:800}
-.grid{align-items:start}
-select.pick{field-sizing:fixed!important;width:210px!important;max-width:210px;padding:8px 30px 8px 12px}
-.previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
-@media (max-width:640px){
-  /* Phones: one row you swipe sideways, so each GIF is large enough to read. */
-  .previews{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 8px;margin-left:-16px;margin-right:-16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .previews::-webkit-scrollbar{display:none}
-  .previews > a{flex:0 0 min(72%,280px);scroll-snap-align:center;min-width:0}
-  .previews img{min-height:0;height:auto;aspect-ratio:270/480;border-width:3px}
-}
-.previews img{width:100%;min-height:220px;background:linear-gradient(#120d28,#120d28) padding-box,linear-gradient(90deg,#2ee6c5,#4dabff,#ff5fb2,#9d7bff,#2ee6c5) border-box;background-size:100% 100%,200% 100%;border:4px solid transparent;border-radius:14px;display:block;object-fit:contain;box-shadow:0 0 30px rgba(77,171,255,.35);animation:edgeFlow 6s linear infinite}
-@keyframes edgeFlow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}
-@media (prefers-reduced-motion:reduce){.channel,.previews img{animation:none}}
-.channel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#2a1d5e,#14306b) padding-box,linear-gradient(90deg,#2ee6c5,#4dabff,#ff5fb2,#9d7bff,#2ee6c5) border-box;background-size:100% 100%,200% 100%;border:4px solid transparent;border-radius:22px;padding:20px;box-shadow:0 0 30px rgba(46,230,197,.3),0 0 60px rgba(255,95,178,.2);animation:edgeFlow 6s linear infinite}
-.channel h3{margin:0 0 4px;font-size:22px}
-.channel p{margin:0;color:#e4dfff}
-code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
-@media (max-width:900px){main{padding:22px 16px 48px}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}}
-.btns .btn{font-size:17px;font-weight:900;padding:14px 24px;border-radius:15px}
-.channel .btn{font-size:15px;font-weight:900;padding:10px 18px;border-radius:12px}
-.preview-cap{display:block;text-align:center;font-weight:800;font-size:14px;margin-top:6px;color:var(--text)}
-@media (max-width:640px){
-  header.site{position:static;padding:10px 14px}
-  .brand{font-size:17px}.brand svg{width:32px;height:32px}
-  nav a{font-size:13px;padding:5px 9px}
-  h1.page{font-size:24px}.lead{font-size:16px}
-  h2{font-size:21px;margin:30px 0 12px}
-  .hero{padding:28px 16px}.hero h1{font-size:26px}.hero p{font-size:16px}
-  .grid{grid-template-columns:1fr;gap:12px}
-  .card{padding:16px;box-shadow:0 6px 0 #0c0a1c}
-  .card h3{font-size:17px}.card p{font-size:14px}
-  .viz{padding:12px}
-  .quiz{padding:14px}.quiz p.q{font-size:15px}
-}
-@media (min-width:641px) and (max-width:900px){h1.page{font-size:30px}.hero h1{font-size:34px}}
-
-</style>
+<link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CS Learning","url":"https://paraskevas7.github.io/cs-learning-site/","description":"Free computer science lessons with animated visuals you can step through, quizzes, and small projects to build.","inLanguage":"en"}</script>
 </head>
-<body oncontextmenu="return true">
+<body class="page-home" oncontextmenu="return true">
 <header class="site"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a><nav><a href="index.html" class="active">Home</a><a href="algorithms.html">Algorithms</a><a href="data-structures.html">Data Structures</a><a href="projects.html">Projects</a></nav></header>
 <main>
 <section class="hero"><div style="width:90px;height:90px;margin:0 auto"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg></div><h1>Learn computer science, one picture at a time</h1><p>Animated algorithms you can step through, quizzes to check yourself, and small projects to build.</p><div class="btns"><a class="btn" href="algorithms.html">Start learning</a></div></section><h2><span class="dot" style="--c:var(--coral)"></span>Our YouTube channel</h2><div class="channel"><div><h3>CS_LEARNING</h3><p>@CS_LEARNINGFORALL · short computer science videos</p></div><a class="btn" href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">Open the channel ▶</a></div><div class="previews"><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="images/preview-bubble-sort.gif" alt="Animated preview of bubble sort swapping neighbouring bars until the list is in order" width="270" height="480" loading="lazy" decoding="async"><span class="preview-cap">Bubble sort</span></a><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="images/preview-stack.gif" alt="Animated preview of stack operations: items are pushed onto the top and popped off in reverse order" width="270" height="480" loading="lazy" decoding="async"><span class="preview-cap">Stack</span></a><a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener"><img src="images/preview-pagerank.gif" alt="Animated preview of PageRank scoring the pages of a small link graph" width="270" height="480" loading="lazy" decoding="async"><span class="preview-cap">PageRank</span></a></div><p class="lead" style="text-align:center;margin-top:10px">Press any preview to open the channel on YouTube.</p><h2><span class="dot" style="--c:var(--teal)"></span>Your learning path</h2><ol style="padding-left:20px;line-height:1.9;font-size:17px"><li><b>Start with the basics</b>: Big-O on the Algorithms page, then stacks, queues, linked lists, hash tables and trees on the Data Structures page.</li><li><b>Sorting and searching</b>: bubble, insertion, selection, merge, quick, heap and radix sort, then binary search and the prime sieve.</li><li><b>Graphs</b>: breadth-first and depth-first search, then shortest paths (Dijkstra, Bellman-Ford, Floyd-Warshall, A*), spanning trees (Kruskal, Prim), and topological sort, Kosaraju and PageRank.</li><li><b>Dynamic programming and greedy</b>: Fibonacci, knapsack, coin change, edit distance, longest common subsequence, Kadane, activity selection and Huffman coding.</li><li><b>Quizzes</b>: answer the three questions in each section on the Algorithms and Data Structures pages, and check your score.</li><li><b>Build a project</b>: pick a weekend project, follow its how-to, and put it on GitHub.</li></ol><h2><span class="dot" style="--c:var(--pink)"></span>Explore</h2><div class="grid"><a href="algorithms.html" class="card" style="--c:var(--yellow);text-decoration:none;color:inherit"><span class="pill">ALGORITHMS</span><h3 style="margin-top:8px">Sorting, graphs and more</h3><p>How each one works, live visuals, and quizzes.</p></a><a href="data-structures.html" class="card" style="--c:var(--teal);text-decoration:none;color:inherit"><span class="pill">DATA STRUCTURES</span><h3 style="margin-top:8px">Stacks, queues and trees</h3><p>Push, pop and watch how each one behaves.</p></a><a href="projects.html" class="card" style="--c:var(--blue);text-decoration:none;color:inherit"><span class="pill">PROJECTS</span><h3 style="margin-top:8px">Weekend projects</h3><p>Small builds you can finish in a weekend and show on GitHub.</p></a>
 </main>
 <footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students. <a href="privacy.html">Privacy notice</a><br>This site is in beta. Pages and visuals will still change as we fix and add to them.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
 
-<script>
-
-(function () {
-  // Block copy, cut, drag and text selection (a deterrent, not real protection).
-  ['copy','cut','dragstart'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
-  document.addEventListener('selectstart', function (e) { e.preventDefault(); });
-
-  // Sound: short tones made with the Web Audio API, no files needed.
-  var MKEY = 'cslearn-mute';
-  var muted = false; try { muted = localStorage.getItem(MKEY) === '1'; } catch (e) {}
-  var ctx = null;
-  function tone(freq, dur, type) {
-    if (muted) return;
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type || 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur + 0.02);
-    } catch (e) {}
-  }
-  window.__sfx = null;
-  var sfx = { tick: function () { tone(520, 0.08, 'triangle'); }, swap: function () { tone(330, 0.12, 'square'); }, done: function () { tone(660, 0.1); setTimeout(function () { tone(880, 0.15); }, 110); }, pop: function () { tone(440, 0.09, 'triangle'); } };
-
-  window.__sfx = sfx;
-  // Mute button in the header
-  var header = document.querySelector('header.site');
-  var mb = document.createElement('button');
-  mb.className = 'mute'; mb.setAttribute('aria-label', 'Sound on or off');
-  function paintMute() { mb.textContent = muted ? 'Sound off' : 'Sound on'; }
-  mb.addEventListener('click', function () { muted = !muted; try { localStorage.setItem(MKEY, muted ? '1' : '0'); } catch (e) {} paintMute(); if (!muted) sfx.pop(); });
-  paintMute();
-  if (header) header.appendChild(mb);
-
-
-})();
-
-</script>
-<style>
-.as-anchor{position:fixed;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--teal);background:rgba(46,230,197,.18);pointer-events:none;z-index:200;display:none}
-.as-anchor::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--teal)}
-body.as-on,body.as-on *{cursor:ns-resize!important}
-</style>
 <div class="as-anchor" id="asAnchor" aria-hidden="true"></div>
-<script>
-// Middle-button autoscroll: press the scroll wheel once to start, move the mouse up or down to scroll,
-// then press the wheel again (or press Escape) to stop. Works the same in every browser.
-(function () {
-  var anchorY = null, anchorX = 0, dy = 0, raf = 0, last = 0;
-  var dot = document.getElementById('asAnchor');
-  function step(t) {
-    if (anchorY === null) return;
-    var dt = last ? Math.min(50, t - last) : 16; last = t;
-    if (dy) window.scrollBy(0, dy * 0.05 * (dt / 16));
-    raf = requestAnimationFrame(step);
-  }
-  function stop() {
-    anchorY = null; dy = 0; last = 0;
-    cancelAnimationFrame(raf); raf = 0;
-    dot.style.display = 'none'; document.body.classList.remove('as-on');
-  }
-  function start(x, y) {
-    anchorX = x; anchorY = y; dy = 0; last = 0;
-    dot.style.left = x + 'px'; dot.style.top = y + 'px'; dot.style.display = 'block';
-    document.body.classList.add('as-on');
-    raf = requestAnimationFrame(step);
-  }
-  document.addEventListener('mousedown', function (e) {
-    if (anchorY !== null) { if (e.button === 1 || e.button === 0) { e.preventDefault(); stop(); } return; }
-    if (e.button !== 1 || (e.target.closest && e.target.closest('a[href],input,select,textarea'))) return;
-    e.preventDefault(); start(e.clientX, e.clientY);
-  });
-  document.addEventListener('mouseup', function (e) { if (e.button === 1 && anchorY !== null) e.preventDefault(); });
-  document.addEventListener('auxclick', function (e) { if (e.button === 1 && anchorY !== null) e.preventDefault(); });
-  document.addEventListener('mousemove', function (e) {
-    if (anchorY === null) return;
-    var d = e.clientY - anchorY, dead = 14;
-    dy = Math.abs(d) < dead ? 0 : d - Math.sign(d) * dead;
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
-  window.addEventListener('blur', stop);
-})();
-</script>
+
+<script src="js/common.js" defer></script>
+<script src="js/home.js" defer></script>
 </body>
 </html>

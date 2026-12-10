@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="page-projects">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects | CS Learning</title>
-<link rel="stylesheet" href="fonts/fonts.css">
 <meta name="description" content="Fifteen small computer science projects in Python and home automation, each with a step-by-step guide.">
 <link rel="canonical" href="https://paraskevas7.github.io/cs-learning-site/projects.html">
 <meta property="og:site_name" content="CS Learning">
@@ -14,245 +13,18 @@
 <meta property="og:url" content="https://paraskevas7.github.io/cs-learning-site/projects.html">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='24' fill='%231d2a4a'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='17' fill='%23f4f1ff'/%3E%3Cpolygon points='32,30 27,35 37,35' fill='%23ffd23f'/%3E%3C/svg%3E">
-<style>
-/* No double-tap zoom on controls (pinch zoom still works). */
-button,a,summary,input,select,textarea,label,[role=button]{touch-action:manipulation}
-
-:root{--bg:#0f0b1f;--bg2:#241046;--card:#1a1636;--line:#3b3370;--text:#f4f1ff;--muted:#b8b2e0;--yellow:#ffd23f;--coral:#ff6b6b;--teal:#2ee6c5;--violet:#9d7bff;--pink:#ff5fb2;--blue:#4dabff}
-*{box-sizing:border-box}
-html,body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:transparent;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;min-height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:default}
-html{background:radial-gradient(circle at 20% 0%,#3a1d6e 0%,var(--bg) 45%,#0b0718 100%) no-repeat fixed #0b0718;min-height:100%}
-a{color:var(--teal)}
-header.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-bottom:1px solid var(--line);background:rgba(15,11,31,.9)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:900;font-size:20px}
-.brand svg{width:40px;height:40px}
-nav{display:flex;gap:6px;overflow-x:auto;max-width:100%;align-items:center}
-nav a{color:var(--muted);text-decoration:none;margin-left:0;white-space:nowrap;font-weight:600;font-size:15px;padding:6px 10px;border-radius:99px}
-nav a:hover{color:var(--text);background:#2a2350}
-nav a.active{background:var(--yellow);color:#2a1d00}
-.mute{background:#2a2350;color:var(--text);border:2px solid var(--line);border-radius:99px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
-main{max-width:1040px;margin:0 auto;padding:30px 20px 60px}
-@keyframes shift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.btn{display:inline-block;background:var(--yellow);color:#2a1d00;font-weight:800;padding:12px 20px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:800;box-shadow:0 6px 0 #b8900e}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b8900e}
-.btn.sm{padding:8px 14px;font-size:14px}
-h1.page{font-size:clamp(28px,5vw,40px);margin:10px 0 6px}
-.lead{color:var(--muted);font-size:18px;margin:0 0 20px}
-h2{font-size:26px;margin:44px 0 16px;display:flex;align-items:center;gap:10px}
-h2 .dot{width:14px;height:14px;border-radius:50%;background:var(--c,var(--yellow));box-shadow:0 0 14px var(--c,var(--yellow));flex:0 0 14px}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 0 #0c0a1c;cursor:pointer}
-.card:hover{transform:translateY(-6px);border-color:var(--c,var(--yellow))}
-.card .card h3{margin:0 0 6px;font-size:19px}
-.card p{margin:0 0 10px;color:#e4dfff;font-size:15px}
-.pill{align-self:flex-start;display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;padding:4px 10px;border-radius:99px;background:var(--c,var(--yellow));color:#1a1030}
-details.how{background:#14112e;border:2px solid #2d2860;border-radius:14px;padding:10px 12px;margin:8px 0}
-details.how summary{cursor:pointer;font-weight:800;color:var(--teal);list-style:none}
-details.how summary::-webkit-details-marker{display:none}
-details.how summary::before{content:'▸ ';color:var(--yellow)}
-details[open].how summary::before{content:'▾ '}
-details.how p{margin:8px 0 0;font-size:15px;color:#dcd7ff}
-.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
-.cell{aspect-ratio:1;border-radius:10px;background:#2a2350;display:grid;place-items:center;font-weight:900;font-size:15px;transition:background .25s,transform .25s}
-.cell.wall{background:#07050f;border:2px solid #1d1740}
-.cell.path{background:var(--yellow);color:#2a1d00}
-.cell.start{background:var(--teal);color:#042b24}
-.cell.goal{background:var(--coral)}
-.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;min-height:110px}
-.box{width:84px;height:66px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#1a1030}
-.quiz{background:var(--card);border:2px dashed var(--pink);border-radius:22px;padding:20px;margin:18px 0}
-.quiz h3{margin:0 0 4px;color:var(--pink)}
-.quiz p.q{font-size:17px;font-weight:700;margin:8px 0 12px}
-.score{font-size:22px;font-weight:900;color:var(--yellow)}
-footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20px 40px;border-top:1px solid var(--line)}
-.btn.back,.btn.next,.btn.reset,.btn.step{font-size:17px;padding:12px 18px;border-radius:14px;font-weight:800;border:0;cursor:pointer;font-family:inherit}
-.btn.back{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
-.btn.next{background:var(--yellow);color:#2a1d00;box-shadow:0 6px 0 #b8900e}
-.btn.reset{background:var(--coral);color:#2a0a0a;box-shadow:0 6px 0 #b84545}
-.btn.step{background:var(--violet);color:#fff;box-shadow:0 6px 0 #6a4fd1}
-.btn.back:disabled,.btn.next:disabled{opacity:.4;cursor:default}
-details.how p.idea{font-size:18px;line-height:1.6;color:#fff;margin:10px 0}
-details.how ol{font-size:17px;line-height:1.6;color:#e4dfff;padding-left:22px;margin:8px 0}
-details.how ol li{margin-bottom:6px}
-details.how p.ex{font-size:17px;color:var(--yellow);margin:10px 0 0}
-details.how{padding:14px 16px}
-details.how summary{font-size:18px}
-.arrow{font-size:24px;line-height:1;display:inline-block;vertical-align:-3px;margin:0 2px}
-.btn.step .arrow{font-size:26px}
-.guide h2{font-size:22px}
-.guide ol{font-size:17px;line-height:1.7;padding-left:22px}
-.guide li{margin-bottom:6px}
-.guide ul{font-size:17px;line-height:1.7}
-.footer-beta{max-width:680px;margin:0 auto}
-.footer-beta a{color:var(--yellow);font-weight:800}
-.grid{align-items:start}
-.btn.back .arrow,.btn.next .arrow{font-size:34px;line-height:0.8}
-.guide-overlay{border:0;outline:none;padding:0;background:var(--card);color:var(--text);width:min(640px,calc(100% - 28px));max-width:640px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:hidden;border-radius:24px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.guide-overlay::backdrop{background:rgba(8,5,20,.78)}
-.guide-overlay[open]{display:flex;flex-direction:column}
-.guide-box{background:var(--card);border:0;border-radius:24px;padding:0;position:relative;max-width:680px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-.guide-body{flex:1 1 auto;min-height:0;overflow:auto;padding:24px 22px 8px;-webkit-overflow-scrolling:touch}
-.guide-foot{flex:0 0 auto;padding:12px 22px 22px;border-top:1px solid var(--line);background:var(--card);border-radius:0 0 24px 24px}
-.guide-overlay:focus,.guide-overlay:focus-visible{outline:none}
-.guide-x:focus,.guide-x:focus-visible,.guide-x:active{outline:none;box-shadow:0 4px 0 #8e1d1b}
-.guide-x{-webkit-tap-highlight-color:transparent}
-.guide-box h2{margin:0 0 6px;font-size:26px}
-.guide-box .sub{color:var(--muted);font-size:16px;margin:0 0 12px}
-.guide-box h3{font-size:19px;margin:16px 0 6px;color:var(--teal)}
-.guide-box ol,.guide-box ul{font-size:16px;line-height:1.6;padding-left:22px;margin:0}
-.guide-box li{margin-bottom:6px}
-.guide-x{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:#e53935;color:#000;border:0;font:inherit;font-weight:900;font-size:20px;line-height:38px;padding:0;cursor:pointer;box-shadow:0 4px 0 #8e1d1b}
-@keyframes edgeFlow{from{background-position:0 0,0 0}to{background-position:0 0,200% 0}}
-@media (prefers-reduced-motion:reduce){.channel,.previews img{animation:none}}
-.pgrid{align-items:stretch}
-.pcard{display:flex;flex-direction:column;min-height:250px}
-.pcard .more{margin-top:auto;color:var(--yellow);font-weight:800}
-code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
-@media (max-width:900px){main{padding:22px 16px 48px}.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}}
-.guide-x{font-size:22px;font-weight:900}
-.guide-box h2{font-size:30px;margin:0 0 8px}
-.guide-box h3{font-size:22px;margin:20px 0 8px}
-.guide-box p,.guide-box li,.guide-box ol,.guide-box ul{font-size:18px;line-height:1.65}
-.guide-overlay{width:min(820px,calc(100% - 24px));max-width:820px}
-@media (max-width:640px){
-  header.site{position:static;padding:10px 14px}
-  .brand{font-size:17px}.brand svg{width:32px;height:32px}
-  nav a{font-size:13px;padding:5px 9px}
-  h1.page{font-size:24px}.lead{font-size:16px}
-  h2{font-size:21px;margin:30px 0 12px}
-  .grid{grid-template-columns:1fr;gap:12px}
-  .card{padding:16px;box-shadow:0 6px 0 #0c0a1c}
-  .card h3{font-size:17px}.card p{font-size:14px}
-  .guide-overlay{max-height:calc(100dvh - 120px)}.guide-body{padding:20px 16px 8px}.guide-foot{padding:12px 16px 18px}.guide-box h2{font-size:21px}
-  .quiz{padding:14px}.quiz p.q{font-size:15px}
-  .btn.back,.btn.next,.btn.reset,.btn.step{font-size:15px;padding:10px 14px}
-  .guide-box h2{font-size:24px}.guide-box p,.guide-box li,.guide-box ol,.guide-box ul{font-size:16px}
-  .btn.back .arrow,.btn.next .arrow{font-size:26px}
-}
-@media (min-width:641px) and (max-width:900px){h1.page{font-size:30px}.hero h1{font-size:34px}}
-
-h2.pt{font-size:17px;font-weight:700;color:var(--text);margin:8px 0 6px;line-height:27.2px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body oncontextmenu="return true">
+<body class="page-projects" oncontextmenu="return true">
 <header class="site"><a class="brand" href="index.html"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="24" fill="#1d2a4a"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#f4f1ff"/><circle cx="25" cy="24" r="4" fill="#fff"/><circle cx="39" cy="24" r="4" fill="#fff"/><circle cx="25" cy="24" r="2" fill="#111"/><circle cx="39" cy="24" r="2" fill="#111"/><polygon points="32,30 27,35 37,35" fill="#ffd23f"/><ellipse cx="18" cy="48" rx="5" ry="3" fill="#ffd23f"/><ellipse cx="46" cy="48" rx="5" ry="3" fill="#ffd23f"/></svg><span>CS Learning</span></a><nav><a href="index.html">Home</a><a href="algorithms.html">Algorithms</a><a href="data-structures.html">Data Structures</a><a href="projects.html" class="active">Projects</a></nav></header>
 <main>
 <h1 class="page">Weekend projects</h1><p class="lead">Small builds you can finish in a weekend and show on GitHub. Press a project to open its guide.</p><p class="note"><b>By the end you will</b> have built a small program and understood the algorithm behind it. <b>Before you start:</b> basic Python (variables, functions, loops). <b>Time:</b> about one weekend per project.</p><div class="grid pgrid"><button class="card pcard" type="button" data-proj="p-calc" style="--c:var(--yellow);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">PARSING</span><h2 class="pt" style="margin-top:8px">Expression calculator</h2><p>Evaluate maths expressions, and respect order of operations.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-files" style="--c:var(--coral);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">AUTOMATION</span><h2 class="pt" style="margin-top:8px">File organizer</h2><p>Sort files into folders by extension.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-maze" style="--c:var(--blue);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">GRAPHS</span><h2 class="pt" style="margin-top:8px">Maze solver</h2><p>Find the shortest path through a grid with BFS.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-route" style="--c:var(--blue);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">GRAPHS</span><h2 class="pt" style="margin-top:8px">Route planner</h2><p>Find the fastest route on a map with Dijkstra.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-sudoku" style="--c:var(--violet);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">RECURSION</span><h2 class="pt" style="margin-top:8px">Sudoku solver</h2><p>Fill a grid with backtracking, undoing wrong guesses.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-huff" style="--c:var(--pink);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">GREEDY</span><h2 class="pt" style="margin-top:8px">Huffman compressor</h2><p>Build a tree that compresses text.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-ttt" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">GAME TREES</span><h2 class="pt" style="margin-top:8px">Tic-tac-toe AI</h2><p>A computer player that searches every move with minimax.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-life" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">SIMULATION</span><h2 class="pt" style="margin-top:8px">Game of Life</h2><p>Simple rules that create patterns on a grid.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-kv" style="--c:var(--coral);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">HASHING</span><h2 class="pt" style="margin-top:8px">Key-value store</h2><p>A hash table built from scratch.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-search" style="--c:var(--yellow);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">INDEXING</span><h2 class="pt" style="margin-top:8px">Mini search engine</h2><p>An inverted index that finds documents by word.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-cipher" style="--c:var(--violet);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">MATHS</span><h2 class="pt" style="margin-top:8px">Cipher tool</h2><p>Encode and decode text with a Caesar cipher.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="p-adv" style="--c:var(--pink);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">GRAPHS</span><h2 class="pt" style="margin-top:8px">Text adventure</h2><p>Rooms connected as a graph, with the player moving between them.</p><span class="more">How to build it →</span></button></div><h2><span class="dot" style="--c:var(--teal)"></span>Home automation</h2><div class="grid pgrid"><button class="card pcard" type="button" data-proj="h-sched" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">TIMERS</span><h2 class="pt" style="margin-top:8px">Lighting scheduler</h2><p>Run actions at set times, from a schedule in a file.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="h-state" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">STATES</span><h2 class="pt" style="margin-top:8px">Hallway state machine</h2><p>A light that moves between idle and lit, with a timeout.</p><span class="more">How to build it →</span></button><button class="card pcard" type="button" data-proj="h-dash" style="--c:var(--teal);text-align:left;font:inherit;color:inherit;cursor:pointer"><span class="pill">WEB</span><h2 class="pt" style="margin-top:8px">Home dashboard</h2><p>A small REST API that reports each device's state.</p><span class="more">How to build it →</span></button></div>
 </main>
 <footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students. <a href="privacy.html">Privacy notice</a><br>This site is in beta. Pages and visuals will still change as we fix and add to them.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
-<script>window.GUIDES = {"p-calc": {"title": "Expression calculator", "lang": "Python", "time": "1 weekend", "idea": "A program that reads a maths expression like 2 + 3 * 4 and prints the answer, following the usual order of operations.", "needs": ["Python 3 installed", "A text editor (VS Code is free)", "Basic knowledge of loops and lists"], "steps": ["Split the expression into tokens: numbers and operators.", "Convert the tokens into a list where multiplication and division come before addition and subtraction (the shunting-yard method uses a stack for operators and a queue for the output).", "Evaluate the list using a stack: push numbers, and when you meet an operator, pop two numbers and push the result.", "Test with several expressions, including brackets and negative numbers.", "Put the code and a README with examples on GitHub."], "finish": "Show three example expressions and their results in the README."}, "p-files": {"title": "File organizer", "lang": "Python", "time": "1 weekend", "idea": "A script that looks at a folder and moves each file into a subfolder based on its extension, such as Images for .jpg.", "needs": ["Python 3", "A test folder with a few files of different types"], "steps": ["Use the pathlib module to list the files in a folder.", "Make a dictionary that maps extensions to folder names, such as {'.jpg': 'Images', '.pdf': 'Documents'}.", "For each file, create the folder if it doesn't exist and move the file into it with shutil.move.", "Add a dry-run option that prints the moves without doing them.", "Put the code on GitHub with a short README showing a before and after."], "finish": "Use a copy of a real folder first, so nothing is lost while you test."}, "p-maze": {"title": "Maze solver", "lang": "Python", "time": "1 weekend", "idea": "A program that reads a maze as text (walls and open cells) and finds the shortest path from the start to the exit.", "needs": ["Python 3", "A way to draw a maze as text, such as a list of strings"], "steps": ["Store the maze as a list of strings: # for a wall, . for an open cell, S for the start and E for the exit.", "Use a queue (collections.deque) to run breadth-first search from S.", "Keep a dictionary of parents, so you can rebuild the path once you reach E.", "Print the maze with the path marked.", "Add a small visual with a library such as matplotlib, then publish the code."], "finish": "Add a second maze to show that your solver works on more than one example."}, "p-route": {"title": "Route planner", "lang": "Python", "time": "1 weekend", "idea": "A program that holds a map of towns and road times, and finds the fastest route between two towns using Dijkstra's algorithm.", "needs": ["Python 3", "The heapq module (built in)", "A small map written as a dictionary"], "steps": ["Describe the map as a dictionary: each town maps to its neighbours and the travel time to each.", "Start with the distance to the start town set to 0, and all others to infinity.", "Use heapq as a priority queue to always take the closest unfinished town next.", "Update the distance to each neighbour when a faster route is found, and store the parent.", "Print the route and its total time. Put it on GitHub."], "finish": "Use real town names and times to make the README more interesting."}, "p-sudoku": {"title": "Sudoku solver", "lang": "Python", "time": "1 weekend", "idea": "A program that fills in a Sudoku grid using backtracking: try a number, and undo it if it leads to a dead end.", "needs": ["Python 3", "A Sudoku puzzle written as a 9x9 list, with 0 for empty cells"], "steps": ["Write a function that checks whether a number fits in a given cell (row, column and 3x3 box).", "Find the next empty cell.", "Try each number from 1 to 9 in that cell. If it fits, place it and solve the rest recursively.", "If nothing works, reset the cell to 0 and return False. This is the backtrack.", "Print the solved grid, and put the code on GitHub."], "finish": "Show the puzzle before and after in the README."}, "p-huff": {"title": "Huffman compressor", "lang": "Python", "time": "1 weekend", "idea": "A program that compresses a text file by giving frequent letters short codes, using a Huffman tree.", "needs": ["Python 3", "A text file to compress", "The heapq module"], "steps": ["Count how often each character appears.", "Put each character in a heap, ordered by its count.", "Take the two smallest, join them under a new node, and push that node back with the sum of their counts.", "When one tree is left, walk it to give each character a binary code.", "Write the encoded bits and the tree to a file, then write the decoder. Test that decoding gives back the original text."], "finish": "Show the size of the file before and after compressing."}, "p-ttt": {"title": "Tic-tac-toe AI", "lang": "Python", "time": "1 weekend", "idea": "A tic-tac-toe game for a person against a computer that never loses, because it searches every possible move with minimax.", "needs": ["Python 3", "A board stored as a list of 9 cells"], "steps": ["Write a function that returns the winner of a board, or None if nothing has won yet.", "Write minimax: for each empty cell, place the computer's mark, then recurse for the opponent.", "Score wins as +1, losses as -1 and draws as 0, and choose the move with the best score.", "Let the player type a cell number, then let the computer reply.", "Put the code on GitHub with instructions to play."], "finish": "Try to beat your computer and mention in the README that it cannot be beaten."}, "p-life": {"title": "Game of Life", "lang": "Python", "time": "1 weekend", "idea": "Conway's Game of Life, where each cell lives or dies based on its neighbours, creating patterns from simple rules.", "needs": ["Python 3", "A grid stored as a list of lists", "Optional: pygame or matplotlib for drawing"], "steps": ["Create a grid and set some cells alive at random.", "For each cell, count its eight neighbours.", "Apply the rules: a live cell with 2 or 3 neighbours survives, and a dead cell with exactly 3 becomes alive. Everything else dies.", "Build the next generation in a new grid, then replace the old one.", "Draw each generation in a loop, and publish the code with a glider pattern as an example."], "finish": "Add a glider pattern that moves across the grid."}, "p-kv": {"title": "Key-value store", "lang": "Python", "time": "1 weekend", "idea": "A small hash table, like a dictionary built from scratch, that stores key and value pairs and handles collisions.", "needs": ["Python 3"], "steps": ["Create a list of buckets, each one an empty list.", "Write a hash function that turns a key into a bucket number, using hash(key) % size.", "Write put(key, value): if the key exists in its bucket, update it, otherwise append it.", "Write get(key) and delete(key) in the same way.", "Test with many keys, and print how many keys share each bucket."], "finish": "Show how collisions are stored in the README."}, "p-search": {"title": "Mini search engine", "lang": "Python", "time": "1 weekend", "idea": "A program that indexes a few text documents and returns the documents that contain a search word.", "needs": ["Python 3", "A few text files or short strings to act as documents"], "steps": ["Store your documents in a dictionary: document name maps to its text.", "Build an inverted index: each word maps to the set of documents that contain it.", "Lowercase and split the text into words, and remove punctuation.", "For a search, look up each word and return the documents it appears in.", "Add a command-line prompt, then publish with a README."], "finish": "Rank results by how many search words each document contains."}, "p-cipher": {"title": "Cipher tool", "lang": "Python", "time": "1 weekend", "idea": "A tool that encodes and decodes text with a Caesar cipher, which shifts each letter by a fixed amount.", "needs": ["Python 3"], "steps": ["Write a function that shifts one letter by the key, using the alphabet positions.", "Use modular arithmetic so that Z wraps around to A.", "Keep non-letters unchanged.", "Write a decode function that shifts by the negative key.", "Test with a sentence, encode it, then decode it back."], "finish": "Add a brute-force mode that tries all 25 keys."}, "p-adv": {"title": "Text adventure", "lang": "Python", "time": "1 weekend", "idea": "A small text game where the player moves between rooms that are connected as a graph.", "needs": ["Python 3", "A dictionary describing the rooms and their exits"], "steps": ["Describe each room as a dictionary of exits: direction maps to the next room.", "Keep the current room in a variable.", "Loop: print the room, read a command like 'north', and move if the exit exists.", "Add items and a goal room to finish the game.", "Publish the code with instructions on how to play."], "finish": "Add a short story to each room to make the game more fun."}, "h-sched": {"title": "Lighting scheduler", "lang": "Python", "time": "1 weekend", "idea": "A script that runs actions at set times of the day, such as turning a light on at 07:00 and off at 23:00.", "needs": ["Python 3", "A schedule stored in a JSON file", "Optional: a smart bulb or hub with an API, which you can add later"], "steps": ["Store the schedule as a dictionary: time (such as '07:00') maps to the action ('on' or 'off').", "Every minute, get the current time as HH:MM using datetime.", "If the time matches a schedule entry, run that action once.", "Replace the print with a call to your smart device's API when you have one.", "Put the code on GitHub with the schedule file as an example."], "finish": "Make sure the script doesn't repeat an action twice in the same minute."}, "h-state": {"title": "Hallway state machine", "lang": "Python", "time": "1 weekend", "idea": "A light that changes between states such as idle and lit, with a timeout that turns it off when nobody has moved for a while.", "needs": ["Python 3", "A way to read motion, or a simulated list of motion events for testing"], "steps": ["List the states: idle and lit.", "Write the transitions: idle to lit on motion, lit to idle after 5 minutes of no motion.", "Keep the time of the last motion, and check the timeout on each loop.", "Simulate events first, so you can test without a sensor.", "Put the code and a state diagram in the README."], "finish": "Draw the state diagram with arrows, using a simple text picture."}, "h-dash": {"title": "Home dashboard", "lang": "Python (Flask)", "time": "1 weekend", "idea": "A small web server with a REST API that reports the state of each device, and a page that displays it.", "needs": ["Python 3", "The Flask library (pip install flask)"], "steps": ["Install Flask and create app.py.", "Make a dictionary of devices and their states.", "Add a route @app.get('/lights') that returns the devices as JSON.", "Run the app and open http://127.0.0.1:5000/lights in your browser.", "Add a route to change a state, then publish the code with the API routes in the README."], "finish": "Show the JSON response in the README, so visitors can see your API without installing anything."}};</script>
-<script>
 
-(function () {
-  // Block copy, cut, drag and text selection (a deterrent, not real protection).
-  ['copy','cut','dragstart'].forEach(function (ev) { document.addEventListener(ev, function (e) { e.preventDefault(); }); });
-  document.addEventListener('selectstart', function (e) { e.preventDefault(); });
-
-  // Sound: short tones made with the Web Audio API, no files needed.
-  var MKEY = 'cslearn-mute';
-  var muted = false; try { muted = localStorage.getItem(MKEY) === '1'; } catch (e) {}
-  var ctx = null;
-  function tone(freq, dur, type) {
-    if (muted) return;
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type || 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur + 0.02);
-    } catch (e) {}
-  }
-  window.__sfx = null;
-  var sfx = { tick: function () { tone(520, 0.08, 'triangle'); }, swap: function () { tone(330, 0.12, 'square'); }, done: function () { tone(660, 0.1); setTimeout(function () { tone(880, 0.15); }, 110); }, pop: function () { tone(440, 0.09, 'triangle'); } };
-
-  window.__sfx = sfx;
-  // Mute button in the header
-  var header = document.querySelector('header.site');
-  var mb = document.createElement('button');
-  mb.className = 'mute'; mb.setAttribute('aria-label', 'Sound on or off');
-  function paintMute() { mb.textContent = muted ? 'Sound off' : 'Sound on'; }
-  mb.addEventListener('click', function () { muted = !muted; try { localStorage.setItem(MKEY, muted ? '1' : '0'); } catch (e) {} paintMute(); if (!muted) sfx.pop(); });
-  paintMute();
-  if (header) header.appendChild(mb);
-
-
-  // Pop-ups use the browser's own dialog, so they open on the screen in view on phones and computers.
-  var guideOv = document.createElement('dialog');
-  guideOv.className = 'guide-overlay';
-  guideOv.innerHTML = '<div class="guide-box"><button class="guide-x" type="button" aria-label="Close">✕</button><div class="guide-body"></div><div class="guide-foot"><button class="btn" type="button" data-close-theory>Close</button></div></div>';
-  document.body.appendChild(guideOv);
-  function showGuide() { if (guideOv.showModal) guideOv.showModal(); else guideOv.setAttribute('open', ''); guideOv.scrollTop = 0; var gb = guideOv.querySelector('.guide-body'); if (gb) gb.scrollTop = 0; }
-  function closeGuide() { if (guideOv.close) guideOv.close(); else guideOv.removeAttribute('open'); }
-  function openGuide(id) {
-    var g = (window.GUIDES || {})[id]; if (!g) return;
-    var h = '<h2>' + g.title + '</h2><p class="sub">Language: ' + g.lang + ' · Time: ' + g.time + '</p><p>' + g.idea + '</p>';
-    h += '<h3>What you need</h3><ul>' + g.needs.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    h += '<h3>How to build it</h3><ol>' + g.steps.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ol>';
-    h += '<h3>Finish it</h3><p>' + g.finish + '</p>';
-        guideOv.querySelector('.guide-body').innerHTML = h;
-    showGuide();
-  }
-  document.querySelectorAll('[data-proj]').forEach(function (el) { el.addEventListener('click', function () { openGuide(el.getAttribute('data-proj')); }); });
-  document.querySelectorAll('[data-theory]').forEach(function (el) {
-    el.addEventListener('click', function () {
-      var t = (window.THEORY || {})[el.getAttribute('data-theory')]; if (!t) return;
-      guideOv.querySelector('.guide-body').innerHTML = '<h2>' + t.title + '</h2>' + t.html + '';
-      showGuide();
-    });
-  });
-  guideOv.addEventListener('click', function (e) {
-    if (e.target === guideOv || e.target.closest('.guide-x') || e.target.closest('[data-close-theory]')) closeGuide();
-  });
-
-})();
-
-</script>
-<style>
-.as-anchor{position:fixed;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid var(--teal);background:rgba(46,230,197,.18);pointer-events:none;z-index:200;display:none}
-.as-anchor::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--teal)}
-body.as-on,body.as-on *{cursor:ns-resize!important}
-</style>
 <div class="as-anchor" id="asAnchor" aria-hidden="true"></div>
-<script>
-// Middle-button autoscroll: press the scroll wheel once to start, move the mouse up or down to scroll,
-// then press the wheel again (or press Escape) to stop. Works the same in every browser.
-(function () {
-  var anchorY = null, anchorX = 0, dy = 0, raf = 0, last = 0;
-  var dot = document.getElementById('asAnchor');
-  function step(t) {
-    if (anchorY === null) return;
-    var dt = last ? Math.min(50, t - last) : 16; last = t;
-    if (dy) window.scrollBy(0, dy * 0.05 * (dt / 16));
-    raf = requestAnimationFrame(step);
-  }
-  function stop() {
-    anchorY = null; dy = 0; last = 0;
-    cancelAnimationFrame(raf); raf = 0;
-    dot.style.display = 'none'; document.body.classList.remove('as-on');
-  }
-  function start(x, y) {
-    anchorX = x; anchorY = y; dy = 0; last = 0;
-    dot.style.left = x + 'px'; dot.style.top = y + 'px'; dot.style.display = 'block';
-    document.body.classList.add('as-on');
-    raf = requestAnimationFrame(step);
-  }
-  document.addEventListener('mousedown', function (e) {
-    if (anchorY !== null) { if (e.button === 1 || e.button === 0) { e.preventDefault(); stop(); } return; }
-    if (e.button !== 1 || (e.target.closest && e.target.closest('a[href],input,select,textarea'))) return;
-    e.preventDefault(); start(e.clientX, e.clientY);
-  });
-  document.addEventListener('mouseup', function (e) { if (e.button === 1 && anchorY !== null) e.preventDefault(); });
-  document.addEventListener('auxclick', function (e) { if (e.button === 1 && anchorY !== null) e.preventDefault(); });
-  document.addEventListener('mousemove', function (e) {
-    if (anchorY === null) return;
-    var d = e.clientY - anchorY, dead = 14;
-    dy = Math.abs(d) < dead ? 0 : d - Math.sign(d) * dead;
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
-  window.addEventListener('blur', stop);
-})();
-</script>
+
+<script src="js/common.js" defer></script>
+<script src="js/projects.js" defer></script>
 </body>
 </html>
