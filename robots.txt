@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://paraskevas7.github.io/cs-learning-site/sitemap.xml
