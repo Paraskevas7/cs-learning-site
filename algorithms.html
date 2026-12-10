@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithms | CS Learning</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <meta name="description" content="Learn computer science with animated visuals, exercises and quizzes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cellipse cx='32' cy='36' rx='20' ry='24' fill='%231d2a4a'/%3E%3Cellipse cx='32' cy='40' rx='13' ry='17' fill='%23f4f1ff'/%3E%3Cpolygon points='32,30 27,35 37,35' fill='%23ffd23f'/%3E%3C/svg%3E">
 <style>
@@ -92,7 +92,7 @@ footer.site{text-align:center;color:var(--muted);font-size:14px;padding:26px 20p
 .btn.back{background:var(--teal);color:#042b24;box-shadow:0 6px 0 #14937c}
 .btn.next{background:var(--yellow);color:#2a1d00;box-shadow:0 6px 0 #b8900e}
 .btn.reset{background:var(--coral);color:#2a0a0a;box-shadow:0 6px 0 #b84545}
-.btn.step{background:var(--violet);color:#fff;box-shadow:0 6px 0 #6a4fd1}
+.btn.step{background:var(--violet);color:#1a1030;box-shadow:0 6px 0 #6a4fd1}
 .btn.back:disabled,.btn.next:disabled{opacity:.4;cursor:default}
 select.pick{width:auto;max-width:220px;padding:8px 8px;font-size:16px;appearance:auto}
 details.how p.idea{font-size:18px;line-height:1.6;color:#fff;margin:10px 0}
@@ -222,7 +222,7 @@ code,pre,kbd,samp{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monos
 <h2><span class="dot" style="--c:var(--violet)"></span>Theory and real life</h2><div class="grid"><button class="card pcard" type="button" data-theory="bigo" style="--c:var(--violet);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">📏</div><span class="pill">THEORY</span><h3 style="margin-top:8px">Big-O notation</h3><span class="more">How it works →</span></button><button class="card pcard" type="button" data-theory="gps" style="--c:var(--violet);text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="ico">🛰️</div><span class="pill">REAL LIFE</span><h3 style="margin-top:8px">How GPS finds routes</h3><span class="more">How it works →</span></button></div>
 <div class="quiz" data-quiz="theory"></div>
 </main>
-<footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students.<br>This site is in beta. Pages and visuals will still change as we fix and add to them.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
+<footer class="site"><div class="footer-beta"><b>CS Learning</b> · Free learning for students. <a href="privacy.html">Privacy notice</a><br>This site is in beta. Pages and visuals will still change as we fix and add to them.<br>Watch our videos on YouTube: <a href="https://www.youtube.com/@CS_LEARNINGFORALL" target="_blank" rel="noopener">CS_LEARNING (@CS_LEARNINGFORALL)</a></div></footer>
 <script>
 var QZ={};
 (function(){var a=[{"q": "Bubble sort on [6, 3, 8, 1]. What is the list after one full pass?", "c": ["[3, 6, 1, 8]", "[1, 3, 6, 8]", "[6, 3, 1, 8]"], "a": 0, "e": "Each neighbour pair is compared, and the largest value (8) reaches the end."}, {"q": "Which sort always takes O(n log n) time, even in the worst case?", "c": ["Bubble sort", "Insertion sort", "Merge sort"], "a": 2, "e": "Merge sort splits the list about log n times, and each level does n work."}, {"q": "Insertion sort is fastest when the list is:", "c": ["Reverse sorted", "Random", "Almost sorted already"], "a": 2, "e": "Insertion sort moves each value only a short distance when most of the list is already in order."}];a.title="Quiz: sorting";QZ["sorting"]=a;})();
@@ -529,13 +529,30 @@ window.QUIZZES=QZ;
         if (arr[mid] < target) lo = mid + 1; else hi = mid - 1;
       }
     }
+    // In-range box colour: hsl(h, 80%, L) with L as high as possible (max 65%) while text still reaches WCAG 4.5:1.
+    // Text is dark or white, whichever contrasts more.
+    function boxShade(h) {
+      var sat = 0.8;
+      function lin(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+      var Ldark = 0.2126 * lin(26 / 255) + 0.7152 * lin(16 / 255) + 0.0722 * lin(48 / 255);
+      for (var l = 0.65; l > 0.2; l -= 0.01) {
+        var c = (1 - Math.abs(2 * l - 1)) * sat, hp = (h % 360) / 60, x = c * (1 - Math.abs(hp % 2 - 1)), r = 0, g = 0, b = 0;
+        if (hp < 1) { r = c; g = x; } else if (hp < 2) { r = x; g = c; } else if (hp < 3) { g = c; b = x; } else if (hp < 4) { g = x; b = c; } else if (hp < 5) { r = x; b = c; } else { r = c; b = x; }
+        var m = l - c / 2;
+        var L = 0.2126 * lin(r + m) + 0.7152 * lin(g + m) + 0.0722 * lin(b + m);
+        var dark = (L + 0.05) / (Ldark + 0.05), white = 1.05 / (L + 0.05);
+        if (Math.max(dark, white) >= 4.5) return { bg: 'hsl(' + (h % 360) + ',80%,' + Math.round(l * 100) + '%)', fg: dark >= white ? '#1a1030' : '#ffffff' };
+      }
+      return { bg: 'hsl(' + (h % 360) + ',80%,20%)', fg: '#ffffff' };
+    }
     function draw(f) {
       host.innerHTML = '';
       ex.arr.forEach(function (v, idx) {
         var b = document.createElement('div'); b.className = 'box';
         var inRange = idx >= f.lo && idx <= f.hi;
-        b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? 'hsl(' + (200 + idx * 8) + ',80%,65%)' : '#2a2350';
-        b.style.color = idx === f.mid ? '#2a1d00' : inRange ? '#1a1030' : '#7d78a8';
+        var shade = inRange && idx !== f.mid ? boxShade(200 + idx * 8) : null;
+        b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? shade.bg : '#2a2350';
+        b.style.color = idx === f.mid ? '#2a1d00' : inRange ? shade.fg : '#7d78a8';
         b.textContent = v; host.appendChild(b);
       });
     }

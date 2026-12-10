@@ -29,6 +29,7 @@ A free website that teaches **computer science** with animated visuals, step-by-
 
 ## Files
 - `index.html`, `algorithms.html`, `data-structures.html`, `projects.html`: the pages. Each one contains its own styles and scripts.
+- `privacy.html`: the privacy notice. The site sets no cookies and uses no analytics; the fonts are in `fonts/` and served from this site.
 - `README.md`: this file.
 
 ## Running it
