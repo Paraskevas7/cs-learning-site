@@ -30,8 +30,7 @@ A free website that teaches **computer science** with animated visuals, step-by-
 ## Files
 - `index.html`, `algorithms.html`, `data-structures.html`, `projects.html`, `privacy.html`, `404.html`: the pages. HTML only; styles and scripts live in the folders below.
 - `css/style.css`: all the styles, for every page.
-- `js/common.js`: the script every page uses (copy protection and middle-button autoscroll).
-- `js/home.js`, `js/algorithms.js`, `js/data-structures.js`, `js/projects.js`: each page's lessons, quizzes and visualisers.
+- `js/common.js`: copy protection, the sound toggle and autoscroll, shared by every page. `js/algorithms.js`, `js/data-structures.js`, `js/projects.js`: each page's lessons, quizzes and visualisers.
 - `fonts/`: Inter and JetBrains Mono, served from this site.
 - `images/`: the three preview GIFs on the home page.
 - `privacy.html`: the privacy notice. The site sets no cookies and uses no analytics; the fonts are in `fonts/` and served from this site.

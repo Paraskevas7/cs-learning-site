@@ -669,3 +669,18 @@ body.page-404 h1{font-size:30px;margin:0 0 12px}
 body.page-404 a{color:#2ee6c5;font-weight:700}
 body.page-404 a:focus-visible{outline:3px solid #ffd23f;outline-offset:3px;border-radius:4px}
 body.page-404 ul{padding-left:20px}
+
+/* ---- Utility classes (replace former inline style attributes) ---- */
+.mt8{margin-top:8px!important}
+.mt0{margin-top:0!important}
+.cat-yellow{--c:var(--yellow)!important}
+.cat-teal{--c:var(--teal)!important}
+.cat-violet{--c:var(--violet)!important}
+.cat-blue{--c:var(--blue)!important}
+.cat-coral{--c:var(--coral)!important}
+.cat-pink{--c:var(--pink)!important}
+.card-reset{text-align:left!important;font:inherit!important;color:inherit!important;cursor:pointer!important}
+.link-reset{text-decoration:none!important;color:inherit!important}
+.tile-90{width:90px!important;height:90px!important;margin:0 auto!important}
+.center-mt10{text-align:center!important;margin-top:10px!important}
+.list-loose{padding-left:20px!important;line-height:1.9!important;font-size:17px!important}
