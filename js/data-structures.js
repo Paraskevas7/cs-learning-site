@@ -103,7 +103,7 @@ window.THEORY = {"stack":{"title":"Stack","html":"<h3 class=\"theory-h\">Backgro
     var host = root.querySelector('.row'), status = root.querySelector('.status'), items = [], nextVal = 1;
     function draw() {
       host.innerHTML = '';
-      items.forEach(function (v, idx) { var b = document.createElement('div'); b.className = 'box'; b.style.background = 'hsl(' + (v * 47 % 360) + ',90%,65%)'; b.textContent = v; host.appendChild(b); });
+      items.forEach(function (v, idx) { var b = document.createElement('div'); b.className = 'box'; b.style.background = 'hsl(218,40%,' + (36 + (idx % 3) * 4) + '%)'; b.textContent = v; host.appendChild(b); });
       if (!items.length) host.innerHTML = '<span class="meta">Empty</span>';
     }
     var mode = root.getAttribute('data-stack');

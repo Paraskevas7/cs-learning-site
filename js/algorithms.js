@@ -162,7 +162,7 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
         var l = document.createElement('div'); l.className = 'lbl'; l.textContent = v;
         var b = document.createElement('div'); b.className = 'bar' + (f.hi.indexOf(idx) > -1 ? ' hi' : '') + (f.sorted ? ' ok' : '');
         b.style.height = (v / max * 100) + '%';
-        if (!f.sorted && f.hi.indexOf(idx) < 0) b.style.background = 'hsl(' + (250 - v * 26) + ',90%,65%)';
+        if (!f.sorted && f.hi.indexOf(idx) < 0) b.style.background = 'hsl(218,40%,' + Math.round(36 + (v / max) * 20) + '%)';
         col.appendChild(l); col.appendChild(b); bars.appendChild(col);
       });
     }
@@ -239,10 +239,10 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
         if (arr[mid] < target) lo = mid + 1; else hi = mid - 1;
       }
     }
-    // In-range box colour: hsl(h, 80%, L) with L as high as possible (max 65%) while text still reaches WCAG 4.5:1.
+    // In-range box colour: one muted hue, L as high as possible (max 65%) while text still reaches WCAG 4.5:1.
     // Text is dark or white, whichever contrasts more.
     function boxShade(h) {
-      var sat = 0.8;
+      var sat = 0.4;
       function lin(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
       var Ldark = 0.2126 * lin(12 / 255) + 0.7152 * lin(17 / 255) + 0.0722 * lin(24 / 255);
       for (var l = 0.65; l > 0.2; l -= 0.01) {
@@ -251,16 +251,16 @@ window.THEORY = {"bubble":{"title":"Bubble sort","html":"<h3 class=\"theory-h\">
         var m = l - c / 2;
         var L = 0.2126 * lin(r + m) + 0.7152 * lin(g + m) + 0.0722 * lin(b + m);
         var dark = (L + 0.05) / (Ldark + 0.05), white = 1.05 / (L + 0.05);
-        if (Math.max(dark, white) >= 4.5) return { bg: 'hsl(' + (h % 360) + ',80%,' + Math.round(l * 100) + '%)', fg: dark >= white ? '#0c1118' : '#ffffff' };
+        if (Math.max(dark, white) >= 4.5) return { bg: 'hsl(' + (h % 360) + ',40%,' + Math.round(l * 100) + '%)', fg: dark >= white ? '#0c1118' : '#ffffff' };
       }
-      return { bg: 'hsl(' + (h % 360) + ',80%,20%)', fg: '#ffffff' };
+      return { bg: 'hsl(' + (h % 360) + ',40%,20%)', fg: '#ffffff' };
     }
     function draw(f) {
       host.innerHTML = '';
       ex.arr.forEach(function (v, idx) {
         var b = document.createElement('div'); b.className = 'box';
         var inRange = idx >= f.lo && idx <= f.hi;
-        var shade = inRange && idx !== f.mid ? boxShade(200 + idx * 8) : null;
+        var shade = inRange && idx !== f.mid ? boxShade(218) : null;
         b.style.background = idx === f.mid ? 'var(--yellow)' : inRange ? shade.bg : '#1e222b';
         b.style.color = idx === f.mid ? '#0c1118' : inRange ? shade.fg : '#9aa2b3';
         b.textContent = v; host.appendChild(b);
